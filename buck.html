@@ -5,23 +5,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BUCK | NBA Ratings</title>
 <style>
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; max-width: 960px; margin: 0 auto; padding: 16px; line-height: 1.5; }
-a { color: #0969da; }
-h1 { font-size: 28px; margin: 8px 0 4px; }
-h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 36px; }
+
+body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #1f2328;
+  line-height: 1.5; }
+h1 { font-size: 2em; margin-bottom: 0; }
+h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 40px; }
+h3 { margin-top: 28px; }
+.subtitle { color: #656d76; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
+th { background: #f6f8fa; }
+/* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
+   so its height is fixed at about 44px and nothing slides under it. */
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
+  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+  gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+nav.topnav::-webkit-scrollbar { display: none; }
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+  text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
+nav.topnav a:hover { background: #eaeef2; }
+nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+section, div[id] { scroll-margin-top: 60px; }
+table.ratings { font-size: 13px; }
+table.ratings th, table.ratings td { padding: 3px 8px; }
+/* Dec 5, 2026: the table header is not sticky at any width. It was
+   sticky at top: 40px, assuming a one-line nav about 40px tall, but
+   the nav wrapped to two rows at 960px, so the header slid under it
+   and covered the first row on desktop too (SHARP rank 1, Curry).
+   Phones had the same failure and already unstuck both. */
+table.ratings thead th { cursor: pointer;
+  user-select: none; }
+table.ratings thead th:hover { background: #eaeef2; }
+table.ratings thead th.sorted-asc::after { content: " \\25B2"; }
+table.ratings thead th.sorted-desc::after { content: " \\25BC"; }
+table.ratings tbody tr:nth-child(even) td { background: #f6f8fa; }
+table.ratings tbody tr.team { cursor: pointer; }
+table.ratings tbody tr.team:hover td { background: #eef4ff; }
+table.ratings tbody tr.player { cursor: pointer; }
+table.ratings tbody tr.player:hover td { background: #eef4ff; }
+table.roster tbody tr.player { cursor: pointer; }
+table.roster tbody tr.player:hover td { background: #eef4ff; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.player-detail { font-size: 14px; line-height: 1.6; }
+.player-detail .pd-comp { font-variant-numeric: tabular-nums; }
+.player-detail .pd-note { color: #656d76; font-size: 13px; }
+table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
+table.ratings td.net { font-weight: 700; }
+table.ratings td .sub-rank { display: block; font-size: 10px;
+  line-height: 1.1; color: #656d76; font-weight: 400; }
+tr.detail td { background: #fff; padding: 10px 14px; cursor: default; }
+.detail-box { margin-bottom: 8px; }
+table.gamelog { font-size: 13px; width: auto; margin: 0; }
+table.gamelog th, table.gamelog td { padding: 2px 10px; }
+table.gamelog td:nth-child(n+3) { text-align: right; }
+.detail-box h4 { margin: 14px 0 4px; }
+table.roster { font-size: 13px; width: auto; margin: 0; }
+table.roster th, table.roster td { padding: 2px 10px; }
+table.roster td:nth-child(n+3) { text-align: right; }
+a.team-link, a.team-page-link { color: #0969da; text-decoration: none; }
+a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
+.conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
+button.conf-tab { padding: 3px 9px; font-size: 12px;
+  border: 1px solid #d0d7de; border-radius: 999px; background: #fff;
+  cursor: pointer; }
+button.conf-tab.active { background: #1f2328; color: #fff;
+  border-color: #1f2328; }
+input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
+  max-width: 320px; box-sizing: border-box;
+  border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
+.leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.leaders table { font-size: 15px; }
+.leaders td:nth-child(n+3) { text-align: right; }
+@media (max-width: 700px) {
+  .leaders { grid-template-columns: 1fr; }
+}
 .note { color: #656d76; font-size: 14px; }
-.warn { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px; padding: 10px 12px; }
-.table-scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 14px; }
-th, td { border-bottom: 1px solid #eaeef2; padding: 6px 8px; text-align: left; white-space: nowrap; }
-th { cursor: pointer; }
-td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
-.filter { width: 280px; padding: 8px 10px; font-size: 15px; border: 1px solid #d0d7de; border-radius: 6px; }
+.skill-chart { max-width: 640px; margin: 8px 0 4px; }
+.skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
+  align-items: center; gap: 10px; margin: 8px 0; }
+.skill-label { font-size: 15px; }
+.skill-track { position: relative; display: block; height: 16px;
+  background: #eaeef2; border-radius: 999px; overflow: visible; }
+.skill-fill { display: block; height: 100%; border-radius: 999px; }
+.skill-fill.below { background: #f59e0b; }
+.skill-fill.above { background: #38bdf8; }
+.skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
+  width: 2px; background: #656d76; }
+.skill-value { text-align: right; font-variant-numeric: tabular-nums;
+  font-weight: 600; }
+/* At-a-glance cards and diverging bars, same visual language as
+  the player profiles in build_player_pages.py: big value, rank
+  underneath with a rank bar, and diverging bars centered at
+  league average. Blue is above average, orange is below. */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
+.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.stat-card .rank { font-size: 13px; color: #656d76; }
+.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.rank-bar span { display: block; height: 100%; background: #38bdf8; }
+.comp-chart { max-width: 640px; margin: 8px 0; }
+.comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
+  align-items: center; gap: 10px; margin: 8px 0; }
+.comp-row .comp-label { font-size: 15px; }
+.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #1f2328; }
+.comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.comp-fill.pos { background: #38bdf8; left: 50%; }
+.comp-fill.neg { background: #f59e0b; right: 50%; }
+.comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: #656d76; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+.tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
+table.targets { font-size: 13px; }
+table.targets th, table.targets td { padding: 4px 10px; }
+table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
+.warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
+  border-radius: 6px; }
+.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
+  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+  padding: 2px 8px; vertical-align: middle; margin-left: 8px;
+  white-space: nowrap; }
+.hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+.hub-cards { display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 0 0 8px; }
+a.hub-card { display: flex; flex-direction: column; min-height: 96px;
+  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #1f2328; background: #fff;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
+a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
+a.hub-card:active { background: #dbeafe; }
+a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
+  color: #0969da; margin-bottom: 4px; }
+a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
+  color: #656d76; }
+a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
+  font-size: 13px; font-weight: 700; color: #0969da; }
+@media (min-width: 700px) {
+  .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  a.hub-card { min-height: 110px; }
+}
+.top5-head { display: flex; flex-wrap: wrap; gap: 4px 12px;
+  align-items: baseline; justify-content: space-between; }
+.top5-head a { font-size: 14px; font-weight: 600;
+  text-decoration: none; }
+.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+  padding-top: 4px; }
+.site-notes summary { cursor: pointer; font-weight: 700;
+  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+.site-notes .subtitle { margin-top: 8px; }
+.detail-box { max-width: calc(100vw - 40px); }
+@media (max-width: 600px) {
+  .skill-row { grid-template-columns: 96px 1fr 36px; gap: 6px; }
+  .skill-label { font-size: 13px; }
+  .comp-row { grid-template-columns: 96px 1fr 40px; gap: 6px; }
+  .comp-row .comp-label { font-size: 13px; }
+  tr.detail td { overflow-wrap: anywhere; }
+}
+footer { margin-top: 48px; color: #656d76; font-size: 14px;
+  border-top: 1px solid #d0d7de; padding-top: 16px; }
+
+table.sortable th { cursor: pointer; }
+table.sortable td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
-<p><a href="index.html">&larr; NBA Ratings</a> &middot; <a href="distributions.html">Distributions</a> &middot; <a href="players/index.html">All players</a></p>
+<h1>NBA Ratings</h1>
+<p class="datestamp">Data through November 27, 2026 (271 games)</p>
+<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="distributions.html">Distributions</a><a href="buck.html">BUCK</a><a href="best-mvp.html">Best MVP</a><a href="rpr-research.html">RPR research</a><a href="how-to-read.html">How to read</a></nav>
 <h1>BUCK: best bang for your buck</h1>
+<p class="lede">RPR per $1M of average salary over the years left on the deal. 0 is an average player, positive is above average per dollar.</p>
 <p class="note">Data through November 27, 2026 (271 games). 407 players with a salary and an RPR, 407 matched of 482 in the box scores, 181 qualified for the Top 25 below. Salaries fetched 2026-11-28.</p>
 <p><strong>BUCK = RPR &divide; average salary over the remaining contract, in $M.</strong> RPR v1.2 is the output, a per-game value above an average player, already scaled by minutes, so 0 is average and +3 to +7 is a star. The input is the average yearly salary over the years left on the deal, including this season, not just this season's salary. BUCK now, shown for comparison, is RPR &divide; this season's salary only. BUCK total is RPR_value &divide; average salary, where RPR_value is RPR times GP / 82, so it rewards games played.</p>
 <p>That is how years left enter the formula, with no invented weight. A cheap year before a big extension is not a cheap player, and a flat cheap deal stays cheap. Victor Wembanyama is $16.87M this season (BUCK now +0.451, #34 on this season alone) but $44.86M a year on average over the 6 years listed, so his BUCK is +0.169. His total remaining is $269.17M against $211.75M guaranteed, a $57.42M gap, exactly his 2031-32 salary, which is included in the average as listed and may never be paid as listed. Neemias Queta is $2.67M this season (BUCK now +0.343) but $11.73M a year on average, so his BUCK is +0.078. The cheap year is ending. Ajay Mitchell is $2.85M this season and $2.85M a year on average, with 1 year left after this one, RPR +0.07 in 16 games at 27.8 minutes a game, so his BUCK is +0.023, #60 among qualified players. His RPR is near 0 on this run, so his BUCK is near 0 too: BUCK inherits RPR's early-season noise, and a player whose RPR moves by 0.5 moves his BUCK by about 0.18 on a $2.85M deal, so read a single run's BUCK as a snapshot, not a stable value.</p>

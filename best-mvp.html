@@ -24,10 +24,21 @@ tr.top1 td { background: #eef4ff; font-weight: 600; }
 ul { padding-left: 20px; }
 li { margin-bottom: 6px; }
 footer { margin-top: 48px; color: #656d76; font-size: 14px; border-top: 1px solid #d0d7de; padding-top: 16px; }
+
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
+  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+  gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+nav.topnav::-webkit-scrollbar { display: none; }
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+  text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; flex-shrink: 0; }
 </style>
 </head>
 <body>
-<p><a href="index.html">&larr; NBA Ratings</a> &middot; <a href="distributions.html">Distributions</a> &middot; <a href="buck.html">BUCK</a> &middot; <a href="players/index.html">All players</a></p>
+<p><a href="index.html">&larr; NBA Ratings</a> &middot; <a href="distributions.html">Distributions</a> &middot; <a href="buck.html">BUCK</a> &middot; <a href="players.html">All players</a></p>
+<h1>NBA Ratings</h1>
+<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="distributions.html">Distributions</a><a href="buck.html">BUCK</a><a href="best-mvp.html">Best MVP</a><a href="rpr-research.html">RPR research</a><a href="how-to-read.html">How to read</a></nav>
+<p class="note">Historical page, checked November 21, 2026. Not rebuilt by the daily update.</p>
 <h1>Best MVP season ever</h1>
 <p class="note">Every NBA MVP winner, ranked by stats and analytics. Regular season only, since that is what the MVP award covers. Numbers are Basketball-Reference, checked November 21, 2026.</p>
 

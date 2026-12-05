@@ -5,13 +5,18 @@
 # profiles, team ratings, the eval layer, the GM board, the team
 # needs / trade fit evaluator, runs the RPR validator, regenerates
 # the run summary and README numbers, and rebuilds the site
-# (index.html plus one page per team under teams/), then
-# pushes all of those files to GitHub: the rebuilt CSVs and
-# JSONs, the validation and run-summary outputs, the README and
-# the research page, the index, every teams/*.html page, and
-# every players/*.html profile page. The
-# sync record lists exactly the paths in the manifest, so it never
-# lies about what a push contained.
+# (the split pages index.html, ratings.html, players.html,
+# gm-board.html, team-needs.html, how-to-read.html, plus one
+# page per team under teams/), then
+# pushes all of those files to GitHub in batches (see Batched
+# push below): the rebuilt CSVs and JSONs, the validation and
+# run-summary outputs, the README and the research page, the
+# split pages, every teams/*.html page, and every players/*.html
+# profile page. The sync record lists exactly the paths in
+# each batch manifest, so it never lies about what a push
+# contained. rpr-research.html is NOT rebuilt by this script;
+# it is a static snapshot stamped with its date (see the
+# stamp in that file), and it is pushed as-is.
 #
 # Why the last 3 days, not just yesterday: a date fetched in
 # the morning is marked done, but games played that evening
@@ -139,19 +144,21 @@ if [ ! -f data/rosters_2026_27.json ] || [ -n "$(find data/rosters_2026_27.json 
   fi
 fi
 
-# Salaries weekly: same pattern as rosters, but best effort,
-# not fatal. Salaries are display only on the team pages and
-# team_needs.py builds cleanly without them (every salary field
-# null), so a blocked Basketball-Reference fetch must not stop
-# the daily game update. fetch_salaries.py reuses its raw cache
-# when it is under 7 days old, so this is cheap on a daily run.
+# Salaries every 3 days (was 7 days before Nov 23, 2026, so
+# salaries refresh on the same cadence as games): same pattern
+# as rosters, but best effort, not fatal. Salaries are display
+# only on the team pages and team_needs.py builds cleanly
+# without them (every salary field null), so a blocked
+# Basketball-Reference fetch must not stop the daily game
+# update. fetch_salaries.py reuses its raw cache when it is
+# under 3 days old, so this is cheap on a daily run.
 SALARY_HASH_BEFORE=""
 if [ -f data/salaries_2026_27.json ]; then
   SALARY_HASH_BEFORE=$(sha256sum data/salaries_2026_27.json | cut -d' ' -f1)
 fi
 SALARIES_CHANGED=0
-if [ ! -f data/salaries_2026_27.json ] || [ -n "$(find data/salaries_2026_27.json -mtime +7 -print 2>/dev/null)" ]; then
-  echo "salaries older than 7 days (or missing), re-fetching"
+if [ ! -f data/salaries_2026_27.json ] || [ -n "$(find data/salaries_2026_27.json -mtime +3 -print 2>/dev/null)" ]; then
+  echo "salaries older than 3 days (or missing), re-fetching"
   python3 fetch_salaries.py || {
     echo "salary fetch failed, continuing without fresh salaries (display only)"
   }
@@ -194,11 +201,13 @@ if [ "$GAMES_AFTER" -eq "$GAMES_BEFORE" ] && [ "$ROSTERS_CHANGED" -eq 0 ] && [ "
 fi
 
 python3 player_profiles.py --season 2026-27 || exit 1
+python3 not_played.py || exit 1
 python3 team_ratings.py || exit 1
 python3 player_eval.py || exit 1
 python3 sharp_rating.py || exit 1
 python3 gm_board.py || exit 1
 python3 team_needs.py || exit 1
+python3 buck.py || exit 1
 # Validator gate: stops the run (and the push) on a regression.
 # validate_rpr_v11.py exits 1 if a gate fails.
 python3 validate_rpr_v11.py || {
@@ -216,19 +225,49 @@ if [ "$NO_PUSH" -eq 1 ]; then
 fi
 
 # The manifest is the rebuilt CSVs and JSONs, the run summary and
-# validation outputs, the README and research page (both are
-# regenerated from the run), the index, and every team page
-# build_page.py just wrote. nullglob so an (impossible after a
-# successful build) empty teams/ dir would expand to nothing
-# instead of a literal "teams/*.html".
+# validation outputs, the README and research page, the index, and
+# every team page build_page.py just wrote. nullglob so an
+# (impossible after a successful build) empty teams/ dir would
+# expand to nothing instead of a literal "teams/*.html".
 shopt -s nullglob
 TEAM_PAGES=(teams/*.html)
 PLAYER_PAGES=(players/*.html)
-# Player pages are ~8.6 MB across 476 files on the Nov 20 run, so
-# the push below is much larger than before; if the single
-# push-files call fails with HTTP 413, split the player pages
-# into batches of about 90 files / 1.7 MB each, as RonPom does.
-printf '%s\0' data/players_2026_27.csv data/players_2026_27.json data/players_2026_27_eval.csv data/players_2026_27_eval.json data/sharp_2026_27.csv data/sharp_2026_27.json data/gm_board_2026_27.csv data/gm_board_2026_27.json data/team_needs_2026_27.csv data/team_needs_2026_27.json data/salaries_2026_27.csv data/salaries_2026_27.json data/teams_2026_27.json data/games_2026_27.json data/rosters_2026_27.json data/fetch_state.json data/run_summary.json data/validation.json README.md rpr-research.html distributions.html index.html "${TEAM_PAGES[@]}" "${PLAYER_PAGES[@]}" > /home/hatch/workspace/nba-ratings-push-manifest.bin
+printf '%s\0' data/players_2026_27.csv data/players_2026_27.json data/players_2026_27_eval.csv data/players_2026_27_eval.json data/not_played_2026_27.json data/sharp_2026_27.csv data/sharp_2026_27.json data/gm_board_2026_27.csv data/gm_board_2026_27.json data/team_needs_2026_27.csv data/team_needs_2026_27.json data/salaries_2026_27.csv data/salaries_2026_27.json data/buck_2026_27.csv data/buck_2026_27.json data/teams_2026_27.json data/games_2026_27.json data/rosters_2026_27.json data/fetch_state.json data/run_summary.json data/validation.json README.md rpr-research.html distributions.html buck.html best-mvp.html index.html ratings.html players.html gm-board.html team-needs.html how-to-read.html "${TEAM_PAGES[@]}" "${PLAYER_PAGES[@]}" > /home/hatch/workspace/nba-ratings-push-manifest.bin
+
+# Batched push (Nov 23, 2026 audit fix): the full site is about
+# 20 MB across ~530 files, and a single push-files call fails
+# with HTTP 413. Split the manifest into batches of at most
+# 90 files / 1.7 MB each (same limits as RonPom), keeping the
+# manifest order: index + data first, then team pages, then
+# player pages. Each batch is pushed and recorded separately,
+# so a timeout mid-push leaves an exact record of what landed.
+# Ron's approval tap is still required for every batch.
+BATCH_DIR=$(mktemp -d /tmp/nba-push-batches.XXXXXX)
+N_BATCHES=$(python3 - "$BATCH_DIR" <<'PYEOF'
+import sys
+from pathlib import Path
+base = Path('/home/hatch/workspace/nba-ratings')
+manifest = Path('/home/hatch/workspace/nba-ratings-push-manifest.bin').read_bytes()
+paths = [p for p in manifest.decode('utf-8').split('\0') if p]
+batch_dir = Path(sys.argv[1])
+batches, cur, size = [], [], 0
+for p in paths:
+    f = base / p
+    sz = f.stat().st_size if f.exists() else 0
+    if cur and (len(cur) >= 90 or size + sz > 1_700_000):
+        batches.append(cur)
+        cur, size = [], 0
+    cur.append(p)
+    size += sz
+if cur:
+    batches.append(cur)
+for i, b in enumerate(batches, 1):
+    (batch_dir / f'batch-{i:02d}.bin').write_bytes(
+        '\0'.join(b).encode('utf-8') + b'\0')
+print(len(batches))
+PYEOF
+)
+echo "pushing $N_BATCHES batches (index+data first, then teams, then players)"
 
 # Sync-base check: the branch head must match the last sync
 # record entry, or someone else pushed since our last run.
@@ -242,29 +281,35 @@ if [ "$LIVE_SHA" != "$LAST_SHA" ]; then
   exit 1
 fi
 
-PUSH_OUT=$(/opt/hatch/bin/github push-files --owner RD3-LIL --repo nba-ratings --branch main \
-  --message "Daily update: $GAMES_AFTER games through $TODAY" \
-  --source-dir /home/hatch/workspace/nba-ratings \
-  --paths-file /home/hatch/workspace/nba-ratings-push-manifest.bin 2>&1) || {
-  echo "push failed or was not approved; files are rebuilt locally"
-  echo "$PUSH_OUT"
-  exit 1
-}
-NEW_SHA=$(echo "$PUSH_OUT" | python3 -c "import sys, json; d = json.load(sys.stdin); print(json.loads(d['result']['content'][0]['text'])['object']['sha'])" 2>/dev/null)
-if [ -z "$NEW_SHA" ]; then
-  echo "push output did not include a commit SHA; sync record NOT updated"
-  echo "$PUSH_OUT"
-  exit 1
-fi
-python3 - "$NEW_SHA" <<'PYEOF'
+for i in $(seq 1 "$N_BATCHES"); do
+  BATCH_FILE=$(printf '%s/batch-%02d.bin' "$BATCH_DIR" "$i")
+  BATCH_N=$(python3 -c "import sys; print(len([p for p in open(sys.argv[1], 'rb').read().decode('utf-8').split(chr(0)) if p]))" "$BATCH_FILE")
+  echo "batch $i/$N_BATCHES: $BATCH_N files"
+  PUSH_OUT=$(/opt/hatch/bin/github push-files --owner RD3-LIL --repo nba-ratings --branch main \
+    --message "Daily update: $GAMES_AFTER games through $TODAY (batch $i/$N_BATCHES)" \
+    --source-dir /home/hatch/workspace/nba-ratings \
+    --paths-file "$BATCH_FILE" 2>&1) || {
+    echo "batch $i/$N_BATCHES push failed or was not approved; files are rebuilt locally"
+    echo "batches 1..$((i - 1)) are already on the branch and recorded; re-run to push the rest"
+    echo "$PUSH_OUT"
+    exit 1
+  }
+  NEW_SHA=$(echo "$PUSH_OUT" | python3 -c "import sys, json; d = json.load(sys.stdin); print(json.loads(d['result']['content'][0]['text'])['object']['sha'])" 2>/dev/null)
+  if [ -z "$NEW_SHA" ]; then
+    echo "batch $i/$N_BATCHES push output did not include a commit SHA; sync record NOT updated for this batch"
+    echo "$PUSH_OUT"
+    exit 1
+  fi
+  # Record this batch's SHA before the next batch runs, so a
+  # later timeout leaves an exact record of what landed.
+  BATCH_MANIFEST="$BATCH_FILE" python3 - "$NEW_SHA" <<'PYEOF'
 import json, os, sys, uuid
 from pathlib import Path
 rec_path = '/home/hatch/workspace/nba-ratings.muse-github-snapshot-sync.json'
 records = json.load(open(rec_path))
-# Paths come from the manifest just pushed, not a hardcoded
-# list, so the record matches the commit exactly (including
-# all the team pages).
-manifest = Path('/home/hatch/workspace/nba-ratings-push-manifest.bin').read_bytes()
+# Paths come from the batch manifest just pushed, not a
+# hardcoded list, so the record matches the commit exactly.
+manifest = Path(os.environ['BATCH_MANIFEST']).read_bytes()
 paths = [p for p in manifest.decode('utf-8').split('\0') if p]
 records.append({
     'owner': 'RD3-LIL', 'repo': 'nba-ratings', 'branch': 'main',
@@ -278,4 +323,6 @@ with open(tmp, 'w') as f:
 os.replace(tmp, rec_path)
 print(f'sync record updated, head {sys.argv[1][:8]}')
 PYEOF
-echo "pushed daily update ($GAMES_AFTER games through $TODAY)"
+done
+rm -rf "$BATCH_DIR"
+echo "pushed daily update in $N_BATCHES batches ($GAMES_AFTER games through $TODAY)"

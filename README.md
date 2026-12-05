@@ -60,10 +60,15 @@ This run: Oct 20 to Nov 20, 2026. 226 games, 30 teams, 475 players,
   fetch, raw HTML cached under `data/raw/salaries/`) and writes
   `data/salaries_2026_27.json` / `.csv`. Weekly at most, like the
   roster pull: contracts move on trade timescales, not daily.
-- `build_page.py` - builds `index.html` plus `teams/` (one page per team).
+- `build_page.py` - builds the split site (Dec 5, 2026 makeover):
+  `index.html` (hub with cards and Top 5), `ratings.html`,
+  `players.html`, `gm-board.html`, `team-needs.html`,
+  `how-to-read.html`, plus `teams/` (one page per team). Every page
+  carries the same one-row sticky nav; the table header is not
+  sticky at any width.
 - `build_player_pages.py` - builds `players/` (one profile page per
-  player, plus `players/index.html`, a filterable directory of all
-  475 profiles). Run after `build_page.py`; `build_page.py` links
+  player, plus `players/index.html`, which only redirects to
+  `players.html`). Run after `build_page.py`; `build_page.py` links
   player names to these profiles from the leader, top-100, rookie,
   and roster tables.
 - `validate_rpr_v11.py` - validates RPR v1.2 against v1.1 and v1
@@ -618,9 +623,13 @@ their known values.
 
 ## Site (build_page.py, RonPom-style)
 
-`python3 build_page.py` writes `index.html` at the repo root plus
-one page per team under `teams/` (30 pages), from the ratings
-files above. No network, stdlib only.
+`python3 build_page.py` writes the split site at the repo root
+(hub `index.html`, `ratings.html`, `players.html`,
+`gm-board.html`, `team-needs.html`, `how-to-read.html`) plus one
+page per team under `teams/` (30 pages), from the ratings
+files above. No network, stdlib only. Content first: every page
+opens with one plain line, then its main table, with method and
+caveats in Notes at the bottom.
 
 - **Team ratings table**: all 30 teams, rank / team / conf / W-L /
   AdjO / AdjD / Net / AdjT. The small number under each AdjO, AdjD,
@@ -665,9 +674,11 @@ files above. No network, stdlib only.
   and teammates linking to their own profiles. Players under
   40% of team minutes or under 5 games carry a small-sample
   note, since their ranks are among every player who appeared.
-  `players/index.html` lists all profiles by RPR with a filter
-  box. Player names link to their profile from the leader,
-  top-100, rookie, and roster tables, and from team pages.
+  `players.html` carries the full 475-player table (inside a
+  details block, after the leaders, SHARP, top 100, and rookies).
+  `players/index.html` only redirects there. Player names link
+  to their profile from the leader, top-100, rookie, and roster
+  tables, and from team pages.
 - **Rookies**: top 10 rookies by RPR (same min 2 games and 40%
   minutes floor), plus notable rookies below the floor, labelled
   as small samples. Best rookie so far: Aday Mara, RPR 0.77.
@@ -725,7 +736,8 @@ runs the RPR validator (stops on a failed gate), regenerates the
 run summary and README numbers, rebuilds the site, then prepares
 a GitHub push manifest (the rebuilt CSVs and JSONs, validation
 and run-summary outputs, `README.md`, `rpr-research.html`,
-`index.html`, and all 30 team pages) and pushes it, waiting for
+`index.html` plus `ratings.html`, `players.html`, `gm-board.html`,
+`team-needs.html`, and `how-to-read.html`, and all 30 team pages) and pushes it, waiting for
 Ron's approval tap. A sync-base check stops the push if the
 branch head moved since the last sync. No cron is set up yet; the
 script is the 6:00 AM Chicago pattern, ready to schedule.
@@ -752,7 +764,8 @@ python3 build_page.py
 daily). Its push manifest includes the rebuilt CSVs and JSONs,
 `data/validation.json`, `data/run_summary.json`,
 `data/rosters_2026_27.json`, `data/fetch_state.json`, `README.md`,
-`rpr-research.html`, `index.html`, and all 30 team pages.
+`rpr-research.html`, `index.html`, `ratings.html`, `players.html`,
+`gm-board.html`, `team-needs.html`, `how-to-read.html`, and all 30 team pages.
 
 ## v2 ideas (not built)
 

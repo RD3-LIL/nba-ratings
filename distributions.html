@@ -5,10 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stat distributions | NBA Ratings</title>
 <style>
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; max-width: 920px; margin: 0 auto; padding: 16px; line-height: 1.5; }
-a { color: #0969da; }
-h1 { font-size: 28px; margin: 8px 0 4px; }
+
+body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #1f2328;
+  line-height: 1.5; }
+h1 { font-size: 2em; margin-bottom: 0; }
+h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 40px; }
+h3 { margin-top: 28px; }
+.subtitle { color: #656d76; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
+th { background: #f6f8fa; }
+/* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
+   so its height is fixed at about 44px and nothing slides under it. */
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
+  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+  gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+nav.topnav::-webkit-scrollbar { display: none; }
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+  text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
+nav.topnav a:hover { background: #eaeef2; }
+nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+section, div[id] { scroll-margin-top: 60px; }
+table.ratings { font-size: 13px; }
+table.ratings th, table.ratings td { padding: 3px 8px; }
+/* Dec 5, 2026: the table header is not sticky at any width. It was
+   sticky at top: 40px, assuming a one-line nav about 40px tall, but
+   the nav wrapped to two rows at 960px, so the header slid under it
+   and covered the first row on desktop too (SHARP rank 1, Curry).
+   Phones had the same failure and already unstuck both. */
+table.ratings thead th { cursor: pointer;
+  user-select: none; }
+table.ratings thead th:hover { background: #eaeef2; }
+table.ratings thead th.sorted-asc::after { content: " \\25B2"; }
+table.ratings thead th.sorted-desc::after { content: " \\25BC"; }
+table.ratings tbody tr:nth-child(even) td { background: #f6f8fa; }
+table.ratings tbody tr.team { cursor: pointer; }
+table.ratings tbody tr.team:hover td { background: #eef4ff; }
+table.ratings tbody tr.player { cursor: pointer; }
+table.ratings tbody tr.player:hover td { background: #eef4ff; }
+table.roster tbody tr.player { cursor: pointer; }
+table.roster tbody tr.player:hover td { background: #eef4ff; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.player-detail { font-size: 14px; line-height: 1.6; }
+.player-detail .pd-comp { font-variant-numeric: tabular-nums; }
+.player-detail .pd-note { color: #656d76; font-size: 13px; }
+table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
+table.ratings td.net { font-weight: 700; }
+table.ratings td .sub-rank { display: block; font-size: 10px;
+  line-height: 1.1; color: #656d76; font-weight: 400; }
+tr.detail td { background: #fff; padding: 10px 14px; cursor: default; }
+.detail-box { margin-bottom: 8px; }
+table.gamelog { font-size: 13px; width: auto; margin: 0; }
+table.gamelog th, table.gamelog td { padding: 2px 10px; }
+table.gamelog td:nth-child(n+3) { text-align: right; }
+.detail-box h4 { margin: 14px 0 4px; }
+table.roster { font-size: 13px; width: auto; margin: 0; }
+table.roster th, table.roster td { padding: 2px 10px; }
+table.roster td:nth-child(n+3) { text-align: right; }
+a.team-link, a.team-page-link { color: #0969da; text-decoration: none; }
+a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
+.conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
+button.conf-tab { padding: 3px 9px; font-size: 12px;
+  border: 1px solid #d0d7de; border-radius: 999px; background: #fff;
+  cursor: pointer; }
+button.conf-tab.active { background: #1f2328; color: #fff;
+  border-color: #1f2328; }
+input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
+  max-width: 320px; box-sizing: border-box;
+  border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
+.leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.leaders table { font-size: 15px; }
+.leaders td:nth-child(n+3) { text-align: right; }
+@media (max-width: 700px) {
+  .leaders { grid-template-columns: 1fr; }
+}
 .note { color: #656d76; font-size: 14px; }
+.skill-chart { max-width: 640px; margin: 8px 0 4px; }
+.skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
+  align-items: center; gap: 10px; margin: 8px 0; }
+.skill-label { font-size: 15px; }
+.skill-track { position: relative; display: block; height: 16px;
+  background: #eaeef2; border-radius: 999px; overflow: visible; }
+.skill-fill { display: block; height: 100%; border-radius: 999px; }
+.skill-fill.below { background: #f59e0b; }
+.skill-fill.above { background: #38bdf8; }
+.skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
+  width: 2px; background: #656d76; }
+.skill-value { text-align: right; font-variant-numeric: tabular-nums;
+  font-weight: 600; }
+/* At-a-glance cards and diverging bars, same visual language as
+  the player profiles in build_player_pages.py: big value, rank
+  underneath with a rank bar, and diverging bars centered at
+  league average. Blue is above average, orange is below. */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
+.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.stat-card .rank { font-size: 13px; color: #656d76; }
+.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.rank-bar span { display: block; height: 100%; background: #38bdf8; }
+.comp-chart { max-width: 640px; margin: 8px 0; }
+.comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
+  align-items: center; gap: 10px; margin: 8px 0; }
+.comp-row .comp-label { font-size: 15px; }
+.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #1f2328; }
+.comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.comp-fill.pos { background: #38bdf8; left: 50%; }
+.comp-fill.neg { background: #f59e0b; right: 50%; }
+.comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: #656d76; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+.tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
+table.targets { font-size: 13px; }
+table.targets th, table.targets td { padding: 4px 10px; }
+table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
+.warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
+  border-radius: 6px; }
+.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
+  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+  padding: 2px 8px; vertical-align: middle; margin-left: 8px;
+  white-space: nowrap; }
+.hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+.hub-cards { display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 0 0 8px; }
+a.hub-card { display: flex; flex-direction: column; min-height: 96px;
+  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #1f2328; background: #fff;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
+a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
+a.hub-card:active { background: #dbeafe; }
+a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
+  color: #0969da; margin-bottom: 4px; }
+a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
+  color: #656d76; }
+a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
+  font-size: 13px; font-weight: 700; color: #0969da; }
+@media (min-width: 700px) {
+  .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  a.hub-card { min-height: 110px; }
+}
+.top5-head { display: flex; flex-wrap: wrap; gap: 4px 12px;
+  align-items: baseline; justify-content: space-between; }
+.top5-head a { font-size: 14px; font-weight: 600;
+  text-decoration: none; }
+.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+  padding-top: 4px; }
+.site-notes summary { cursor: pointer; font-weight: 700;
+  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+.site-notes .subtitle { margin-top: 8px; }
+.detail-box { max-width: calc(100vw - 40px); }
+@media (max-width: 600px) {
+  .skill-row { grid-template-columns: 96px 1fr 36px; gap: 6px; }
+  .skill-label { font-size: 13px; }
+  .comp-row { grid-template-columns: 96px 1fr 40px; gap: 6px; }
+  .comp-row .comp-label { font-size: 13px; }
+  tr.detail td { overflow-wrap: anywhere; }
+}
+footer { margin-top: 48px; color: #656d76; font-size: 14px;
+  border-top: 1px solid #d0d7de; padding-top: 16px; }
+
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .chips button { padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 999px; background: #fff; font-size: 14px; cursor: pointer; }
 .chips button.on { background: #0969da; color: #fff; border-color: #0969da; }
@@ -37,9 +204,12 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 </style>
 </head>
 <body>
-<p><a href="index.html">&larr; NBA Ratings</a> &middot; <a href="buck.html">BUCK</a> &middot; <a href="best-mvp.html">Best MVP</a> &middot; <a href="players/index.html">All players</a></p>
+<h1>NBA Ratings</h1>
+<p class="datestamp">Data through November 27, 2026 (271 games)</p>
+<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="distributions.html">Distributions</a><a href="buck.html">BUCK</a><a href="best-mvp.html">Best MVP</a><a href="rpr-research.html">RPR research</a><a href="how-to-read.html">How to read</a></nav>
 <h1>Stat distributions</h1>
-<p class="note">Pick a stat and the chart builds its distribution from every player with a value for that stat. The bars are the histogram, the smooth blue line follows the shape of the data, and the grey dashed line is the league average. Hover or tap a bar to see the players in that range. Search a name to mark where that player sits. Per-36 stats use qualified players only (min 2 games, 40% of team minutes), so a few minutes of hot shooting cannot top the chart. The Top 5 list below uses qualified players only for RPR, ORtg, PPG, BUCK and every per-36 stat, for the same reason; the chart and the summary still use every player.</p>
+<p class="lede">Pick a stat and the chart builds its distribution from every player with a value for that stat.</p>
+<p class="note">The bars are the histogram, the smooth blue line follows the shape of the data, and the grey dashed line is the league average. Hover or tap a bar to see the players in that range. Search a name to mark where that player sits. Per-36 stats use qualified players only (min 2 games, 40% of team minutes), so a few minutes of hot shooting cannot top the chart. The Top 5 list below uses qualified players only for RPR, ORtg, PPG, BUCK and every per-36 stat, for the same reason; the chart and the summary still use every player.</p>
 <div class="chips" id="chips"></div>
 <p class="note" id="tip"></p>
 <div class="searchrow">

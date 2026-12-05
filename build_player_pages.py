@@ -26,13 +26,14 @@ What a profile shows, and why:
   under 5 games: those ranks are among all 475 players who
   appeared, so a hot few games can rank high.
 - Season line: totals, per game, and per 36 for the counting
-  stats, plus shooting (FG/3P/FT/eFG/TS, raw and shrunk where
+  stats (per-36 rows hidden under 20 total minutes), plus
+  shooting (FG/3P/FT/eFG/TS, raw and shrunk where
   the site already shrinks them) with bars against the league
   average, and a stacked bar for where the points come from
   (2s / 3s / FTs).
 - RPR breakdown: the four v1.2 components (scoring,
   playmaking, defense, rebounding) as diverging bars that sum
-  to RPR, plus RPR value delivered so far, the v1.1 number for
+  to RPR, plus RPR value delivered so far, the v1.2 number for
   comparison, OppAdj, and the ORtg shrinkage chain.
 - Defense: its own section with STL, BLK, STL+BLK, DREB and
   PF as totals, per game and per 36, each with its NBA rank,
@@ -246,6 +247,10 @@ EXTRA_CSS = """
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
 .comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 600px) {
+  .comp-row { grid-template-columns: 96px 1fr 40px; gap: 6px; }
+  .shoot-row { grid-template-columns: 72px 1fr 92px; gap: 6px; }
+}
 .shoot-row { display: grid; grid-template-columns: 90px 1fr 110px; align-items: center; gap: 10px; margin: 8px 0; max-width: 640px; }
 .shoot-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
 .shoot-fill { display: block; height: 100%; background: #38bdf8; border-radius: 999px; }
@@ -313,6 +318,17 @@ def profile_html(p, ranks, league, league_def, logs, teammates,
     t = p["totals"]
     pg = p["per_game"]
     p36 = p["per_36"]
+    # Per-36 display, Nov 23, 2026 audit fix: under 20 total
+    # minutes a per-36 rate is meaningless (1 block in 2 minutes
+    # is 18.0 blocks per 36), so the Per 36 rows show "-" instead.
+    # Displayed per-36 values are also capped at 50, a sanity
+    # ceiling no real NBA per-36 rate reaches. The raw per-36
+    # rates stay in the JSON/CSV; only the display is hidden.
+    _p36_hidden = t["min"] < 20
+    def _p36d(v):
+        if _p36_hidden or v is None:
+            return "-"
+        return _fmt(min(float(v), 50.0))
     s = p["shooting"]
     r = p.get("ratings") or {}
     ev = p["eval"]
@@ -554,17 +570,18 @@ def profile_html(p, ranks, league, league_def, logs, teammates,
     _defense = f"""<table class="profile"><thead><tr><th></th><th>STL</th><th>BLK</th><th>STL+BLK</th><th>DREB</th><th>PF</th></tr></thead><tbody>
 <tr><td>Totals</td><td>{t["stl"]}</td><td>{t["blk"]}</td><td>{_stl_blk_tot}</td><td>{t["dreb"]}</td><td>{t["pf"]}</td></tr>
 <tr><td>Per game</td><td>{_fmt(pg["stl"])}</td><td>{_fmt(pg["blk"])}</td><td>{_fmt(_stl_blk_pg)}</td><td>{_fmt(pg["dreb"])}</td><td>{_fmt(pg["pf"])}</td></tr>
-<tr><td>Per 36</td><td>{_fmt(p36["stl"])}</td><td>{_fmt(p36["blk"])}</td><td>{_fmt(_stl_blk_p36)}</td><td>{_fmt(p36["dreb"])}</td><td>{_fmt(p36["pf"])}</td></tr>
+<tr><td>Per 36</td><td>{_p36d(p36["stl"])}</td><td>{_p36d(p36["blk"])}</td><td>{_p36d(_stl_blk_p36)}</td><td>{_p36d(p36["dreb"])}</td><td>{_p36d(p36["pf"])}</td></tr>
 </tbody></table>
 <p>STL {_fmt(pg["stl"])} per game ({_def_rank("stl_pg")} in the NBA) &middot; BLK {_fmt(pg["blk"])} per game ({_def_rank("blk_pg")}) &middot; STL+BLK {_fmt(_stl_blk_pg)} per game ({_def_rank("stlblk_pg")}) &middot; DREB {_fmt(pg["dreb"])} per game ({_def_rank("dreb_pg")}).</p>
 {''.join(_def_bars)}
-<p class="note">Bars are the player's per-36 rate; the grey tick is the league per-36 average. RPR defense component {_fmt(comp.get("defense"), 2)}: ((STL+BLK per 36) - league {_fmt(league_def["stlblk_per36"])}) &times; MPG / 36, so a league-average defender scores about 0 here and a plus defender scores positive.</p>
+<p class="note">Bars are the player's per-36 rate; the grey tick is the league per-36 average. RPR defense component {_fmt(comp.get("defense"), 2)}: ((STL+BLK per 36) - league {_fmt(league_def["stlblk_per36"])}) &times; MPG / 36, so a league-average defender scores about 0 here and a plus defender scores positive. Defense is full-weighted in RPR v1.2.</p>
 <p class="note">Box-score defense only. Steals, blocks, defensive boards and fouls are what the ESPN box scores carry; there is no DRtg, opponent shooting or tracking in this data, so none is shown or invented.</p>"""
     body = f"""<h1>{html.escape(p["name"])}</h1>
+{bp._nav_html("../")}
 <p class="subtitle"><a href="../teams/{team_slug}.html">{html.escape(p["team"])}</a>
 &middot; Data through {through} ({n_games} games)
 &middot; <a href="../index.html">&larr; NBA Ratings</a>
-&middot; <a href="index.html">All players</a></p>
+&middot; <a href="../players.html">All players</a></p>
 <div class="profile-head">{headshot}<div><div class="bio">{bio}</div>
 <p>{' '.join(badges)}</p>
 <p>Team Net rank #{team_net_rank} &middot; {gp} GP, {t["gs"]} GS, {_fmt(pg["min"], 1)} MPG, {_fmt(min_pct, 1)}% of team minutes</p></div></div>
@@ -578,9 +595,9 @@ def profile_html(p, ranks, league, league_def, logs, teammates,
 <table class="profile"><thead><tr><th></th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>PF</th></tr></thead><tbody>
 <tr><td>Totals</td><td>{t["pts"]}</td><td>{t["reb"]}</td><td>{t["ast"]}</td><td>{t["stl"]}</td><td>{t["blk"]}</td><td>{t["to"]}</td><td>{t["pf"]}</td></tr>
 <tr><td>Per game</td><td>{_fmt(pg["pts"])}</td><td>{_fmt(pg["reb"])}</td><td>{_fmt(pg["ast"])}</td><td>{_fmt(pg["stl"])}</td><td>{_fmt(pg["blk"])}</td><td>{_fmt(pg["to"])}</td><td>{_fmt(pg["pf"])}</td></tr>
-<tr><td>Per 36</td><td>{_fmt(p36["pts"])}</td><td>{_fmt(p36["reb"])}</td><td>{_fmt(p36["ast"])}</td><td>{_fmt(p36["stl"])}</td><td>{_fmt(p36["blk"])}</td><td>{_fmt(p36["to"])}</td><td>{_fmt(p36["pf"])}</td></tr>
+<tr><td>Per 36</td><td>{_p36d(p36["pts"])}</td><td>{_p36d(p36["reb"])}</td><td>{_p36d(p36["ast"])}</td><td>{_p36d(p36["stl"])}</td><td>{_p36d(p36["blk"])}</td><td>{_p36d(p36["to"])}</td><td>{_p36d(p36["pf"])}</td></tr>
 </tbody></table>
-<p class="note">{t["fgm"]}-{t["fga"]} FG, {t["fg3m"]}-{t["fg3a"]} 3P, {t["ftm"]}-{t["fta"]} FT. {t["min"]} minutes in {gp} games.</p>
+<p class="note">{t["fgm"]}-{t["fga"]} FG, {t["fg3m"]}-{t["fg3a"]} 3P, {t["ftm"]}-{t["fta"]} FT. {t["min"]} minutes in {gp} games.{" Per-36 rates are hidden under 20 total minutes: a per-36 rate from 1-2 minutes is meaningless." if _p36_hidden else ""}</p>
 
 <h2>Shooting</h2>
 {''.join(shoot_rows)}
@@ -595,8 +612,8 @@ def profile_html(p, ranks, league, league_def, logs, teammates,
 
 <h2>RPR breakdown</h2>
 <div class="comp-chart">{''.join(comp_rows)}</div>
-<p>RPR v1.2 <strong>{_fmt(rpr, 2)}</strong> = scoring {_fmt(comp.get("scoring"), 2)} + playmaking {_fmt(comp.get("playmaking"), 2)} + defense {_fmt(comp.get("defense"), 2)} + rebounding {_fmt(comp.get("rebounding"), 2)}. Value delivered so far (RPR &times; GP / 82): {_fmt(r.get("rpr_value"), 2)}. RPR v1.1 was {_fmt(r.get("rpr_v1_1"), 2)}; v1.2 recenters the counting terms on league averages, so an average player scores about 0.</p>
-<p class="note">ORtg simple {_fmt(r.get("ortg"))} &rarr; shrunk {_fmt(r.get("ortg_shrunk"))} &rarr; opponent-adjusted {_fmt(r.get("ortg_adj"))} (OppAdj {_fmt(r.get("opp_adj"), 2)}, league ORtg {_fmt(r.get("league_ortg"))}). Usage {_fmt(r.get("poss_pct"))}% of team possessions. Quadrant: {html.escape(ev.get("quadrant") or "-")}.</p>
+<p>RPR v1.2 <strong>{_fmt(rpr, 2)}</strong> = scoring {_fmt(comp.get("scoring"), 2)} + playmaking {_fmt(comp.get("playmaking"), 2)} + defense {_fmt(comp.get("defense"), 2)} + rebounding {_fmt(comp.get("rebounding"), 2)}. Value delivered so far (RPR &times; GP / 82): {_fmt(r.get("rpr_value"), 2)}. RPR v1.3 was {_fmt(r.get("rpr_v13"), 2)}; v1.3 half-weights defense, shrinks the counting terms by minutes, and gives no RPR under 5 games or 50 total minutes.{" No RPR yet: no ORtg was observed." if rpr is None else ""}</p>
+<p class="note">ORtg simple {_fmt(r.get("ortg"))} &rarr; shrunk {_fmt(r.get("ortg_shrunk"))} &rarr; opponent-adjusted {_fmt(r.get("ortg_adj"))} (OppAdj {_fmt(r.get("opp_adj"), 2)}, league ORtg {_fmt(r.get("league_ortg"))}). Usage {_fmt(r.get("poss_pct"))}% of team possessions. Quadrant: {html.escape(ev.get("quadrant") or "-")}.{" No possessions used, so no ORtg was observed; RPR here is the counting terms only, with scoring 0." if r.get("ortg") is None and rpr is not None else ""}</p>
 
 <h2>Defense</h2>
 {_defense}
@@ -639,46 +656,23 @@ def profile_html(p, ranks, league, league_def, logs, teammates,
 
 
 def players_index_html(players, through, n_games):
-    """Filterable directory of every profile, sorted by RPR."""
-    rows = []
-    for p in sorted(players, key=lambda x: (x.get("ratings") or {}).get("rpr") if (x.get("ratings") or {}).get("rpr") is not None else -99, reverse=True):
-        slug = player_slug(p["name"], p["athlete_id"], p["team"])
-        rpr = (p.get("ratings") or {}).get("rpr")
-        rows.append(
-            f'<tr><td><a href="{slug}.html">{html.escape(p["name"])}</a></td>'
-            f'<td><a href="../teams/{bp.team_slug(p["team"])}.html">{html.escape(p["team"])}</a></td>'
-            f'<td>{html.escape(p["position"] or "-")}</td>'
-            f'<td>{p["totals"]["gp"]}</td>'
-            f'<td>{_fmt(p["per_game"]["pts"])}</td>'
-            f'<td>{_fmt(p["per_game"]["reb"])}</td>'
-            f'<td>{_fmt(p["per_game"]["ast"])}</td>'
-            f'<td>{_fmt(rpr, 2) if rpr is not None else "-"}</td>'
-            f'<td>{html.escape((p.get("gm") or {}).get("tier", "") or "-")}</td></tr>')
-    return f"""<!DOCTYPE html>
+    """Redirect to the one Players page (players.html).
+
+    Dec 5, 2026 split: the full 475-player table lives on
+    players.html, built by build_page.py. This file exists only
+    so old links and bookmarks to players/index.html land on
+    the right page instead of a 404."""
+    return """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=../players.html">
 <title>All players | NBA Ratings</title>
-<style>{bp.CSS}{EXTRA_CSS}</style>
 </head>
 <body>
-<h1>All players</h1>
-<p class="subtitle">Data through {through} ({n_games} games) &middot; <a href="../index.html">&larr; NBA Ratings</a></p>
-<p>{len(players)} profiles, sorted by RPR. Type to filter by player or team name. Click a player for their full profile: season line, shooting, RPR breakdown, game log, and NBA ranks.</p>
-<input class="filter" type="search" placeholder="Filter players..." id="q" style="width: 280px;">
-<div class="table-scroll"><table class="ratings" id="players"><thead><tr><th>Player</th><th>Team</th><th>Pos</th><th>GP</th><th>PPG</th><th>RPG</th><th>APG</th><th>RPR</th><th>Tier</th></tr></thead><tbody>
-{''.join(rows)}
-</tbody></table></div>
-<footer><p>Data: ESPN public scoreboard and box scores. Code and full CSVs: <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through} ({n_games} games). Built {BUILT}.</p></footer>
-<script>
-document.getElementById("q").addEventListener("input", function (e) {{
-  var q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll("#players tbody tr").forEach(function (r) {{
-    r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
-  }});
-}});
-</script>
+<p>This page moved to <a href="../players.html">Players</a>.</p>
+<script>location.replace("../players.html");</script>
 </body>
 </html>
 """

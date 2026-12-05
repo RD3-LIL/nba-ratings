@@ -1,4 +1,4 @@
-"""Build the NBA Ratings GitHub Pages site (index.html + teams/*.html).
+"""Build the NBA Ratings GitHub Pages site (split pages + teams/*.html).
 
 Adapted from RonPom's build_page.py (~/workspace/kenpom-clone/build_page.py),
 single season only (2026-27), 30 NBA teams, no multi-season history.
@@ -291,7 +291,7 @@ def rosters():
     gm = read_csv(DATA / "gm_board_2026_27.csv")
     # Tier keyed by (athlete_id, team): a player who changed teams
     # has one profile per team with a different tier (Carson Cooper:
-    # Rotation / depth on the Lakers, Overvalued / avoid on Memphis).
+    # Rotation / depth on the Lakers, Inefficient high usage on Memphis).
     # Keying by athlete_id alone lets one profile overwrite the other.
     tier_by_id = {(r["athlete_id"], r["team"]): r["tier"] for r in gm}
     by_team = {}
@@ -471,19 +471,8 @@ def shooters_section():
     top = data["players"][:25]
     league = data["league"]
     out = ["<section id=\"shooters\"><h2>Best shooters by SHARP</h2>",
-           "<p>Top 25 shooters of 2026-27 by SHARP: points "
-           "per game added by shooting above league average, from "
-           "threes and free throws only. SHARP is not a percent, "
-           "it is extra points per game. "
-           f"League 3P {league['fg3_pct'] * 100:.1f}%, FT "
-           f"{league['ft_pct'] * 100:.1f}%. 3P% is shrunk toward "
-           "league average (m = 100 attempts), FT% the same "
-           "(m = 50). Floor is 5 games and 20 minutes per game, "
-           "not the 40% minutes floor, so Curry qualifies. "
-           "TS% is shown for context only, it is not part of the "
-           "score, because TS% mixes dunks and layups in with jump "
-           "shots. Full list in "
-           "<a href=\"data/sharp_2026_27.csv\">sharp_2026_27.csv</a>.</p>",
+           "<p class=\"lede\">Extra points per game from threes and free "
+           "throws above league average. SHARP is not a percent.</p>",
            "<div class=\"table-scroll\"><table class=\"ratings\" "
            "id=\"shooters-top25\" data-renumber=\"1\"><thead><tr>"
            "<th data-t=\"num\">Rk</th><th data-t=\"text\">Player</th>"
@@ -503,7 +492,18 @@ def shooters_section():
                    f"<td>{p['sharp']:+.2f}</td>"
                    f"<td>{fg3}</td><td>{p['fg3a_pg']:.1f}</td>"
                    f"<td>{ft}</td><td>{ts}</td></tr>")
-    out.append("</tbody></table></div></section>")
+    out.append("</tbody></table></div>")
+    out.append(
+        f"<p class=\"note\">Top 25 shooters of 2026-27. League 3P "
+        f"{league['fg3_pct'] * 100:.1f}%, FT "
+        f"{league['ft_pct'] * 100:.1f}%. 3P% is shrunk toward league "
+        f"average (m = 100 attempts), FT% the same (m = 50). Floor is "
+        f"5 games and 20 minutes per game, not the 40% minutes floor, "
+        f"so Curry qualifies. TS% is shown for context only, it is not "
+        f"part of the score, because TS% mixes dunks and layups in with "
+        f"jump shots. Full list in "
+        f"<a href=\"data/sharp_2026_27.csv\">sharp_2026_27.csv</a>.</p>"
+        f"</section>")
     return "\n".join(out)
 
 
@@ -528,18 +528,8 @@ def top_players_section(players):
                 else "<td data-v=\"0\">-</td>")
 
     out = ["<section id=\"top-players\"><h2>Top players</h2>",
-           "<p>Top 100 players of 2026-27 by RPR. Minimum 2 games "
-           "and 40% of team minutes, same as the leader tables. "
-           "Click a column header to sort (the rank renumbers to "
-           "the sorted order); the filter box searches "
-           "player names. Click a team name to open that team's "
-           "own page, click a player name to open that player's "
-           "full profile (season line, shooting, RPR breakdown, "
-           "game log, and NBA ranks), or click a player row to see "
-           "that player's RPR components, ORtg (full) vs simple, "
-           "shooting, and trend. The Rookies only button filters "
-           "this table "
-           "to first-year players (experience.years == 0).</p>",
+           "<p class=\"lede\">The top 100 players so far, by RPR. "
+           "Click a player for their full profile.</p>",
            "<input class=\"filter\" type=\"search\" "
            "placeholder=\"Filter players...\" data-table=\"top-players\"> "
            "<button class=\"conf-tab rookie-toggle\" "
@@ -582,11 +572,17 @@ def top_players_section(players):
             f"</tr>")
     out.append("</tbody></table></div>")
     out.append(
-        "<p class=\"note\">ORtg (full) is the Oliver rating with assist "
-        "credit; the simple ORtg (no assist credit) is in the detail "
-        "row and the CSVs. Read ORtg with %Poss. RPR is v1.2, our own "
-        "single-number rating, not KenPom's proprietary kPOY. Full "
-        "profiles in "
+        "<p class=\"note\">Minimum 2 games and 40% of team minutes, same "
+        "as the leader tables. Click a column header to sort (the rank "
+        "renumbers to the sorted order); the filter box searches player "
+        "names. Click a team name to open that team's own page, or a "
+        "player row to see that player's RPR components, ORtg (full) vs "
+        "simple, shooting, and trend. The Rookies only button filters "
+        "this table to first-year players (experience.years == 0). "
+        "ORtg (full) is the Oliver rating with assist credit; the simple "
+        "ORtg (no assist credit) is in the detail row and the CSVs. Read "
+        "ORtg with %Poss. RPR is v1.2, our own single-number rating, not "
+        "KenPom's proprietary kPOY. Full profiles in "
         "<a href=\"data/players_2026_27.csv\">players_2026_27.csv</a>."
         "</p></section>")
     return "\n".join(out)
@@ -708,20 +704,24 @@ def gm_board_section():
         tiers.setdefault(row["tier"], []).append(row)
     tier_order = ["Franchise cornerstone", "All-Star level",
                   "High-value starter", "Undervalued / buy-low",
-                  "Elite role player", "Overvalued / avoid",
+                  "Elite role player", "Inefficient high usage",
                   "Rotation / depth", "Insufficient minutes"]
+    tier_defs = {
+        "Franchise cornerstone": "A player to build a team around.",
+        "All-Star level": "Plays at an All-Star level this season.",
+        "High-value starter": "A good starter on a good team.",
+        "Undervalued / buy-low": "Good production, low profile: the "
+            "cheapest way to add real value.",
+        "Elite role player": "Excellent at one job, not asked to do everything.",
+        "Inefficient high usage": "Uses a lot of possessions without "
+            "producing enough to match.",
+        "Rotation / depth": "A solid rotation player.",
+        "Insufficient minutes": "Has not played enough to tier fairly.",
+    }
     out = ["<section id=\"gm-board\"><h2>GM acquisition board</h2>",
-           "<p>Tiers are set by thresholds on RPR v1.2, efficiency at "
-           "usage, and minutes per game when the player plays, not "
-           "by reputation and not by %Min (a star who missed games "
-           "looks like a bench player on %Min). Players with under "
-           "8 games or under 150 total minutes are not tiered: they "
-           "sit in Insufficient minutes. No contracts or salaries. "
-           "Age, height (inches), and weight (lbs) come from the "
-           "roster pull and are in the CSVs. "
-           "Full board in "
-           "<a href=\"data/gm_board_2026_27.csv\">gm_board_2026_27.csv</a>."
-           "</p>"]
+           "<p class=\"lede\">Players grouped by what they give you and "
+           "what they would cost to get. Tiers are by RPR, efficiency, "
+           "and minutes, not by reputation.</p>"]
     for tier in tier_order:
         members = sorted(tiers.get(tier, []),
                          key=lambda r: float(r["rpr"] or 0),
@@ -732,8 +732,25 @@ def gm_board_section():
             f"{html.escape(m['name'])} ({html.escape(m['team'])}, "
             f"RPR {m['rpr']})" for m in members)
         out.append(f"<h3>{html.escape(tier)} "
-                   f"({len(tiers.get(tier, []))})</h3><p>{items}</p>")
-    out.append("</section>")
+                   f"({len(tiers.get(tier, []))})</h3>"
+                   f"<p class=\"note\">{tier_defs.get(tier, '')}</p>"
+                   f"<p>{items}</p>")
+    out.append(
+        "<p class=\"note\">Tiers are set by thresholds on RPR v1.2, "
+        "efficiency at usage, and minutes per game when the player "
+        "plays, not by reputation and not by %Min (a star who missed "
+        "games looks like a bench player on %Min). Players with under "
+        "8 games or under 150 total minutes are not tiered: they sit "
+        "in Insufficient minutes. No contracts or salaries. Age, height "
+        "(inches), and weight (lbs) come from the roster pull and are "
+        "in the CSVs. Early-season caveat: at about 15 games per team "
+        "these labels are noisy. A famous name in a low tier (LeBron as "
+        "Elite role player, Harden as Rotation / depth on the Nov 22 "
+        "run) is an early-season sample, not a career judgment, and a "
+        "positive-RPR player is never labelled Inefficient high usage. "
+        "Full board in "
+        "<a href=\"data/gm_board_2026_27.csv\">gm_board_2026_27.csv</a>."
+        "</p></section>")
     return "\n".join(out)
 
 
@@ -773,29 +790,8 @@ def team_needs_section():
     _f_mean = sum(_fs) / len(_fs) if _fs else 0.0
     _driver = ("QualityGain" if _q_mean >= _f_mean else "FitGain")
     out = ["<section id=\"team-needs\"><h2>Team needs and trade fit</h2>",
-           "<p>Each team's strengths and weaknesses, its star, and the "
-           "realistic players who would fill its biggest holes. "
-           "<strong>Realistic</strong> is the point: targets are only "
-           "Rotation / depth, Elite role player, Undervalued / buy-low, "
-           "or High-value starter players, never a top-3 player on "
-           "their own team, never a 20-point scorer or a 30-minute-a-"
-           "night player on their own team. Salaries are shown with "
-           "the fit on each team page (Basketball-Reference "
-           "contracts, display only), but they do not change the "
-           "score. This is a box-score "
-           "fit, a prior for lineup data, not a lineup prediction. "
-           "TradeScore is QualityGain plus FitGain minus the "
-           "availability discount, on this run from "
-           f"{_score_min:.2f} to {_score_max:.2f}, "
-           f"with QualityGain averaging {_q_mean:.2f} and FitGain "
-           f"{_f_mean:.2f}, so {_driver} drives the score more here; "
-           "it is a fit ranking, "
-           "not a prediction and not a pick. Each team page also "
-           "lists less-common alternatives: its best targets who do "
-           "not top many other teams' lists. "
-           "Full per-team lists in "
-           "<a href=\"data/team_needs_2026_27.csv\">"
-           "team_needs_2026_27.csv</a>.</p>",
+           "<p class=\"lede\">Each team's biggest holes, and the realistic "
+           "players who would fill them.</p>",
            f"<p class=\"note\">Only {len(_distinct)} distinct players "
            f"fill the {len(_all_top)} top-overall slots across the 30 "
            f"teams: the same best available role players top many "
@@ -805,7 +801,6 @@ def team_needs_section():
            f"the same list. Salaries help tell them apart on the team "
            f"pages: the same fit at $2.85M is a different suggestion "
            f"than the same fit at $19.55M.</p>",
-           f"<p class=\"warn\">{html.escape(DISCLAIMER)}</p>",
            "<div class=\"table-scroll\">"
            "<table class=\"ratings\"><thead><tr>"
            "<th data-t=\"text\">Team</th>"
@@ -851,6 +846,26 @@ def team_needs_section():
             f"{target}</td>"
             f"<td data-v=\"{score}\">{score}</td></tr>")
     out.append("</tbody></table></div>")
+    out.append(
+        "<p class=\"note\"><strong>Realistic</strong> is the point: "
+        "targets are only Rotation / depth, Elite role player, "
+        "Undervalued / buy-low, or High-value starter players, never a "
+        "top-3 player on their own team, never a 20-point scorer or a "
+        "30-minute-a-night player on their own team. Salaries are shown "
+        "with the fit on each team page (Basketball-Reference contracts, "
+        "display only), but they do not change the score. This is a "
+        "box-score fit, a prior for lineup data, not a lineup "
+        "prediction. TradeScore is QualityGain plus twice FitGain minus "
+        "the availability discount, on this run from "
+        f"{_score_min:.2f} to {_score_max:.2f}, with QualityGain "
+        f"averaging {_q_mean:.2f} and FitGain {_f_mean:.2f}, so {_driver} "
+        f"drives the score more here; it is a fit ranking, not a "
+        f"prediction and not a pick. Each team page leads with "
+        f"less-common fits: its best targets who do not top many other "
+        f"teams' lists, then the best available role players. Full "
+        f"per-team lists in "
+        f"<a href=\"data/team_needs_2026_27.csv\">team_needs_2026_27.csv</a>."
+        f"</p><p class=\"warn\">{html.escape(DISCLAIMER)}</p>")
     unfilled = [(t, k, v) for t, p in teams.items()
                 for k, v in p["targets"].get("unfilled_needs", {}).items()]
     if unfilled:
@@ -866,6 +881,32 @@ def _rank_str(team, key):
     """' (#n)' for a team's rank in one metric, or ''."""
     r = RANKS.get(key, {}).get(team)
     return f" (#{r})" if r is not None else ""
+
+
+def _not_played_table(players):
+    """Roster players with no minutes yet: Player, Pos, Status.
+
+    Status is the ESPN injury status when one is listed ("Out",
+    "Day-to-day"), else "DNP" when the player appeared in box
+    scores only as didNotPlay, else "Not in a box score yet".
+    These players have no profile page and no stats to show, so
+    they are listed separately from the roster table instead of
+    as blank rows in it.
+    """
+    parts = ['<table class="roster"><thead><tr><th>Player</th>'
+             "<th>Pos</th><th>Status</th>"
+             "</tr></thead><tbody>"]
+    for p in players:
+        pos = p.get("position") or "-"
+        status = p.get("status") or "-"
+        if p.get("injury_date"):
+            status += f" (since {p['injury_date']})"
+        parts.append(
+            f"<tr><td>{html.escape(p['name'])}</td>"
+            f"<td>{html.escape(pos)}</td>"
+            f"<td>{html.escape(status)}</td></tr>")
+    parts.append("</tbody></table>")
+    return "\n".join(parts)
 
 
 def _roster_table(roster, team=""):
@@ -1134,19 +1175,23 @@ def target_table_html(targets, team):
     """A target table: fit and money in the same row.
 
     Columns: player, fills, Q, F, TradeScore, target salary.
-    No Displaces or Loses column: the displaced player was
-    removed Nov 21, 2026 at Ron's request. No net change or
-    payroll after either, both needed a displaced salary.
+    Age is shown under the player name (ESPN roster pull,
+    display only). No Displaces or Loses column: the displaced
+    player was removed Nov 21, 2026 at Ron's request. No net
+    change or payroll after either, both needed a displaced
+    salary.
     """
     if not targets:
         return ""
     rows = []
     for s in targets:
+        _age = s.get("age")
+        _age_s = f", age {_age}" if _age is not None else ""
         rows.append(
             "<tr>"
             f"<td>{_target_link(s['name'], s['team'])}"
             f"<span class=\"sub\">{html.escape(s['team'])}, "
-            f"{html.escape(s['tier'])}, RPR {s['rpr']:.2f}</span></td>"
+            f"{html.escape(s['tier'])}, RPR {s['rpr']:.2f}{_age_s}</span></td>"
             f"<td>{html.escape(s['fills_need'])}</td>"
             f"<td class=\"num\">{s['quality_gain']:+.3f}</td>"
             f"<td class=\"num\">{s['fit_gain']:+.3f}</td>"
@@ -1181,15 +1226,15 @@ def team_page_html(team, row, slug_by_team):
     conf = row["conf"]
     _through, _n_games = DATA_THROUGH
     parts = [f"<h1>{html.escape(team)}</h1>",
+             _nav_html("../"),
              f"<p class=\"subtitle\">"
              f"{html.escape(conf)}ern Conference"
              f" &middot; Data through {_through} ({_n_games} games)"
              f" &middot; <a href=\"../index.html\">&larr; NBA "
              f"Ratings</a> &middot; "
              f"<a href=\"../distributions.html\">Distributions</a> "
-             f"&middot; <a href=\"../index.html#shooters\">SHARP "
-             f"shooters</a></p>",
-             f"<p class=\"warn\">{html.escape(DISCLAIMER)}</p>"]
+             f"&middot; <a href=\"../players.html#shooters\">SHARP "
+             f"shooters</a></p>"]
     parts.append(
         f"<p>Net rank #{row['rank']} &middot; AdjO {row['adj_o']}"
         f"{_rank_str(team, 'adj_o')} "
@@ -1255,11 +1300,11 @@ def team_page_html(team, row, slug_by_team):
                 f"{_sh['best_sharp']:+.2f}). SHARP counts threes and "
                 f"free throws only, not layups or dunks, so it does "
                 f"not reward finishers the way TS% does. "
-                f"<a href=\"../index.html#shooters\">SHARP shooters</a> "
+                f"<a href=\"../players.html#shooters\">SHARP shooters</a> "
                 f"&middot; <a href=\"../distributions.html\">Distributions</a></p>")
         _mq, _mf = _trade_means()
         _trade_note = (
-            "TradeScore is QualityGain plus FitGain minus the "
+            "TradeScore is QualityGain plus twice FitGain minus the "
             "availability discount. QualityGain is the target's "
             "RPR above the team's rotation-average RPR, scaled "
             "by his minutes, so he adds more to a weak rotation "
@@ -1267,20 +1312,35 @@ def team_page_html(team, row, slug_by_team):
             "this team actually needs above where the team already "
             "is, with diminishing returns, so the first rebounder "
             "counts more than the second, and it only counts gains. "
-            "No player is named as displaced: that part was removed "
+            "Fit counts double because a generic quality ranking "
+            "already exists on the GM board; this list is meant to "
+            "be team-specific. No player is named as displaced: that part was removed "
             "Nov 21, 2026. "
             + (f"On this run QualityGain averages {_mq:.2f} and "
                f"FitGain {_mf:.2f} across the top targets, so "
-               f"{'QualityGain drives the score more than fit does' if _mq >= _mf else 'fit drives the score more than quality does'} "
+               f"{'QualityGain drives the score more than fit does' if _mq >= 2 * _mf else 'fit drives the score more than quality does'} "
                f"here. "
                if _mq is not None else "")
             + "TradeScore is a fit ranking, not a prediction and not "
-            "a pick. Salaries are shown with the fit and do not "
+            "a pick. Salaries and ages are shown with the fit and do not "
             "change TradeScore.")
-        parts.append(f"<p class=\"note\">{_trade_note}</p>")
+        # Lead with the distinct list, not the global best list:
+        # the same best available role players top many teams'
+        # lists, so top_overall on its own reads as one league-wide
+        # ranking wearing a team costume.
+        distinct_first = needs["targets"].get("top_distinct", [])[:3]
         top = needs["targets"]["top_overall"][:3]
+        if distinct_first:
+            parts.append("<h4>Best fits for this team</h4>")
+            parts.append("<p class=\"note\">Targets who do not top "
+                         "many other teams' lists, so this list is "
+                         "actually team-specific.</p>")
+            parts.append(target_table_html(distinct_first, team))
         if top:
-            parts.append("<h4>Best realistic fits</h4>")
+            parts.append("<h4>Best available role players</h4>")
+            parts.append("<p class=\"note\">The best realistic "
+                         "targets overall, whether or not they also "
+                         "top other teams' lists.</p>")
             parts.append(target_table_html(top, team))
             # Payroll context for the team, from the top target's
             # payroll field (the same team payroll for every target
@@ -1342,6 +1402,9 @@ def team_page_html(team, row, slug_by_team):
                 "unfilled_needs", {}).items():
             parts.append(f"<p>{html.escape(need)}: "
                          f"{html.escape(reason)}</p>")
+        parts.append("<h3>Notes</h3>")
+        parts.append(f"<p class=\"note\">{_trade_note}</p>")
+        parts.append(f"<p class=\"warn\">{html.escape(DISCLAIMER)}</p>")
     games = LOGS["2026-27"]["logs"].get(LOG_IDX[team], [])
     names = LOGS["2026-27"]["teams"]
     parts.append("<h3>Game log</h3>")
@@ -1372,11 +1435,25 @@ def team_page_html(team, row, slug_by_team):
                      "row to see that player's RPR components, ORtg "
                      "(full) vs simple, and shooting. ORtg in the table "
                      "is the simple approximation (no assist credit); "
-                     "RPR is v1.2, our own "
+                      "RPR is v1.2, our own "
                      "rating, not KenPom's kPOY. Tier is the GM "
                      "board tier for that player.</p>")
     else:
         parts.append("<p>No roster data for this season.</p>")
+    not_played = NOT_PLAYED.get(team, [])
+    if not_played:
+        parts.append(f"<h3>Hasn't played yet ({len(not_played)})</h3>")
+        parts.append(_not_played_table(not_played))
+        parts.append('<p class="note">Roster players with no minutes in '
+                     "the games in this data. They have no profile page "
+                     "and no stats to show, so they are listed here "
+                     "instead of as blank rows in the roster above. "
+                     "Status is the ESPN injury status when one is "
+                     "listed, else DNP when the player appeared in box "
+                     "scores only as didNotPlay, else not in a box "
+                     "score yet. This is not missing data: team points "
+                     "summed from the player profiles match the game "
+                     "scores exactly.</p>")
     body = "\n".join(parts)
     # Player detail for this team's roster rows, embedded so the
     # page works with no network and no other file.
@@ -1452,16 +1529,27 @@ h3 { margin-top: 28px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
 th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
 th { background: #f6f8fa; }
+/* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
+   so its height is fixed at about 44px and nothing slides under it. */
 nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
-  border-bottom: 1px solid #d0d7de; padding: 8px 0; display: flex;
-  gap: 4px; flex-wrap: wrap; }
-nav.topnav a { padding: 4px 10px; border-radius: 6px; color: #0969da;
-  text-decoration: none; font-weight: 600; font-size: 14px; }
+  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+  gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+nav.topnav::-webkit-scrollbar { display: none; }
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+  text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
 nav.topnav a:hover { background: #eaeef2; }
-section, div[id] { scroll-margin-top: 54px; }
+nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+section, div[id] { scroll-margin-top: 60px; }
 table.ratings { font-size: 13px; }
 table.ratings th, table.ratings td { padding: 3px 8px; }
-table.ratings thead th { position: sticky; top: 40px; cursor: pointer;
+/* Dec 5, 2026: the table header is not sticky at any width. It was
+   sticky at top: 40px, assuming a one-line nav about 40px tall, but
+   the nav wrapped to two rows at 960px, so the header slid under it
+   and covered the first row on desktop too (SHARP rank 1, Curry).
+   Phones had the same failure and already unstuck both. */
+table.ratings thead th { cursor: pointer;
   user-select: none; }
 table.ratings thead th:hover { background: #eaeef2; }
 table.ratings thead th.sorted-asc::after { content: " \\25B2"; }
@@ -1498,20 +1586,14 @@ button.conf-tab { padding: 3px 9px; font-size: 12px;
   cursor: pointer; }
 button.conf-tab.active { background: #1f2328; color: #fff;
   border-color: #1f2328; }
-input.filter { padding: 6px 10px; font-size: 14px; width: 240px;
+input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
+  max-width: 320px; box-sizing: border-box;
   border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
 .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .leaders table { font-size: 15px; }
 .leaders td:nth-child(n+3) { text-align: right; }
 @media (max-width: 700px) {
   .leaders { grid-template-columns: 1fr; }
-  /* Phone: the sticky nav wraps to several lines tall (about 145px),
-     far more than the 40px the sticky table header assumes, so the
-     header sticks underneath the nav and covers the first row
-     (SHARP rank 1, Curry, was blanked out). Unstick both on phones;
-     nothing can overlap a row then. Desktop keeps sticky. */
-  nav.topnav { position: static; }
-  table.ratings thead th { position: static; }
 }
 .note { color: #656d76; font-size: 14px; }
 .skill-chart { max-width: 640px; margin: 8px 0 4px; }
@@ -1560,6 +1642,50 @@ table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
 .warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
   border-radius: 6px; }
+.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
+  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+  padding: 2px 8px; vertical-align: middle; margin-left: 8px;
+  white-space: nowrap; }
+.hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+.hub-cards { display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 0 0 8px; }
+a.hub-card { display: flex; flex-direction: column; min-height: 96px;
+  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #1f2328; background: #fff;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
+a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
+a.hub-card:active { background: #dbeafe; }
+a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
+  color: #0969da; margin-bottom: 4px; }
+a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
+  color: #656d76; }
+a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
+  font-size: 13px; font-weight: 700; color: #0969da; }
+@media (min-width: 700px) {
+  .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  a.hub-card { min-height: 110px; }
+}
+.top5-head { display: flex; flex-wrap: wrap; gap: 4px 12px;
+  align-items: baseline; justify-content: space-between; }
+.top5-head a { font-size: 14px; font-weight: 600;
+  text-decoration: none; }
+.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+  padding-top: 4px; }
+.site-notes summary { cursor: pointer; font-weight: 700;
+  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+.site-notes .subtitle { margin-top: 8px; }
+.detail-box { max-width: calc(100vw - 40px); }
+@media (max-width: 600px) {
+  .skill-row { grid-template-columns: 96px 1fr 36px; gap: 6px; }
+  .skill-label { font-size: 13px; }
+  .comp-row { grid-template-columns: 96px 1fr 40px; gap: 6px; }
+  .comp-row .comp-label { font-size: 13px; }
+  tr.detail td { overflow-wrap: anywhere; }
+}
 footer { margin-top: 48px; color: #656d76; font-size: 14px;
   border-top: 1px solid #d0d7de; padding-top: 16px; }
 """
@@ -1626,9 +1752,8 @@ function openPlayerDetail(row) {
       + "<br>Usage " + fmt1(d.poss_pct) + "% of team possessions"
       + (d.trend_ppg ? " - trend " + fmt1(d.trend_ppg) + " PPG vs season"
          : "")
-      + '<br><span class="pd-note">RPR v1.1 was ' + fmt2(d.rpr_v1_1)
-      + "; v1.2 recenters the counting terms on league averages, "
-      + "so an average player scores about 0.</span></div>";
+      + '<br><span class="pd-note">RPR v1.3 was ' + fmt2(d.rpr_v13)
+      + "; v1.3 half-weights defense, shrinks the counting terms by minutes, and gives no RPR under 5 games or 50 total minutes.</span></div>";
     td.innerHTML = html;
   }
   tr.appendChild(td);
@@ -1644,7 +1769,7 @@ function applyFilter(table) {
   var conf = table._conf || "";
   var rk = table._rookiesOnly || false;
   table.querySelectorAll("tbody tr:not(.detail)").forEach(function (r) {
-    var team = r.cells[1].textContent.toLowerCase();
+    var team = r.textContent.toLowerCase();
     var ok = (q === "" || team.indexOf(q) !== -1)
       && (conf === "" || r.dataset.conf === conf)
       && (!rk || r.dataset.rookie === "1");
@@ -1809,8 +1934,188 @@ TEAM_SHARP = {}
 CAP_LINES = {}
 SLUG_BY_NAME_TEAM = {}
 TEAM_PCT = {}
+# Roster players with no minutes yet, from
+# data/not_played_2026_27.json (built by not_played.py):
+# team -> list of {name, position, status, ...}. Populated in
+# main(); team_page_html reads it, never recomputes it.
+NOT_PLAYED = {}
+
+
+def load_not_played():
+    """team -> not-played roster players, or {} if the file is missing.
+
+    Missing file means no "Hasn't played yet" section on the team
+    pages, not a failed build (not_played.py runs in the daily
+    update before this build).
+    """
+    path = DATA / "not_played_2026_27.json"
+    if not path.exists():
+        return {}
+    doc = json.loads(path.read_text())
+    by_team = {}
+    for p in doc.get("players", []):
+        by_team.setdefault(p["team"], []).append(p)
+    return by_team
 BUILT = datetime.now(ZoneInfo("America/Chicago")).strftime("%B %-d, %Y")
 DATA_THROUGH = ("unknown", 0)
+
+
+def _nav_html(prefix=""):
+    """The shared topnav, on every page the builder writes.
+    prefix is "../" for pages under teams/ or players/."""
+    links = [("index.html", "Home"),
+             ("ratings.html", "Ratings"),
+             ("players.html", "Players"),
+             ("gm-board.html", "GM board"),
+             ("team-needs.html", "Team needs"),
+             ("distributions.html", "Distributions"),
+             ("buck.html", "BUCK"),
+             ("best-mvp.html", "Best MVP"),
+             ("rpr-research.html", "RPR research"),
+             ("how-to-read.html", "How to read")]
+    return ('<nav class="topnav">' + "".join(
+        f'<a href="{prefix}{href}">{label}</a>'
+        for href, label in links) + '</nav>')
+
+
+def _write_page(filename, title, body, include_logs=False,
+                include_rosters=False, include_detail=False):
+    """Write one split page with the shared CSS and the table JS.
+
+    Game-log, roster and player-detail JSON are embedded only
+    when the page needs them: ratings.html needs all three
+    (its expanded team rows show a roster, and roster rows
+    expand to player detail), players.html needs player detail
+    only, GM board / team needs / how-to-read need none. The
+    variables are always defined (empty when not included), so
+    the shared JS never throws on a page without them. The hub
+    is written by main() directly, not here: it has no tables
+    and carries no JSON at all."""
+    logs_json = json.dumps(LOGS if include_logs else {},
+                           separators=(",", ":"))
+    rosters_json = json.dumps(ROSTERS if include_rosters else {},
+                              separators=(",", ":"))
+    detail_json = json.dumps(PLAYER_DETAIL if include_detail else {},
+                             separators=(",", ":"))
+    through, n_games_data = DATA_THROUGH
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | NBA Ratings</title>
+<style>{CSS}</style>
+</head>
+<body>
+{body}
+<footer>
+<p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
+<a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through}
+({n_games_data} games). Built {BUILT}.</p>
+</footer>
+<script>var GAME_LOGS = {logs_json};</script>
+<script>var ROSTERS = {rosters_json};</script>
+<script>var PLAYER_DETAIL = {detail_json};</script>
+<script>{JS}</script>
+</body>
+</html>
+"""
+    out = HERE / filename
+    out.write_text(doc)
+    print(f"Wrote {out}: {len(doc)} bytes")
+    return len(doc)
+
+
+def _all_players_table(players):
+    """Every player with an RPR, sorted by RPR, for players.html.
+
+    The same columns as the old players/index.html directory,
+    with the GM tier from the team rosters. It sits inside a
+    <details> on the Players page so the page still opens on
+    the leaders and the top 100, not on a 475-row table."""
+    tier_by_key = {}
+    for team, roster in ROSTERS.get("2026-27", {}).items():
+        for p in roster:
+            tier_by_key[(p[0], team)] = p[8]
+    qualified = [p for p in players if p["rpr"]]
+    qualified.sort(key=lambda p: float(p["rpr"]), reverse=True)
+    out = ["<details><summary><strong>All players</strong> "
+           f"({len(qualified)} players, sorted by RPR)</summary>",
+           "<p class=\"note\">Every player with an RPR this season. "
+           "The filter box searches player and team names. Click a "
+           "player row for detail, or a player name for the full profile.</p>",
+           "<input class=\"filter\" type=\"search\" "
+           "placeholder=\"Filter players...\" data-table=\"all-players\">",
+           "<div class=\"table-scroll\">"
+           "<table class=\"ratings\" id=\"all-players\" data-renumber=\"1\">"
+           "<thead><tr>"
+           "<th data-t=\"num\">Rk</th>"
+           "<th data-t=\"text\">Player</th>"
+           "<th data-t=\"text\">Team</th>"
+           "<th data-t=\"text\">Pos</th>"
+           "<th data-t=\"num\">GP</th>"
+           "<th data-t=\"num\">PPG</th>"
+           "<th data-t=\"num\">ORtg (full)</th>"
+           "<th data-t=\"num\">%Poss</th>"
+           "<th data-t=\"num\">%Min</th>"
+           "<th data-t=\"num\">RPR</th>"
+           "<th data-t=\"text\">Tier</th>"
+           "</tr></thead><tbody>"]
+    for rank, p in enumerate(qualified, 1):
+        pos = p["position"] if p["position"] not in ("", "NA") else ""
+        tier = tier_by_key.get((p["name"], p["team"]), "")
+        out.append(
+            f"<tr class=\"player\" "
+            f"data-pid=\"{html.escape(p['name'])}|{html.escape(p['team'])}\">"
+            f"<td data-v=\"{rank}\">{rank}</td>"
+            f"<td data-v=\"{html.escape(p['name'].lower())}\">"
+            f"<a href=\"players/{player_slug(p['name'], p['athlete_id'], p['team'])}.html\">"
+            f"{html.escape(p['name'])}</a></td>"
+            f"<td data-v=\"{html.escape(p['team'].lower())}\">"
+            f"<a href=\"teams/{team_slug(p['team'])}.html\">"
+            f"{html.escape(p['team'])}</a></td>"
+            f"<td data-v=\"{html.escape(pos.lower())}\">"
+            f"{html.escape(pos) if pos else '-'}</td>"
+            f"<td data-v=\"{p['gp']}\">{p['gp']}</td>"
+            f"<td data-v=\"{p['pts_pg']}\">{p['pts_pg']}</td>"
+            f"<td data-v=\"{p.get('ortg_full') or ''}\">{p.get('ortg_full') or '-'}</td>"
+            f"<td data-v=\"{p['poss_pct']}\">{p['poss_pct']}</td>"
+            f"<td data-v=\"{p['min_pct']}\">{p['min_pct']}</td>"
+            f"<td data-v=\"{p['rpr']}\">{p['rpr']}</td>"
+            f"<td data-v=\"{html.escape(tier.lower())}\">"
+            f"{html.escape(tier) if tier else '-'}</td>"
+            f"</tr>")
+    out.append("</tbody></table></div></details>")
+    return "\n".join(out)
+
+
+def _how_to_read_html():
+    """How to read, as its own page: one plain line per idea first,
+    then the detail. The formulas are kept, demoted below the
+    one-line definitions, so a stranger gets the meaning first
+    and the method second."""
+    return """<section id="how-to-read"><h2>How to read this</h2>
+<p class="lede">What Net, AdjO, AdjD, RPR, SHARP, and BUCK mean, in plain English.</p>
+<h3>Getting around</h3>
+<p>The bar at the top jumps to the team ratings, the players, the GM board, or the team needs. East / West tabs above the team table filter to one conference; the filter box searches team names. Click a team name anywhere to open that team's own page, with its ratings, game log, and roster. Click a team row to see its game log and roster for the season right there. The <a href="rpr-research.html">RPR research</a> page ranks the free data sources that could improve RPR, with the proposed formulas, the validation gate, and what is not worth adding.</p>
+<h3>AdjO, AdjD, Net, AdjT</h3>
+<p>AdjO is points scored per 100 possessions, adjusted for opponent. AdjD is points allowed per 100 possessions, adjusted the same way. Net is AdjO minus AdjD, and it is the ranking. AdjT is adjusted tempo, possessions per game. The small number under each value is that team's rank in the metric; AdjD rank 1 is the best defense. W-L is the record in the games these ratings are built from, so W+L equals GP.</p>
+<h3>ORtg and RPR</h3>
+<p>ORtg is how many points a player produces per 100 possessions he uses. The tables show ORtg (full), the Oliver version with assist credit, falling back to shrunk simple ORtg where the full version is not available. Read it with %Poss: a high ORtg on tiny usage means less than the same ORtg on heavy usage.</p>
+<p>RPR v1.2 is our own single-number player rating, not KenPom's proprietary kPOY. An average player scores about 0, a star about +3 to +7. It starts from ORtg, shrunk toward the league average and adjusted for the defences the player faced, then adds playmaking, defense, and rebounding, each centered on the league average so an average player gets about 0 from them. There is no minutes floor in v1.2. Leaderboards only include players with at least 40% of their team's minutes, so a two-minute cameo cannot top the list. RPR_value = RPR v1.2 times GP / 82 is how much value a player has delivered so far; it is not part of the rating.</p>
+<details><summary>The RPR formula, in full</summary>
+<p>The ORtg that enters RPR is first shrunk toward the league-average ORtg (K = 200 possessions used) and adjusted for the defences the player faced (OppAdj, shrunk toward 0 with K = 150 possessions faced in November; K = 500 was for a full season and crushed the adjustment to about 0.1 points, so it is re-checked at mid-season). Defense is full-weighted in v1.2 (steals plus blocks at 1.0). The parallel v1.3 values are kept as rpr_v13, with the old values rpr_v1 and rpr_v1_1, in the CSVs; v1.3 half-weights defense, shrinks the counting terms by minutes, and gives no RPR under 5 games or 50 total minutes.</p>
+<p>How RPR was checked: v1.2 split-half reliability was 0.625, below v1.1's 0.691, while its team aggregation was 0.729 vs 0.67, so v1.2 was more honest at team level and less stable player to player. v1.3 is judged on both numbers in the run summary, not called an improvement on one alone. Click a player row to expand that player's detail: RPR components, ORtg (full) vs simple, TS%, GP, and the 3P% shrinkage applied.</p></details>
+<h3>SHARP</h3>
+<p>SHARP is extra points per game from threes and free throws above league average. It is not a percent. It counts threes and free throws only, not layups or dunks, so it does not reward finishers the way TS% does. See the <a href="players.html#shooters">best shooters</a>.</p>
+<h3>Rookies</h3>
+<p>A rookie is a player in his first NBA season, from the ESPN roster entry (experience.years == 0). The Rookies section ranks them by RPR with the same 40% minutes floor, and lists notable below-floor rookies separately. The Rookies only button on the top-100 table filters it to rookies. Age, height, and weight in the CSVs also come from the roster pull; a player on no current roster has no experience or bio fields. The 2025 draft class (Cooper Flagg, Cedric Coward) are second-year players in 2026-27 and are not rookies here.</p>
+<h3>BUCK</h3>
+<p>BUCK is RPR divided by the average salary over the years left on the deal, in $M, including this season, so years left enter through the average, not through an invented weight. 0 is average production per dollar, positive is above average per dollar, negative is below average however cheap. The Top 25 uses the same 40% minutes floor as the leaderboards. See the <a href="buck.html">BUCK page</a>.</p>
+<h3>Best MVP</h3>
+<p>The best MVP season in history, on the <a href="best-mvp.html">Best MVP page</a>. Every MVP winner ranked by combined PER, Win Shares, WS/48, BPM, and VORP from Basketball-Reference. The pick is Jordan 1987-88, ahead of LeBron 2008-09 and Jokic 2021-22. It is a historical page, separate from the 2026-27 ratings, and the daily update does not rebuild it.</p>
+<h3>Honest limits</h3>
+<p>About 15 games per team, so the order is still noisy. League-average prior only, no last-season prior, so the shrinkage pulls every player toward the same league average, rookies and veterans alike. Box-score only: no tracking, no on/off. RPR v1.2 adjusts ORtg for opponent defence; ORtg_full does not. Salaries on the team pages come from Basketball-Reference contracts and are display only: they do not change any rating or TradeScore, and a salary shown there does not prove a trade is legal. """ + html.escape(DISCLAIMER) + """ Full method in the README.</p></section>"""
 
 
 def data_through():
@@ -1847,6 +2152,7 @@ def main():
     log_names, log_entries = game_logs()
     LOGS["2026-27"] = {"teams": log_names, "logs": log_entries}
     ROSTERS["2026-27"] = rosters()
+    NOT_PLAYED.update(load_not_played())
     log_idx = {name: i for i, name in enumerate(log_names)}
     LOG_IDX.update(log_idx)
     rows_by_team = {r["team"]: r for r in rows}
@@ -1906,7 +2212,141 @@ def main():
     built = BUILT
     through, n_games_data = DATA_THROUGH
 
-    page = f"""<!DOCTYPE html>
+    # --- Split pages (Dec 5, 2026 makeover) ---
+    # The old single index.html was 419 KB and one long scroll;
+    # each new page carries only its own section plus the JSON it
+    # actually needs. The hub carries no JSON at all.
+    nav_only = (f"<h1>NBA Ratings</h1>\n"
+                f"<p class=\"datestamp\">Data through {through} "
+                f"({n_games_data} games)</p>\n"
+                f"{_nav_html()}")
+    median_gp = sorted(r["gp"] for r in rows)[len(rows) // 2]
+    provisional = median_gp < 20
+    prov_tag = (" <span class=\"prov-tag\">Provisional</span>"
+                if provisional else "")
+
+    # Ratings: team table only, one lede line, method in notes.
+    _write_page(
+        "ratings.html", "2026-27 Ratings",
+        nav_only
+        + f"<p class=\"lede\">The 30 NBA teams, ranked by Net rating."
+          f"{prov_tag}</p>"
+        + f"<section id=\"team-ratings\"><h2>2026-27 team ratings"
+          f"{prov_tag}</h2>{table_html}</section>"
+        + "<div class=\"site-notes\">"
+        + ("<p class=\"warn\">Early season: most teams have only about "
+           f"{median_gp} games so far. The ratings use a league-average "
+           "prior (no last-season prior: NBA teams change too much year "
+           "over year for one to help), so the top of the table is still "
+           "mostly noise, not a real ranking.</p>" if provisional else "")
+        + f"<p class=\"warn\">{html.escape(DISCLAIMER)}</p>"
+        + "</div>",
+        include_logs=True, include_rosters=True, include_detail=True)
+
+    # Players: leaders, SHARP, top 100, rookies, then all players.
+    _write_page(
+        "players.html", "Players",
+        nav_only
+        + "<p class=\"lede\">The best players so far, by RPR and by ORtg. "
+          "Tap a player for their full profile.</p>"
+        + "<section id=\"players\"><h2>Player leaders</h2>"
+        + leaders_html + "</section>"
+        + shooters_html
+        + top_html
+        + rookies_html
+        + _all_players_table(players),
+        include_detail=True)
+
+    # GM board and team needs: their own pages, lede first.
+    _write_page("gm-board.html", "GM acquisition board",
+                nav_only + gm_html)
+    _write_page("team-needs.html", "Team needs and trade fit",
+                nav_only + needs_html)
+
+    # How to read: method, definitions, honest limits.
+    _write_page("how-to-read.html", "How to read",
+                nav_only + _how_to_read_html())
+
+    # Home hub: title and data date, sticky nav, then the cards
+    # to every part of the site FIRST, then Top 5. The long
+    # method write-up, the provisional note, and the disclaimer
+    # all move to a notes section at the bottom, nothing is
+    # deleted, it just stops leading the page.
+    top5_rows = "".join(
+        f"<tr><td>{r['rank']}</td>"
+        f"<td><a href=\"teams/{team_slug(r['team'])}.html\">"
+        f"{html.escape(r['team'])}</a></td>"
+        f"<td>{r['net']}</td></tr>"
+        for r in rows[:5])
+    cards = [
+        ("ratings.html", "Ratings",
+         "All 30 teams, 2026-27. Sort, filter, conference tabs."),
+        ("players.html", "Players",
+         "Player leaders, top 100, rookies, and every player."),
+        ("gm-board.html", "GM board",
+         "Players grouped by what they give you and what they cost."),
+        ("team-needs.html", "Team needs",
+         "Each team's holes, and the realistic players who fill them."),
+        ("distributions.html", "Distributions",
+         "How every player is spread across each stat."),
+        ("buck.html", "BUCK",
+         "Best bang for your buck: RPR per $1M of salary."),
+        ("best-mvp.html", "Best MVP",
+         "The best MVP season ever, ranked by five metrics."),
+        ("rpr-research.html", "RPR research",
+         "Free data sources that could improve RPR, ranked."),
+        ("how-to-read.html", "How to read",
+         "What Net, AdjO, AdjD, RPR, SHARP, and BUCK mean."),
+    ]
+    cards_html = ("<p class=\"hub-intro\">Explore the site</p>"
+                  "<div class=\"hub-cards\">" + "".join(
+        f"<a class=\"hub-card\" href=\"{href}\"><strong>{title}</strong>"
+        f"<span class=\"hub-desc\">{desc}</span>"
+        f"<span class=\"hub-go\">Open &rarr;</span></a>"
+        for href, title, desc in cards) + "</div>")
+    hub = (nav_only
+           + cards_html
+           + "<div class=\"top5-head\"><h2>Top 5</h2>"
+             "<a href=\"ratings.html\">See full ratings &rarr;</a></div>"
+           + "<div class=\"table-scroll\"><table class=\"preds\">"
+             "<thead><tr><th>Rk</th><th>Team</th><th>Net</th>"
+             "</tr></thead><tbody>"
+           + top5_rows + "</tbody></table></div>"
+           + "<div class=\"site-notes\">"
+           + ("<p class=\"warn\"><strong>Provisional table.</strong> "
+              f"Most teams have only about {median_gp} games so far, "
+              "so the top 5 is a rough sketch until teams have about "
+              "20 games. See the Ratings page for the full note.</p>"
+              if provisional else "")
+           + f"<p class=\"warn\">{html.escape(DISCLAIMER)}</p>"
+           + "<details><summary>About this site</summary>"
+           + "<p class=\"subtitle\">NBA ratings in the style of RonPom "
+             "(College Ratings), built from free ESPN data. Adjusted "
+             "offense and defense per 100 possessions, solved properly "
+             "(damped Gauss-Seidel), league-average prior. Same ORtg, "
+             "%Poss, and RPR formulas as RonPom, adapted to 48-minute "
+             "games; RPR is v1.2.</p>"
+           + "<p class=\"note\">The site is split into pages: the "
+             "2026-27 table lives on Ratings, players on Players, and "
+             "the method on How to read. Old bookmarks to a section of "
+             "the home page still work, they jump to the right page. "
+             "Full method and limits: "
+             "<a href=\"how-to-read.html\">How to read</a>.</p>"
+           + "</details></div>"
+           + "<script>(function () {"
+             "var map = {\"#team-ratings\": "
+             "\"ratings.html#team-ratings\", "
+             "\"#players\": \"players.html#players\", "
+             "\"#top-players\": \"players.html#top-players\", "
+             "\"#shooters\": \"players.html#shooters\", "
+             "\"#rookies\": \"players.html#rookies\", "
+             "\"#gm-board\": \"gm-board.html\", "
+             "\"#team-needs\": \"team-needs.html\", "
+             "\"#how-to-read\": \"how-to-read.html\"};"
+             "var dest = map[location.hash];"
+             "if (dest) location.replace(dest);"
+             "})();</script>")
+    hub_doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -1915,150 +2355,22 @@ def main():
 <style>{CSS}</style>
 </head>
 <body>
-<h1>NBA Ratings</h1>
-<p class="subtitle">Data through {through} ({n_games_data} games). NBA
-ratings in the style of RonPom (College Ratings),
-built from free ESPN data. Adjusted offense and defense per 100
-possessions, solved properly (damped Gauss-Seidel), league-average
-prior. Same ORtg, %Poss, and RPR formulas as RonPom, adapted to
-48-minute games; RPR is v1.2 (recentered, see
-How to read this).</p>
-
-<nav class="topnav">
-<a href="#team-ratings">Team ratings</a>
-<a href="#players">Player leaders</a>
-<a href="#shooters">SHARP shooters</a>
-<a href="#top-players">Top players</a>
-<a href="#rookies">Rookies</a>
-<a href="#gm-board">GM board</a>
-<a href="#team-needs">Team needs</a>
-<a href="#how-to-read">How to read this</a>
-<a href="rpr-research.html">RPR research</a>
-<a href="distributions.html">Distributions</a>
-<a href="buck.html">BUCK</a>
-<a href="best-mvp.html">Best MVP</a>
-</nav>
-
-<section id="team-ratings"><h2>2026-27 team ratings</h2>
-<p class="warn">Early season: most teams have only about 15 games so far.
-The ratings use a league-average prior (no last-season prior: NBA
-teams change too much year over year for one to help), so the top of
-the table is still mostly noise, not a real ranking.</p>
-<p class="warn">{DISCLAIMER}</p>
-<p>{len(rows)} teams rated, {len(players)} players, {n_games} games.
-Click a column header to sort. Click a team name for that team's own
-page, or a team row to see its game log and roster here.</p>
-{table_html}
-</section>
-
-<section id="players"><h2>Player leaders</h2>
-{leaders_html}
-</section>
-
-{shooters_html}
-
-{top_html}
-
-{rookies_html}
-
-{gm_html}
-
-{needs_html}
-
-<section id="how-to-read"><h2>How to read this</h2>
-<p><strong>Getting around</strong>: the bar at the top jumps to the
-team ratings, the player leaders, the top 100 players, the
-rookies, or the GM board. East / West tabs above the team table filter to one
-conference; the filter box searches team names. Click a team name
-anywhere to open that team's own page, with its ratings, game log,
-and roster. Click a team row to see its game log and roster for the
-season right here. The <a href="rpr-research.html">RPR research</a> page
-ranks the free data sources that could improve RPR, with the proposed
-formulas, the validation gate, and what is not worth adding.</p>
-<p><strong>AdjO / AdjD</strong>: points scored and allowed per 100
-possessions, adjusted for opponent. The small number under each
-value is that team's rank in the metric; AdjD rank 1 is the best
-defense. <strong>Net</strong> is AdjO minus AdjD, and its rank is the
-Rk column. <strong>AdjT</strong> is adjusted tempo, possessions per
-game. <strong>Conf</strong> is East or West. <strong>W-L</strong> is
-the record in the games these ratings are built from, so W+L equals
-GP.</p>
-<p><strong>ORtg</strong> (players) is a simplified approximation:
-points per 100 possessions used, with no assist credit, so it
-underrates playmakers. Read it with %Poss. The tables show
-<strong>ORtg (full)</strong>, the Oliver version with assist credit,
-falling back to shrunk simple ORtg where the full version is not
-available. <strong>RPR v1.2</strong>
-is our own single-number player rating, not KenPom's proprietary
-kPOY: the ORtg that enters it is first shrunk toward the league-average ORtg (K = 200 possessions
-used) and adjusted for the defences the player faced (OppAdj,
-shrunk toward 0 with K = 500 possessions faced). On top of that,
-v1.2 recenters the counting terms (playmaking, defense,
-rebounding) on their league-average per-36 rates, so an average
-player scores about 0 from those terms and the median RPR is
-near 0, instead of every player getting free credit just for
-playing. The old values are kept as rpr_v1 and rpr_v1_1 in the
-CSVs. RPR_value = RPR v1.2 * GP / 82 is how
-much value a player has delivered so far; it is not part of the
-rating. Leaderboards only include players with at least 40% of their
-team's minutes, so a two-minute cameo cannot top the list.
-Click a player row to expand that player's detail: RPR
-components, ORtg (full) vs simple, TS%, GP, and the 3P%
-shrinkage applied.</p>
-<p><strong>Rookies</strong>: a rookie is a player in his first NBA
-season, from the ESPN roster entry (experience.years == 0).
-The Rookies section ranks them by RPR with the same 40% minutes
-floor, and lists notable below-floor rookies separately. The
-Rookies only button on the top-100 table filters it to rookies.
-Age, height, and weight in the CSVs also come from the roster
-pull; a player on no current roster has no experience or bio
-fields.</p>
-<p><strong>BUCK</strong>: best bang for your buck, on the
-<a href="buck.html">BUCK page</a> and as a stat on the
-<a href="distributions.html">Distributions</a> page. BUCK is RPR
-divided by the average salary over the years left on the deal,
-in $M, including this season, so years left enter through the
-average, not through an invented weight. 0 is average production
-per dollar, positive is above average per dollar, negative is
-below average however cheap. The Top 25 uses the same 40%
-minutes floor as the leaderboards.</p>
-<p><strong>Best MVP</strong>: the best MVP season in history, on the
-<a href="best-mvp.html">Best MVP page</a>. Every MVP winner ranked by
-combined PER, Win Shares, WS/48, BPM, and VORP from
-Basketball-Reference. The pick is Jordan 1987-88, ahead of LeBron
-2008-09 and Jokic 2021-22. It is a historical page, separate from
-the 2026-27 ratings, and the daily update does not rebuild it.</p>
-<p><strong>Honest limits</strong>: about 15 games per team, so the
-order is still noisy. League-average prior only, no last-season
-prior, so the shrinkage pulls every player toward the same league
-average, rookies and veterans alike. Box-score only: no tracking,
-no on/off. RPR v1.2 adjusts ORtg for opponent defence; ORtg_full
-does not. Salaries on the team pages come from Basketball-Reference
-contracts and are display only: they do not change any rating or
-TradeScore, and a salary shown there does not prove a trade is
-legal. {DISCLAIMER} Full
-method in the README.</p></section>
-
+{hub}
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
 <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through}
 ({n_games_data} games). Built {built}.</p>
 </footer>
-<script>var GAME_LOGS = {logs_json};</script>
-<script>var ROSTERS = {rosters_json};</script>
-<script>var PLAYER_DETAIL = {detail_json};</script>
-<script>{JS}</script>
 </body>
 </html>
 """
     out = HERE / "index.html"
-    out.write_text(page)
-    print(f"Wrote {out}: {len(page)} bytes")
+    out.write_text(hub_doc)
+    print(f"Wrote {out}: {len(hub_doc)} bytes")
     n_pages, n_bytes = build_team_pages(rows_by_team, slug_by_team)
     print(f"Wrote {n_pages} team pages in teams/: {n_bytes} bytes")
     print(f"Teams: {len(rows)}, players: {len(players)}, games: {n_games}, "
           f"league OffEff {league_o:.1f}, tempo {league_t:.1f}")
-
 
 if __name__ == "__main__":
     main()

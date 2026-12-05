@@ -3,9 +3,9 @@
 
 Output over input, in the site's own terms:
 
-    BUCK = RPR v1.3 / average salary over the remaining contract ($M)
+    BUCK = RPR v1.2 / average salary over the remaining contract ($M)
 
-RPR v1.3 is the output: a per-game value above an average player,
+RPR v1.2 is the output: a per-game value above an average player,
 already scaled by minutes, so 0 is average, +3 to +7 is a star,
 and a negative number is below average. The input is not just
 this season's salary. It is the average yearly salary over the
@@ -302,8 +302,41 @@ def _table(rows, title, rank_key, table_id=None):
     return "\n".join(out)
 
 
+def load_site_css():
+    """Shared site CSS, parsed out of build_page.py (RonPom pattern)."""
+    from pathlib import Path as _Path
+    try:
+        bp_src = (_Path(__file__).resolve().parent / "build_page.py").read_text()
+        start = bp_src.index('CSS = """') + len('CSS = """')
+        end = bp_src.index('"""', start)
+        return bp_src[start:end]
+    except (OSError, ValueError):
+        return ("body { font-family: sans-serif; max-width: 960px; "
+                "margin: 0 auto; padding: 24px 16px 64px; "
+                "line-height: 1.5; }")
+
+
+def nav_html():
+    """Shared topnav, same links as build_page._nav_html."""
+    links = [("index.html", "Home"),
+             ("ratings.html", "Ratings"),
+             ("players.html", "Players"),
+             ("gm-board.html", "GM board"),
+             ("team-needs.html", "Team needs"),
+             ("distributions.html", "Distributions"),
+             ("buck.html", "BUCK"),
+             ("best-mvp.html", "Best MVP"),
+             ("rpr-research.html", "RPR research"),
+             ("how-to-read.html", "How to read")]
+    return ('<nav class="topnav">' + "".join(
+        f'<a href="{href}">{label}</a>' for href, label in links)
+        + '</nav>')
+
+
 def build_page(rows, through, n_games, sal_doc, missing,
                n_eval_players=None):
+    site_css = load_site_css()
+    nav = nav_html()
     # n_eval_players is the current box-score player count, from
     # the eval file: the denominator for "matched of N" must read
     # the current run, not the salary file's own player_count,
@@ -394,25 +427,19 @@ def build_page(rows, through, n_games, sal_doc, missing,
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BUCK | NBA Ratings</title>
 <style>
-body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; max-width: 960px; margin: 0 auto; padding: 16px; line-height: 1.5; }}
-a {{ color: #0969da; }}
-h1 {{ font-size: 28px; margin: 8px 0 4px; }}
-h2 {{ border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 36px; }}
-.note {{ color: #656d76; font-size: 14px; }}
-.warn {{ background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px; padding: 10px 12px; }}
-.table-scroll {{ overflow-x: auto; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 14px; }}
-th, td {{ border-bottom: 1px solid #eaeef2; padding: 6px 8px; text-align: left; white-space: nowrap; }}
-th {{ cursor: pointer; }}
-td:nth-child(n+4) {{ text-align: right; font-variant-numeric: tabular-nums; }}
-.filter {{ width: 280px; padding: 8px 10px; font-size: 15px; border: 1px solid #d0d7de; border-radius: 6px; }}
+{site_css}
+table.sortable th {{ cursor: pointer; }}
+table.sortable td:nth-child(n+4) {{ text-align: right; font-variant-numeric: tabular-nums; }}
 </style>
 </head>
 <body>
-<p><a href="index.html">&larr; NBA Ratings</a> &middot; <a href="distributions.html">Distributions</a> &middot; <a href="players/index.html">All players</a></p>
+<h1>NBA Ratings</h1>
+<p class="datestamp">Data through {through} ({n_games} games)</p>
+{nav}
 <h1>BUCK: best bang for your buck</h1>
+<p class="lede">RPR per $1M of average salary over the years left on the deal. 0 is an average player, positive is above average per dollar.</p>
 <p class="note">Data through {through} ({n_games} games). {len(rows)} players with a salary and an RPR, {sal_doc.get("matched")} matched of {n_eval_players} in the box scores, {len(qualified)} qualified for the Top 25 below. Salaries fetched {sal_doc.get("fetch_date")}.</p>
-<p><strong>BUCK = RPR &divide; average salary over the remaining contract, in $M.</strong> RPR v1.3 is the output, a per-game value above an average player, already scaled by minutes, so 0 is average and +3 to +7 is a star. The input is the average yearly salary over the years left on the deal, including this season, not just this season's salary. BUCK now, shown for comparison, is RPR &divide; this season's salary only. BUCK total is RPR_value &divide; average salary, where RPR_value is RPR times GP / 82, so it rewards games played.</p>
+<p><strong>BUCK = RPR &divide; average salary over the remaining contract, in $M.</strong> RPR v1.2 is the output, a per-game value above an average player, already scaled by minutes, so 0 is average and +3 to +7 is a star. The input is the average yearly salary over the years left on the deal, including this season, not just this season's salary. BUCK now, shown for comparison, is RPR &divide; this season's salary only. BUCK total is RPR_value &divide; average salary, where RPR_value is RPR times GP / 82, so it rewards games played.</p>
 <p>That is how years left enter the formula, with no invented weight. A cheap year before a big extension is not a cheap player, and a flat cheap deal stays cheap. {' '.join(examples)}</p>
 <p class="warn"><strong>Read it as value, not as a pick.</strong> A negative BUCK is a below-average player, however cheap he is: cheap does not make a below-average player good value. The top of this list is role players on small deals, not stars, because salary varies about 40x across the league while RPR varies about 10 points. A star can be worth every dollar at a low BUCK and still be the player you want. Early-season RPR is noisy, and the future salaries are taken as listed in the Basketball-Reference contracts table, which does not label options, so the average can move when a contract option is declined or exercised. Some salaries look surprisingly low, and they are as listed, not a parse error: LeBron James is {_lebron_sal} for Philadelphia in 2026-27, and {_min_count} players are listed at exactly $2,449,421. Both were checked against the cached Basketball-Reference page, so BUCK uses them as listed. {gap_count} players have total remaining more than $10M above guaranteed. A * next to a 2027-28 salary means that salary is more than twice this season's salary, a cliff. {len(missing)} qualified players have no matched salary and are listed below, never guessed.</p>
 <p>Top 25 uses the same floor as the leaderboards: min 2 games and 40% of team minutes. Click a column header to sort any table on this page, and use the filter box to search the full qualified table by player or team name. Full data in <a href="data/buck_2026_27.csv">buck_2026_27.csv</a>. Ranks are on full-precision BUCK, display is rounded to 3 decimals.</p>
@@ -427,7 +454,7 @@ td:nth-child(n+4) {{ text-align: right; font-variant-numeric: tabular-nums; }}
 {missing_html}
 <input class="filter" type="search" placeholder="Filter players..." id="q">
 {_table(qualified, "All qualified players by BUCK", "buck_rank_qualified", table_id="all")}
-<p class="note">Ranks are competition ranks (1, 2, 2, 4) among qualified players. Players with no matched salary are excluded, never guessed. A player traded mid-season has one BUCK row per team stint, on the same contract, so Nique Clifford appears twice. Salaries: Basketball-Reference contracts page, fetched {sal_doc.get("fetch_date")}. RPR: v1.3, see the <a href="rpr-research.html">RPR research</a> page. The average salary does not reward years of control, it only punishes pay rises: at the same average price, a locked-in deal and an expiring deal get the same BUCK, and the tie-break by years left almost never fires. That is a limit of this version, not a feature.</p>
+<p class="note">Ranks are competition ranks (1, 2, 2, 4) among qualified players. Players with no matched salary are excluded, never guessed. A player traded mid-season has one BUCK row per team stint, on the same contract, so Nique Clifford appears twice. Salaries: Basketball-Reference contracts page, fetched {sal_doc.get("fetch_date")}. RPR: v1.2, see the <a href="rpr-research.html">RPR research</a> page. The average salary does not reward years of control, it only punishes pay rises: at the same average price, a locked-in deal and an expiring deal get the same BUCK, and the tie-break by years left almost never fires. That is a limit of this version, not a feature.</p>
 <footer><p>Data: ESPN public scoreboard and box scores, Basketball-Reference contracts. Code and full CSVs: <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>.</p></footer>
 <script>
 document.getElementById("q").addEventListener("input", function (e) {{
@@ -547,7 +574,7 @@ def main():
         "matched": sal_doc.get("matched"),
         "missing_qualified": missing,
         "method": (
-            "BUCK = RPR v1.3 / average salary over the remaining "
+            "BUCK = RPR v1.2 / average salary over the remaining "
             "contract ($M), including this season. years_left is the "
             "count of future seasons with a listed salary. "
             "BUCK_NOW = RPR / salary 2026-27 ($M). "

@@ -7,7 +7,14 @@ Reads data/players_2026_27_eval.json, data/sharp_2026_27.json
 and data/buck_2026_27.json. BUCK and the per-36 stats are
 qualified only (min 2 games, 40% of team minutes), like the
 BUCK page Top 25, so their Top 5 is not small-sample players.
-Values are kept to 3 decimals in
+RPR, ORtg and PPG Top 5s are qualified only too (Nov 23, 2026
+audit fix): before that the ORtg Top 5 was Bogoljub Markovic
+253.8 on 3 games. The chart itself still uses every player
+with a value, with its range capped at the 1st to 99th
+percentile; only the Top 5 list is floored. The footer counts
+are generated from the run, never hardcoded: a hardcoded
+footer once said Nov 19 / 226 games while the chart data was
+Nov 22 / 248 games. Values are kept to 3 decimals in
 the page data, so BUCK does not collapse into false ties.
 The search marker uses the same 1st to 99th percentile chart
 range as the bars, not the full min/max range.
@@ -85,6 +92,54 @@ TIPS = {
 }
 
 
+def load_site_css():
+    """Shared site CSS, parsed out of build_page.py (RonPom pattern).
+
+    Distributions keeps its own chart CSS as extra; the shared
+    sheet is what makes the nav, tables, lede, and footer match
+    the rest of the site. Falls back to a plain body rule if the
+    parse fails, so the page never breaks on a CSS edit."""
+    try:
+        bp_src = (ROOT / "build_page.py").read_text()
+        start = bp_src.index('CSS = """') + len('CSS = """')
+        end = bp_src.index('"""', start)
+        return bp_src[start:end]
+    except (OSError, ValueError):
+        return ("body { font-family: sans-serif; max-width: 960px; "
+                "margin: 0 auto; padding: 24px 16px 64px; "
+                "line-height: 1.5; }")
+
+
+def nav_html():
+    """Shared topnav, same links as build_page._nav_html."""
+    links = [("index.html", "Home"),
+             ("ratings.html", "Ratings"),
+             ("players.html", "Players"),
+             ("gm-board.html", "GM board"),
+             ("team-needs.html", "Team needs"),
+             ("distributions.html", "Distributions"),
+             ("buck.html", "BUCK"),
+             ("best-mvp.html", "Best MVP"),
+             ("rpr-research.html", "RPR research"),
+             ("how-to-read.html", "How to read")]
+    return ('<nav class="topnav">' + "".join(
+        f'<a href="{href}">{label}</a>' for href, label in links)
+        + '</nav>')
+
+
+def data_through():
+    """(display date, n_games) from the games file, never hardcoded."""
+    import datetime
+    games = json.loads((DATA / "games_2026_27.json").read_text())
+    played = [g for g in games
+              if not (g["home_score"] == 0 and g["away_score"] == 0)
+              and not g.get("stats_missing")]
+    last = max(g["date"] for g in played) if played else None
+    disp = (datetime.datetime.strptime(last, "%Y%m%d")
+            .strftime("%B %-d, %Y") if last else "unknown")
+    return disp, len(played)
+
+
 def build_players():
     eval_doc = json.loads((DATA / "players_2026_27_eval.json").read_text())
     sharp_doc = json.loads((DATA / "sharp_2026_27.json").read_text())
@@ -146,10 +201,7 @@ HTML = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stat distributions | NBA Ratings</title>
 <style>
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #1f2328; max-width: 920px; margin: 0 auto; padding: 16px; line-height: 1.5; }
-a { color: #0969da; }
-h1 { font-size: 28px; margin: 8px 0 4px; }
-.note { color: #656d76; font-size: 14px; }
+__SITE_CSS__
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .chips button { padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 999px; background: #fff; font-size: 14px; cursor: pointer; }
 .chips button.on { background: #0969da; color: #fff; border-color: #0969da; }
@@ -178,9 +230,12 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 </style>
 </head>
 <body>
-<p><a href="index.html">&larr; NBA Ratings</a> &middot; <a href="buck.html">BUCK</a> &middot; <a href="best-mvp.html">Best MVP</a> &middot; <a href="players/index.html">All players</a></p>
+<h1>NBA Ratings</h1>
+<p class="datestamp">__DATA_THROUGH__</p>
+__NAV_HTML__
 <h1>Stat distributions</h1>
-<p class="note">Pick a stat and the chart builds its distribution from every player with a value for that stat. The bars are the histogram, the smooth blue line follows the shape of the data, and the grey dashed line is the league average. Hover or tap a bar to see the players in that range. Search a name to mark where that player sits. Per-36 stats use qualified players only (min 2 games, 40% of team minutes), so a few minutes of hot shooting cannot top the chart.</p>
+<p class="lede">Pick a stat and the chart builds its distribution from every player with a value for that stat.</p>
+<p class="note">The bars are the histogram, the smooth blue line follows the shape of the data, and the grey dashed line is the league average. Hover or tap a bar to see the players in that range. Search a name to mark where that player sits. Per-36 stats use qualified players only (min 2 games, 40% of team minutes), so a few minutes of hot shooting cannot top the chart. The Top 5 list below uses qualified players only for RPR, ORtg, PPG, BUCK and every per-36 stat, for the same reason; the chart and the summary still use every player.</p>
 <div class="chips" id="chips"></div>
 <p class="note" id="tip"></p>
 <div class="searchrow">
@@ -194,7 +249,7 @@ h1 { font-size: 28px; margin: 8px 0 4px; }
 <p class="summary" id="summary"></p>
 <h2>Top 5</h2>
 <ol class="top5" id="top5"></ol>
-<p class="note">Data through November 19, 2026 (226 games). SHARP has 211 qualified players (5+ games, 20+ minutes per game); BUCK has 183 qualified players (min 2 games, 40% of team minutes) out of 406 with a matched salary; per-36 stats have 184 qualified players (min 2 games, 40% of team minutes); every other stat uses all 475 players with a value.</p>
+<p class="note">__FOOTER__</p>
 <script>
 const PLAYERS = __DATA_JSON__;
 const STATS = __STATS_JSON__;
@@ -314,7 +369,13 @@ function build(stat) {
     "  \u00b7  Lowest: " + fmt(stat, vals[0]) + "  \u00b7  Highest: " + fmt(stat, vals[n - 1]);
   if (outside) document.getElementById("summary").textContent +=
     "  \u00b7  Chart shows the 1st to 99th percentile (" + fmt(stat, pLo) + " to " + fmt(stat, pHi) + "); " + outside + " players outside that range are grouped in the end bins.";
-  const top = [...rows].sort((a, b) => b.v - a.v).slice(0, 5);
+  // Top 5 is qualified only for RPR, ORtg and PPG as well as
+  // BUCK and per-36 stats: without the floor the ORtg Top 5
+  // was a 3-game benchwarmer at 253.8. The chart above still
+  // uses every player; only this list is floored.
+  const topPool = (stat === "RPR" || stat === "ORtg" || stat === "PPG" || qualifiedOnly)
+    ? rows.filter(r => r.p.q) : rows;
+  const top = [...topPool].sort((a, b) => b.v - a.v).slice(0, 5);
   document.getElementById("top5").innerHTML = top.map(r =>
     '<li><a href="players/' + r.p.slug + '.html">' + r.p.name + '</a> (' + r.p.team + ') ' + fmt(stat, r.v) + '</li>').join("");
   document.getElementById("binpanel").innerHTML = '<h3>Players in this range</h3><p class="note">Hover or tap a bar to see the players in that range.</p>';
@@ -408,16 +469,48 @@ build("PPG");
 """
 
 
+def _footer(players):
+    """Footer counts, generated from this run, never hardcoded."""
+    import datetime
+    games = json.loads((DATA / "games_2026_27.json").read_text())
+    played = [g for g in games
+              if not (g["home_score"] == 0 and g["away_score"] == 0)
+              and not g.get("stats_missing")]
+    last = max(g["date"] for g in played) if played else None
+    disp = (datetime.datetime.strptime(last, "%Y%m%d")
+            .strftime("%B %-d, %Y") if last else "unknown")
+    sharp_doc = json.loads((DATA / "sharp_2026_27.json").read_text())
+    n_sharp = len(sharp_doc.get("players", []))
+    buck_doc = json.loads((DATA / "buck_2026_27.json").read_text())
+    buck_qual = sum(1 for p in buck_doc.get("players", [])
+                    if p.get("qualified"))
+    buck_matched = buck_doc.get("matched", len(buck_doc.get("players", [])))
+    per36_qual = sum(1 for p in players if p["q"])
+    return (f"Data through {disp} ({len(played)} games). SHARP has "
+            f"{n_sharp} qualified players (5+ games, 20+ minutes per "
+            f"game); BUCK has {buck_qual} qualified players (min 2 "
+            f"games, 40% of team minutes) out of {buck_matched} with "
+            f"a matched salary; per-36 stats have {per36_qual} "
+            f"qualified players (min 2 games, 40% of team minutes); "
+            f"RPR, ORtg and PPG Top 5s are qualified only too; every "
+            f"other stat uses all {len(players)} players with a value.")
+
+
 def main():
     players = build_players()
     stats_json = json.dumps([
         {"key": k, "label": lab, "dec": dec, "pct": pct}
         for k, lab, dec, pct in STATS
     ])
+    through, n_games = data_through()
     html = (HTML
             .replace("__DATA_JSON__", json.dumps(players, separators=(",", ":")))
             .replace("__STATS_JSON__", stats_json)
-            .replace("__TIPS_JSON__", json.dumps(TIPS)))
+            .replace("__TIPS_JSON__", json.dumps(TIPS))
+            .replace("__SITE_CSS__", load_site_css())
+            .replace("__NAV_HTML__", nav_html())
+            .replace("__DATA_THROUGH__", f"Data through {through} ({n_games} games)")
+            .replace("__FOOTER__", _footer(players)))
     (ROOT / "distributions.html").write_text(html)
     counts = {}
     for k, _, _, _ in STATS:
