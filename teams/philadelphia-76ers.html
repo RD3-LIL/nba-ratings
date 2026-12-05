@@ -15,16 +15,27 @@ h3 { margin-top: 28px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
 th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
 th { background: #f6f8fa; }
+/* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
+   so its height is fixed at about 44px and nothing slides under it. */
 nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
-  border-bottom: 1px solid #d0d7de; padding: 8px 0; display: flex;
-  gap: 4px; flex-wrap: wrap; }
-nav.topnav a { padding: 4px 10px; border-radius: 6px; color: #0969da;
-  text-decoration: none; font-weight: 600; font-size: 14px; }
+  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+  gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+nav.topnav::-webkit-scrollbar { display: none; }
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+  text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
 nav.topnav a:hover { background: #eaeef2; }
-section, div[id] { scroll-margin-top: 54px; }
+nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+section, div[id] { scroll-margin-top: 60px; }
 table.ratings { font-size: 13px; }
 table.ratings th, table.ratings td { padding: 3px 8px; }
-table.ratings thead th { position: sticky; top: 40px; cursor: pointer;
+/* Dec 5, 2026: the table header is not sticky at any width. It was
+   sticky at top: 40px, assuming a one-line nav about 40px tall, but
+   the nav wrapped to two rows at 960px, so the header slid under it
+   and covered the first row on desktop too (SHARP rank 1, Curry).
+   Phones had the same failure and already unstuck both. */
+table.ratings thead th { cursor: pointer;
   user-select: none; }
 table.ratings thead th:hover { background: #eaeef2; }
 table.ratings thead th.sorted-asc::after { content: " \25B2"; }
@@ -61,20 +72,14 @@ button.conf-tab { padding: 3px 9px; font-size: 12px;
   cursor: pointer; }
 button.conf-tab.active { background: #1f2328; color: #fff;
   border-color: #1f2328; }
-input.filter { padding: 6px 10px; font-size: 14px; width: 240px;
+input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
+  max-width: 320px; box-sizing: border-box;
   border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
 .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .leaders table { font-size: 15px; }
 .leaders td:nth-child(n+3) { text-align: right; }
 @media (max-width: 700px) {
   .leaders { grid-template-columns: 1fr; }
-  /* Phone: the sticky nav wraps to several lines tall (about 145px),
-     far more than the 40px the sticky table header assumes, so the
-     header sticks underneath the nav and covers the first row
-     (SHARP rank 1, Curry, was blanked out). Unstick both on phones;
-     nothing can overlap a row then. Desktop keeps sticky. */
-  nav.topnav { position: static; }
-  table.ratings thead th { position: static; }
 }
 .note { color: #656d76; font-size: 14px; }
 .skill-chart { max-width: 640px; margin: 8px 0 4px; }
@@ -123,14 +128,58 @@ table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
 .warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
   border-radius: 6px; }
+.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
+  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+  padding: 2px 8px; vertical-align: middle; margin-left: 8px;
+  white-space: nowrap; }
+.hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+.hub-cards { display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 0 0 8px; }
+a.hub-card { display: flex; flex-direction: column; min-height: 96px;
+  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #1f2328; background: #fff;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
+a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
+a.hub-card:active { background: #dbeafe; }
+a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
+  color: #0969da; margin-bottom: 4px; }
+a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
+  color: #656d76; }
+a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
+  font-size: 13px; font-weight: 700; color: #0969da; }
+@media (min-width: 700px) {
+  .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  a.hub-card { min-height: 110px; }
+}
+.top5-head { display: flex; flex-wrap: wrap; gap: 4px 12px;
+  align-items: baseline; justify-content: space-between; }
+.top5-head a { font-size: 14px; font-weight: 600;
+  text-decoration: none; }
+.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+  padding-top: 4px; }
+.site-notes summary { cursor: pointer; font-weight: 700;
+  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+.site-notes .subtitle { margin-top: 8px; }
+.detail-box { max-width: calc(100vw - 40px); }
+@media (max-width: 600px) {
+  .skill-row { grid-template-columns: 96px 1fr 36px; gap: 6px; }
+  .skill-label { font-size: 13px; }
+  .comp-row { grid-template-columns: 96px 1fr 40px; gap: 6px; }
+  .comp-row .comp-label { font-size: 13px; }
+  tr.detail td { overflow-wrap: anywhere; }
+}
 footer { margin-top: 48px; color: #656d76; font-size: 14px;
   border-top: 1px solid #d0d7de; padding-top: 16px; }
 </style>
 </head>
 <body>
 <h1>Philadelphia 76ers</h1>
-<p class="subtitle">Eastern Conference &middot; Data through November 27, 2026 (271 games) &middot; <a href="../index.html">&larr; NBA Ratings</a> &middot; <a href="../distributions.html">Distributions</a> &middot; <a href="../index.html#shooters">SHARP shooters</a></p>
-<p class="warn">Teams reflect the 2026-27 rosters after a busy 2026 offseason: Giannis Antetokounmpo to Miami, LeBron James to Philadelphia, Walker Kessler to the Lakers, and Anthony Davis to Washington, among others.</p>
+<nav class="topnav"><a href="../index.html">Home</a><a href="../ratings.html">Ratings</a><a href="../players.html">Players</a><a href="../gm-board.html">GM board</a><a href="../team-needs.html">Team needs</a><a href="../distributions.html">Distributions</a><a href="../buck.html">BUCK</a><a href="../best-mvp.html">Best MVP</a><a href="../rpr-research.html">RPR research</a><a href="../how-to-read.html">How to read</a></nav>
+<p class="subtitle">Eastern Conference &middot; Data through November 27, 2026 (271 games) &middot; <a href="../index.html">&larr; NBA Ratings</a> &middot; <a href="../distributions.html">Distributions</a> &middot; <a href="../players.html#shooters">SHARP shooters</a></p>
 <p>Net rank #11 &middot; AdjO 112.5 (#10) &middot; AdjD 110.3 (#13) &middot; Net 2.2 &middot; AdjT 101.3 (#21) &middot; 16-3</p>
 <h3>Team needs</h3>
 <p>Star: Tyrese Maxey (RPR 1.65). Star here means the highest-RPR qualifying player on the team, not the most famous player. &middot; Top needs: shooting, rebounding, rim_protection</p>
@@ -144,8 +193,7 @@ footer { margin-top: 48px; color: #656d76; font-size: 14px;
 <p><strong>Strengths</strong> (above average, blue bars above): offense (AdjO 112.5, 68th pct); shooting (eFG%) (65th pct); ball security (TOV%) (98th pct); getting to the line (FT rate) (78th pct); opponent shooting (opp eFG%) (68th pct); defensive rebounding (DREB%) (72nd pct)<br><strong>Weaknesses</strong> (below average, orange bars above): offensive rebounding (OREB%) (5th pct); forcing turnovers (opp TOV%) (18th pct)</p>
 <h4>Rotation skill profile (percentile, minutes-weighted)</h4><p class="note">Top 9 players by minutes. Each skill is percentile-ranked against every player in the league with 150+ minutes (bench scoring is ranked bench-only, and the team bench skill is bench-only), then minutes-weighted. The grey line is the 60th percentile target: orange bars below it are the holes. Shooting: 3PM per 36; Playmaking: AST per 36; Rebounding: REB per 36; Rim protection: BLK per 36; Perimeter defence: STL per 36 plus half-weight BLK per 36; Bench scoring: PTS per 36, players under 60% of team minutes.</p><div class="skill-chart"><div class="skill-row" title="3PM per 36; raw rate 1.92 per 36"><span class="skill-label">Shooting</span><span class="skill-track"><span class="skill-fill below" style="width:47%"></span><span class="skill-target"></span></span><span class="skill-value">47</span></div><div class="skill-row" title="AST per 36; raw rate 4.22 per 36"><span class="skill-label">Playmaking</span><span class="skill-track"><span class="skill-fill below" style="width:58%"></span><span class="skill-target"></span></span><span class="skill-value">58</span></div><div class="skill-row" title="REB per 36; raw rate 6.19 per 36"><span class="skill-label">Rebounding</span><span class="skill-track"><span class="skill-fill below" style="width:48%"></span><span class="skill-target"></span></span><span class="skill-value">48</span></div><div class="skill-row" title="BLK per 36; raw rate 0.56 per 36"><span class="skill-label">Rim protection</span><span class="skill-track"><span class="skill-fill below" style="width:47%"></span><span class="skill-target"></span></span><span class="skill-value">47</span></div><div class="skill-row" title="STL per 36 plus half-weight BLK per 36; raw rate 1.50 per 36"><span class="skill-label">Perimeter defence</span><span class="skill-track"><span class="skill-fill below" style="width:49%"></span><span class="skill-target"></span></span><span class="skill-value">49</span></div><div class="skill-row" title="PTS per 36, players under 60% of team minutes; raw rate 16.80 per 36"><span class="skill-label">Bench scoring</span><span class="skill-track"><span class="skill-fill above" style="width:62%"></span><span class="skill-target"></span></span><span class="skill-value">62</span></div></div><p class="note">Raw rates behind the bars: Shooting: 1.92 per 36 (47th percentile); Playmaking: 4.22 per 36 (58th percentile); Rebounding: 6.19 per 36 (48th percentile); Rim protection: 0.56 per 36 (47th percentile); Perimeter defence: 1.50 per 36 (49th percentile); Bench scoring: 16.80 per 36 (62nd percentile).</p>
 <h4>Needs, ranked</h4><p>shooting: 47th percentile, 13 points below the 60th percentile target and 3 points below league average<br>rebounding: 48th percentile, 12 points below the 60th percentile target and 2 points below league average<br>rim_protection: 47th percentile, 13 points below the 60th percentile target and 3 points below league average</p>
-<p>Shooting, by SHARP: this team is +0.17 points per game above league average from threes and free throws, from its 8 qualifying shooters (best: <a href="../players/tyrese-maxey-4431678-philadelphia-76ers.html">Tyrese Maxey</a> +0.63). SHARP counts threes and free throws only, not layups or dunks, so it does not reward finishers the way TS% does. <a href="../index.html#shooters">SHARP shooters</a> &middot; <a href="../distributions.html">Distributions</a></p>
-<p class="note">TradeScore is QualityGain plus twice FitGain minus the availability discount. QualityGain is the target's RPR above the team's rotation-average RPR, scaled by his minutes, so he adds more to a weak rotation than to a strong one. FitGain is how much he lifts the skills this team actually needs above where the team already is, with diminishing returns, so the first rebounder counts more than the second, and it only counts gains. Fit counts double because a generic quality ranking already exists on the GM board; this list is meant to be team-specific. No player is named as displaced: that part was removed Nov 21, 2026. On this run QualityGain averages 0.06 and FitGain 0.06 across the top targets, so fit drives the score more than quality does here. TradeScore is a fit ranking, not a prediction and not a pick. Salaries and ages are shown with the fit and do not change TradeScore.</p>
+<p>Shooting, by SHARP: this team is +0.17 points per game above league average from threes and free throws, from its 8 qualifying shooters (best: <a href="../players/tyrese-maxey-4431678-philadelphia-76ers.html">Tyrese Maxey</a> +0.63). SHARP counts threes and free throws only, not layups or dunks, so it does not reward finishers the way TS% does. <a href="../players.html#shooters">SHARP shooters</a> &middot; <a href="../distributions.html">Distributions</a></p>
 <h4>Best fits for this team</h4>
 <p class="note">Targets who do not top many other teams' lists, so this list is actually team-specific.</p>
 <div class="table-scroll"><table class="targets"><thead><tr><th>Player</th><th>Fills</th><th>Q</th><th>F</th><th>TradeScore</th><th>Target salary</th></tr></thead><tbody><tr><td><a href="../players/jakob-poeltl-3134908-toronto-raptors.html">Jakob Poeltl</a><span class="sub">Toronto Raptors, Elite role player, RPR 1.11, age 31</span></td><td>rebounding</td><td class="num">+0.076</td><td class="num">+0.066</td><td class="num">0.208</td><td class="num">$19.50M</td></tr><tr><td><a href="../players/aday-mara-5174983-oklahoma-city-thunder.html">Aday Mara</a><span class="sub">Oklahoma City Thunder, Elite role player, RPR 1.08, age 21</span></td><td>rebounding</td><td class="num">+0.066</td><td class="num">+0.054</td><td class="num">0.174</td><td class="num">$5.79M</td></tr><tr><td><a href="../players/precious-achiuwa-4431679-sacramento-kings.html">Precious Achiuwa</a><span class="sub">Sacramento Kings, Rotation / depth, RPR 0.38, age 27</span></td><td>rebounding</td><td class="num">+0.001</td><td class="num">+0.068</td><td class="num">0.137</td><td class="num">$5.48M</td></tr></tbody></table></div>
@@ -161,6 +209,9 @@ footer { margin-top: 48px; color: #656d76; font-size: 14px;
 <p><strong>rim_protection</strong> (47th percentile, 13 points below the 60th percentile target)</p>
 <div class="table-scroll"><table class="targets"><thead><tr><th>Player</th><th>Fills</th><th>Q</th><th>F</th><th>TradeScore</th><th>Target salary</th></tr></thead><tbody><tr><td><a href="../players/zaccharie-risacher-5211175-dallas-mavericks.html">Zaccharie Risacher</a><span class="sub">Dallas Mavericks, Rotation / depth, RPR 0.25, age 21</span></td><td>rim_protection</td><td class="num">-0.012</td><td class="num">+0.064</td><td class="num">0.116</td><td class="num">$13.83M</td></tr><tr><td><a href="../players/al-horford-3213-golden-state-warriors.html">Al Horford</a><span class="sub">Golden State Warriors, Rotation / depth, RPR 0.55, age 40</span></td><td>rim_protection</td><td class="num">+0.013</td><td class="num">+0.058</td><td class="num">0.116</td><td class="num">$6.82M</td></tr><tr><td><a href="../players/collin-murray-boyles-5093267-toronto-raptors.html">Collin Murray-Boyles</a><span class="sub">Toronto Raptors, Rotation / depth, RPR 0.17, age 21</span></td><td>rim_protection</td><td class="num">-0.019</td><td class="num">+0.065</td><td class="num">0.110</td><td class="num">$6.65M</td></tr></tbody></table></div>
 <p>Less-common alternatives (best targets who do not top many other teams' lists): <a href="../players/aday-mara-5174983-oklahoma-city-thunder.html">Aday Mara</a> (Oklahoma City Thunder, $5.79M, TradeScore 0.174); <a href="../players/precious-achiuwa-4431679-sacramento-kings.html">Precious Achiuwa</a> (Sacramento Kings, $5.48M, TradeScore 0.137)</p>
+<h3>Notes</h3>
+<p class="note">TradeScore is QualityGain plus twice FitGain minus the availability discount. QualityGain is the target's RPR above the team's rotation-average RPR, scaled by his minutes, so he adds more to a weak rotation than to a strong one. FitGain is how much he lifts the skills this team actually needs above where the team already is, with diminishing returns, so the first rebounder counts more than the second, and it only counts gains. Fit counts double because a generic quality ranking already exists on the GM board; this list is meant to be team-specific. No player is named as displaced: that part was removed Nov 21, 2026. On this run QualityGain averages 0.06 and FitGain 0.06 across the top targets, so fit drives the score more than quality does here. TradeScore is a fit ranking, not a prediction and not a pick. Salaries and ages are shown with the fit and do not change TradeScore.</p>
+<p class="warn">Teams reflect the 2026-27 rosters after a busy 2026 offseason: Giannis Antetokounmpo to Miami, LeBron James to Philadelphia, Walker Kessler to the Lakers, and Anthony Davis to Washington, among others.</p>
 <h3>Game log</h3>
 <table class="gamelog"><thead><tr><th>Date</th><th>Opponent</th><th>Venue</th><th>Result</th><th>Score</th></tr></thead><tbody>
 <tr><td>10/20</td><td><a href="new-york-knicks.html">New York Knicks</a></td><td>A</td><td>W</td><td>106-100</td></tr>
@@ -211,7 +262,7 @@ footer { margin-top: 48px; color: #656d76; font-size: 14px;
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
 <a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through November 27, 2026 (271 games).
-Built November 28, 2026.</p>
+Built December 5, 2026.</p>
 </footer>
 <script>var PLAYER_DETAIL = {"Tyrese Maxey|Philadelphia 76ers":{"name":"Tyrese Maxey","team":"Philadelphia 76ers","position":"G","rpr":"1.65","rpr_v1_1":"6.06","scoring":"1.9","playmaking":"0.9","defense":"-0.34","rebounding":"-0.82","ortg_full":"111.58","ortg_simple":"113.09","ortg_shrunk":"108.7","ortg_adj":"108.3","opp_adj":"0.43","ts_pct":"0.63","fg3_pct":"0.36","fg3_pct_shrunk":"0.353","gp":"18","min_pct":"70.61","mpg":"35.78","poss_pct":"27.22","trend_ppg":"-5.17","last7_gp":"3"},"Jaylen Brown|Philadelphia 76ers":{"name":"Jaylen Brown","team":"Philadelphia 76ers","position":"G","rpr":"-0.27","rpr_v1_1":"3.87","scoring":"0.17","playmaking":"-0.32","defense":"-0.16","rebounding":"0.04","ortg_full":"100.74","ortg_simple":"101.83","ortg_shrunk":"101.1","ortg_adj":"100.7","opp_adj":"0.42","ts_pct":"0.57","fg3_pct":"0.38","fg3_pct_shrunk":"0.354","gp":"15","min_pct":"55.15","mpg":"33.53","poss_pct":"27.15","trend_ppg":"-15.47","last7_gp":"1"},"Joel Embiid|Philadelphia 76ers":{"name":"Joel Embiid","team":"Philadelphia 76ers","position":"C","rpr":"-0.36","rpr_v1_1":"3.56","scoring":"-1.25","playmaking":"-0.08","defense":"0.14","rebounding":"0.83","ortg_full":"95.4","ortg_simple":"91.55","ortg_shrunk":"94.7","ortg_adj":"94.2","opp_adj":"0.55","ts_pct":"0.52","fg3_pct":"0.16","fg3_pct_shrunk":"0.34","gp":"15","min_pct":"52.19","mpg":"31.73","poss_pct":"29.73","trend_ppg":"0.0","last7_gp":"2"},"LeBron James|Philadelphia 76ers":{"name":"LeBron James","team":"Philadelphia 76ers","position":"F","rpr":"1.62","rpr_v1_1":"5.63","scoring":"-0.24","playmaking":"1.54","defense":"0.04","rebounding":"0.28","ortg_full":"103.9","ortg_simple":"97.76","ortg_shrunk":"98.7","ortg_adj":"98.5","opp_adj":"0.16","ts_pct":"0.57","fg3_pct":"0.29","fg3_pct_shrunk":"0.347","gp":"15","min_pct":"53.29","mpg":"32.4","poss_pct":"23.18","trend_ppg":"5.33","last7_gp":"3"},"VJ Edgecombe|Philadelphia 76ers":{"name":"VJ Edgecombe","team":"Philadelphia 76ers","position":"G","rpr":"1.0","rpr_v1_1":"5.23","scoring":"0.11","playmaking":"0.64","defense":"0.25","rebounding":"0.0","ortg_full":"104.57","ortg_simple":"102.51","ortg_shrunk":"101.3","ortg_adj":"100.7","opp_adj":"0.6","ts_pct":"0.57","fg3_pct":"0.34","fg3_pct_shrunk":"0.35","gp":"18","min_pct":"67.54","mpg":"34.22","poss_pct":"16.89","trend_ppg":"0.61","last7_gp":"3"},"Anfernee Simons|Philadelphia 76ers":{"name":"Anfernee Simons","team":"Philadelphia 76ers","position":"G","rpr":"-0.61","rpr_v1_1":"2.17","scoring":"0.72","playmaking":"-0.13","defense":"-0.64","rebounding":"-0.56","ortg_full":"112.54","ortg_simple":"115.92","ortg_shrunk":"107.6","ortg_adj":"107.2","opp_adj":"0.37","ts_pct":"0.61","fg3_pct":"0.41","fg3_pct_shrunk":"0.359","gp":"19","min_pct":"46.82","mpg":"22.47","poss_pct":"18.76","trend_ppg":"3.02","last7_gp":"3"},"Kentavious Caldwell-Pope|Philadelphia 76ers":{"name":"Kentavious Caldwell-Pope","team":"Philadelphia 76ers","position":"G","rpr":"-0.25","rpr_v1_1":"2.71","scoring":"0.32","playmaking":"0.05","defense":"-0.2","rebounding":"-0.43","ortg_full":"124.66","ortg_simple":"121.82","ortg_shrunk":"106.9","ortg_adj":"106.4","opp_adj":"0.51","ts_pct":"0.67","fg3_pct":"0.47","fg3_pct_shrunk":"0.36","gp":"19","min_pct":"49.78","mpg":"23.89","poss_pct":"8.98","trend_ppg":"1.95","last7_gp":"3"},"Jabari Walker|Philadelphia 76ers":{"name":"Jabari Walker","team":"Philadelphia 76ers","position":"F","rpr":"0.2","rpr_v1_1":"2.03","scoring":"0.27","playmaking":"-0.06","defense":"-0.47","rebounding":"0.46","ortg_full":"125.39","ortg_simple":"119.22","ortg_shrunk":"105.5","ortg_adj":"104.8","opp_adj":"0.66","ts_pct":"0.64","fg3_pct":"0.4","fg3_pct_shrunk":"0.353","gp":"15","min_pct":"24.23","mpg":"14.73","poss_pct":"15.9","trend_ppg":"0.2","last7_gp":"3"},"Dean Wade|Philadelphia 76ers":{"name":"Dean Wade","team":"Philadelphia 76ers","position":"F","rpr":"0.35","rpr_v1_1":"3.66","scoring":"0.09","playmaking":"0.06","defense":"0.26","rebounding":"-0.07","ortg_full":"123.44","ortg_simple":"109.96","ortg_shrunk":"102.3","ortg_adj":"102.0","opp_adj":"0.26","ts_pct":"0.58","fg3_pct":"0.39","fg3_pct_shrunk":"0.353","gp":"14","min_pct":"40.9","mpg":"26.64","poss_pct":"7.16","trend_ppg":"0.14","last7_gp":"1"},"Labaron Philon Jr.|Philadelphia 76ers":{"name":"Labaron Philon Jr.","team":"Philadelphia 76ers","position":"G","rpr":"-0.51","rpr_v1_1":"0.32","scoring":"-0.04","playmaking":"-0.05","defense":"-0.29","rebounding":"-0.13","ortg_full":"97.23","ortg_simple":"90.58","ortg_shrunk":"98.4","ortg_adj":"98.4","opp_adj":"-0.0","ts_pct":"0.54","fg3_pct":"0.4","fg3_pct_shrunk":"0.352","gp":"13","min_pct":"9.54","mpg":"6.69","poss_pct":"19.18","trend_ppg":"-0.19","last7_gp":"2"},"Dominick Barlow|Philadelphia 76ers":{"name":"Dominick Barlow","team":"Philadelphia 76ers","position":"F","rpr":"1.96","rpr_v1_1":"3.81","scoring":"0.32","playmaking":"-0.2","defense":"0.85","rebounding":"0.99","ortg_full":"154.25","ortg_simple":"141.51","ortg_shrunk":"104.2","ortg_adj":"104.0","opp_adj":"0.24","ts_pct":"0.74","fg3_pct":"0.5","fg3_pct_shrunk":"0.351","gp":"3","min_pct":"4.93","mpg":"15.0","poss_pct":"22.38","trend_ppg":"0.0","last7_gp":"3"},"Adem Bona|Philadelphia 76ers":{"name":"Adem Bona","team":"Philadelphia 76ers","position":"C","rpr":"0.41","rpr_v1_1":"2.15","scoring":"-0.25","playmaking":"-0.39","defense":"0.69","rebounding":"0.36","ortg_full":"67.51","ortg_simple":"51.24","ortg_shrunk":"92.3","ortg_adj":"92.4","opp_adj":"-0.14","ts_pct":"0.33","fg3_pct":"0.0","fg3_pct_shrunk":"0.349","gp":"11","min_pct":"17.0","mpg":"14.09","poss_pct":"10.33","trend_ppg":"-1.73","last7_gp":"2"},"Justin Edwards|Philadelphia 76ers":{"name":"Justin Edwards","team":"Philadelphia 76ers","position":"F","rpr":"-0.66","rpr_v1_1":"-0.1","scoring":"-0.03","playmaking":"-0.36","defense":"-0.25","rebounding":"-0.02","ortg_full":"74.66","ortg_simple":"71.43","ortg_shrunk":"98.0","ortg_adj":"98.0","opp_adj":"0.06","ts_pct":"0.5","fg3_pct":"0.29","fg3_pct_shrunk":"0.35","gp":"8","min_pct":"3.95","mpg":"4.5","poss_pct":"16.79","trend_ppg":"1.75","last7_gp":"1"},"Tacko Fall|Philadelphia 76ers":{"name":"Tacko Fall","team":"Philadelphia 76ers","position":"C","rpr":"0.19","rpr_v1_1":"0.67","scoring":"0.0","playmaking":"-0.26","defense":"0.29","rebounding":"0.16","ortg_full":"134.22","ortg_simple":"120.0","ortg_shrunk":"100.4","ortg_adj":"100.3","opp_adj":"0.08","ts_pct":"1.0","fg3_pct":"","fg3_pct_shrunk":"","gp":"6","min_pct":"2.52","mpg":"3.83","poss_pct":"9.39","trend_ppg":"3.0","last7_gp":"1"},"Caleb Love|Philadelphia 76ers":{"name":"Caleb Love","team":"Philadelphia 76ers","position":"G","rpr":"0.08","rpr_v1_1":"0.41","scoring":"-0.01","playmaking":"-0.07","defense":"0.19","rebounding":"-0.04","ortg_full":"81.99","ortg_simple":"75.0","ortg_shrunk":"99.4","ortg_adj":"99.3","opp_adj":"0.04","ts_pct":"0.5","fg3_pct":"0.5","fg3_pct_shrunk":"0.351","gp":"3","min_pct":"0.88","mpg":"2.67","poss_pct":"21.59","trend_ppg":"","last7_gp":"0"},"Rayan Rupert|Philadelphia 76ers":{"name":"Rayan Rupert","team":"Philadelphia 76ers","position":"G","rpr":"0.41","rpr_v1_1":"0.74","scoring":"-0.0","playmaking":"0.1","defense":"0.19","rebounding":"0.13","ortg_full":"93.09","ortg_simple":"66.67","ortg_shrunk":"99.4","ortg_adj":"99.4","opp_adj":"-0.05","ts_pct":"0.33","fg3_pct":"0.0","fg3_pct_shrunk":"0.35","gp":"3","min_pct":"0.88","mpg":"2.67","poss_pct":"16.2","trend_ppg":"","last7_gp":"0"}};</script>
 <script>
@@ -293,7 +344,7 @@ function applyFilter(table) {
   var conf = table._conf || "";
   var rk = table._rookiesOnly || false;
   table.querySelectorAll("tbody tr:not(.detail)").forEach(function (r) {
-    var team = r.cells[1].textContent.toLowerCase();
+    var team = r.textContent.toLowerCase();
     var ok = (q === "" || team.indexOf(q) !== -1)
       && (conf === "" || r.dataset.conf === conf)
       && (!rk || r.dataset.rookie === "1");
