@@ -37,16 +37,17 @@
 # was done, and a 3-day window absorbs late west-coast games
 # that roll to the next date.
 #
-# Push modes (Dec 21, 2026, Phase 5 prep; repo stays private
-# and nothing is scheduled until Ron flips it public):
+# Push modes (live since Dec 21, 2026: public repo, Pages on,
+# cron-job.org triggers the workflows, America/Chicago):
 # - default: Muse github push-files in batches, Ron's approval
 #   tap per batch (17 batches at current size). Local only.
 # - --no-push: rebuild locally, push nothing. Local testing.
 # - --push-git: plain git add/commit/push of the same manifest
 #   in ONE commit, no approval taps. This is the GitHub Actions
-#   mode (prepared/daily-update.yml runs exactly this), and it
-#   no-ops cleanly when nothing changed. Validator gates above
-#   the push still stop the run before anything is committed.
+#   mode (.github/workflows/daily-update.yml runs exactly this,
+#   daily 6:30 AM CT via cron-job.org), and it no-ops cleanly
+#   when nothing changed. Validator gates above the push still
+#   stop the run before anything is committed.
 #
 # Usage:
 #   daily_update.sh [--no-push | --push-git]
@@ -106,11 +107,11 @@ if [ "$PUSH_GIT" -eq 1 ]; then
     return 0
   fi
   echo "staged for commit: $(git diff --cached --name-only | wc -l) files"
-  git commit -m "Daily update: $GAMES_AFTER games through $TODAY" || return 1
+  git commit -m "Daily update: $GAMES_AFTER games (run $TODAY)" || return 1
   attempt=1
   while [ $attempt -le 3 ]; do
     if git push origin main; then
-      echo "pushed daily update in one git commit ($GAMES_AFTER games through $TODAY)"
+      echo "pushed daily update in one git commit ($GAMES_AFTER games, run $TODAY)"
       return 0
     fi
     if [ $attempt -eq 3 ]; then
@@ -177,7 +178,7 @@ for i in $(seq 1 "$N_BATCHES"); do
   BATCH_N=$(python3 -c "import sys; print(len([p for p in open(sys.argv[1], 'rb').read().decode('utf-8').split(chr(0)) if p]))" "$BATCH_FILE")
   echo "batch $i/$N_BATCHES: $BATCH_N files"
   PUSH_OUT=$(/opt/hatch/bin/github push-files --owner RD3-LIL --repo nba-ratings --branch main \
-    --message "Daily update: $GAMES_AFTER games through $TODAY (batch $i/$N_BATCHES)" \
+    --message "Daily update: $GAMES_AFTER games (run $TODAY, batch $i/$N_BATCHES)" \
     --source-dir /home/hatch/workspace/nba-ratings \
     --paths-file "$BATCH_FILE" 2>&1) || {
     echo "batch $i/$N_BATCHES push failed or was not approved; files are rebuilt locally"
@@ -216,7 +217,7 @@ print(f'sync record updated, head {sys.argv[1][:8]}')
 PYEOF
 done
 rm -rf "$BATCH_DIR"
-echo "pushed daily update in $N_BATCHES batches ($GAMES_AFTER games through $TODAY)"
+echo "pushed daily update in $N_BATCHES batches ($GAMES_AFTER games, run $TODAY)"
   return 0
 
 }

@@ -200,6 +200,8 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="NBA team and player ratings for 2026-27, RonPom style: adjusted offense and defense, RPR player ratings, predictions, and live scores. No proven betting edge.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e07b39'/%3E%3Cpath d='M4 50h92M50 4v92M18 18c14 14 14 50 0 64M82 18c-14 14-14 50 0 64' stroke='%230b0e13' stroke-width='5' fill='none'/%3E%3C/svg%3E">
 <title>Stat distributions | NBA Ratings</title>
 <style>
 __SITE_CSS__
@@ -251,7 +253,7 @@ __NAV_HTML__
 <h2>Top 5</h2>
 <ol class="top5" id="top5"></ol>
 <p class="note">__FOOTER__</p>
-<footer><p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p></footer>
+<footer><p>More: <a href="best-mvp.html">Best MVP</a> &middot; <a href="rpr-research.html">RPR research</a>.</p><p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p></footer>
 <script>
 const PLAYERS = __DATA_JSON__;
 const STATS = __STATS_JSON__;

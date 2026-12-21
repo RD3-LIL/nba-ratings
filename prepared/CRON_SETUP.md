@@ -1,8 +1,12 @@
-# NBA Ratings Phase 5 setup sheet (prepared Dec 21, 2026)
+# NBA Ratings automation setup sheet (done Dec 21, 2026)
 
-Status: prepared only. Repo RD3-LIL/nba-ratings is private, site
-is built locally, nothing here is live until Ron does the hand
-steps below. No real token or key values are in this file, ever:
+Status: live since Dec 21, 2026. Repo RD3-LIL/nba-ratings is
+public, the site is at https://rd3-lil.github.io/nba-ratings/ ,
+Ron pasted the 3 workflow files, added the 2 secrets himself,
+extended the ronpom-cron token to both repos, and created all 7
+cron-job.org jobs. First daily run landed Dec 21, 2026. This
+sheet stays as the record of how it was set up and how to redo
+it. No real token or key values are in this file, ever:
 placeholders only, Ron enters the real values himself.
 
 What Phase 5 turns on, mirroring RonPom: daily update 6:30 AM,

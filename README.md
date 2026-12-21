@@ -32,15 +32,19 @@ Team needs: 240 top-overall slots filled by 16 distinct players; most often #1: 
 
 <!-- RUN-SUMMARY-END -->
 
-## Full RonPom clone build (Dec 21, 2026, local only)
+## Full RonPom clone build (live since Dec 21, 2026)
 
 Ron approved reviving this site as a full RonPom clone for the NBA:
 predictions, live page, betting lines, daily auto-update, keeping
-the NBA extras (GM board, team needs, BUCK). The repo stays private
-for now and this build is local only: nothing pushed, Pages still
-dark, no workflows or schedules added.
+the NBA extras (GM board, team needs, BUCK). It went live the same
+day: public repo, Pages on, site at
+https://rd3-lil.github.io/nba-ratings/ , 3 workflows hand-pasted by
+Ron, secrets added by Ron, 7 cron-job.org jobs (daily update
+6:30 AM; betting grabs 6:00 AM, noon, 3:00 PM, 5:30 PM, 7:30 PM;
+market lines noon and 5:30 PM, all America/Chicago). First daily
+run landed Dec 21, 2026 with data through Dec 20.
 
-Phase 1 (done locally): RonPom dark theme across every builder
+Phase 1 (done): RonPom dark theme across every builder
 (background #0b0e13, green links #7ee787, panels #11161d, borders
 #232b36, muted text #9aa7b4). Nav order on every page: Home,
 Ratings, Players, Live, Predictions, Distributions, History,
@@ -56,7 +60,7 @@ snapshots starting at launch (`snapshot_ratings.py` appends
 No prior seasons, no backfill; empty states until the Dec 21
 finals score in the next daily run. Live landed in Phase 3.
 
-Phase 2 (done locally): Predictions. `predict.py` ports the RonPom
+Phase 2 (done): Predictions. `predict.py` ports the RonPom
 formula (mean AdjT possessions, AdjO/AdjD vs league average, home
 court split half and half so it cancels out of the total). Home
 court re-estimated on 397 non-neutral, non-overtime games through
@@ -86,7 +90,7 @@ to `data/predictions_2026_27.csv`, first snapshot wins, timestamped,
 never overwritten; `score_predictions.py` scores them into
 `data/predictions_scored_2026_27.json`.
 
-Phase 3 (done locally): Live page. `live_page.py` ports RonPom
+Phase 3 (done): Live page. `live_page.py` ports RonPom
 Live to the NBA: browser JavaScript fetches the ESPN NBA
 scoreboard for today (America/Chicago) every 30 seconds while the
 tab is visible (CORS verified Dec 21, 2026:
@@ -106,7 +110,7 @@ betting edge. Tests: `test_live_page.py` (117 checks, fixture
 scoreboards for pregame, quarters, halftime, overtime, final,
 postponed; pace math hand-verified).
 
-Phase 4 (done locally, code only): betting lines.
+Phase 4 (done): betting lines.
 `collect_betting.py` ports the RonPom collector: PropLine sport
 key `basketball_nba` slimmed to Pinnacle, DraftKings, FanDuel,
 and BetMGM main spread, total, and moneyline (raw response never
@@ -115,10 +119,12 @@ total over 100), Playbook `league=NBA` splits saved raw. Keys
 only from `PLAYBOOK_API_KEY` and `PROPLINE_API_KEY` environment
 variables, never hardcoded or printed; no retry on 401 or 429.
 Grabs land timestamped in `data/betting-history/`, never
-overwritten, identical reruns skipped. No keys locally yet, so a
-local run prints a clear skipped message and exits cleanly
+overwritten, identical reruns skipped. Both sides' prices and the
+provider event id are kept in the slim extract (Dec 21, 2026
+storage audit). Keys exist only as GitHub secrets, so a local run
+without them prints a clear skipped message and exits cleanly
 (`--strict` exits 1 when no attempted provider succeeds; the
-Phase 5 workflow always passes it, so a missing secret or hard
+betting workflow always passes it, so a missing secret or hard
 limit goes red instead of silently saving nothing.
 `--propline-only` skips Playbook entirely, spending no request:
 the budget guard). Budget: Playbook
@@ -128,9 +134,9 @@ combined total is around 300 of 500. PropLine allows 1,000 a
 day; NBA at about 5 grabs a day is fine. `betting.py` matches
 grabs to predictions (last grab before tip), normalizes flipped
 home and away, and renders the 4-book grid, splits bars, and
-signal chips in each Predictions matchup detail. Until grabs
-exist, the market line is ESPN pickcenter and is labeled as that
-fallback. Six signals, thresholds locked Dec 21, 2026 before any
+signal chips in each Predictions matchup detail. Until a grab
+exists for a game, the market line is ESPN pickcenter and is
+labeled as that fallback. Six signals, thresholds locked Dec 21, 2026 before any
 forward NBA results and borrowed from the RonPom rules
 (sharp spread and sharp total money-minus-bets gaps of 10+,
 fade public total at 70%+ bets, sharp plus model agree, line
@@ -142,23 +148,21 @@ the signal agrees with the model at the last grab before tip,
 not a bet recommendation. There is no NBA discovery sample; the
 walk-forward backtest is a separate sample. No betting grade, no
 confidence signal, no proven betting edge. Tests:
-`test_betting.py` (57 checks, invented fixtures in temp dirs
+`test_betting.py` (59 checks, invented fixtures in temp dirs
 only; no fixture data in `data/betting-history/`).
 
-Phase 5 automation is prepared, not live: paste-ready
-`prepared/daily-update.yml`, `prepared/betting-data.yml`, and
-`prepared/market-lines.yml` (workflow_dispatch only, no GitHub
-schedule blocks, cron-job.org is sole scheduler, shared
-nba-push concurrency, Actions cache for raw/parsed state with
-an about-8-minute cold bootstrap, validator gates before any
-commit) plus `prepared/CRON_SETUP.md` with copyable cron jobs
-and Ron's hand steps in order. Betting splits ride 3 of 5
-grabs a day (6:00 AM, noon, 5:30 PM); 3:00 PM and 7:30 PM are
-PropLine-only. `daily_update.sh --push-git` is the Actions
-mode: one git commit, no approval taps, clean no-op when
-nothing changed; `--no-push` and the local batched push still
-work. Until Ron flips the repo public and does the hand steps,
-this build is local only and the site is not live.
+Automation is live (Dec 21, 2026): `.github/workflows/` holds
+`daily-update.yml`, `betting-data.yml`, and `market-lines.yml`
+(workflow_dispatch only, no GitHub schedule blocks, cron-job.org
+is sole scheduler, shared nba-push concurrency, Actions cache for
+raw/parsed state with an about-8-minute cold bootstrap, validator
+gates before any commit). Copies of the workflow files plus the
+setup record live in `prepared/` (`prepared/CRON_SETUP.md`).
+Betting splits ride 3 of 5 grabs a day (6:00 AM, noon, 5:30 PM);
+3:00 PM and 7:30 PM are PropLine-only. `daily_update.sh
+--push-git` is the Actions mode: one git commit, no approval
+taps, clean no-op when nothing changed; `--no-push` and the local
+batched push still work.
 
 ## Source
 
@@ -226,23 +230,24 @@ Current run section at the top, never hardcoded here.
   `data/signal_scores.csv` (thresholds locked Dec 21, 2026).
 - `test_live_page.py` / `test_betting.py` - fixture tests.
 - `daily_update.sh` - daily updater (fetch last 3 days, rebuild
-  including predictions, push with approval tap). No cron set up yet.
+  including predictions). Runs in Actions at 6:30 AM CT daily via
+  cron-job.org; locally it pushes in batches with approval taps.
 - `data/games_2026_27.json` - parsed games (count in Current run).
 - `data/predictions_2026_27.csv` - append-only prediction snapshots.
 - `data/predictions_backtest.json` - walk-forward backtest numbers.
 - `data/predictions_scored_2026_27.json` - forward scored record.
 - `data/signal_scores.csv` - forward locked-signal grades.
 - `data/betting-history/` - timestamped PropLine slim extracts
-  and Playbook splits grabs (created by the collector in
-  Phase 5; empty until keys exist).
+  and Playbook splits grabs, append-only, from Dec 21, 2026.
 - `data/players_2026_27.json` / `.csv` - base player profiles.
 - `data/teams_2026_27.json` - team ratings.
 - `data/players_2026_27_eval.json` / `.csv` - eval layer.
 - `data/gm_board_2026_27.json` / `.csv` - GM board.
 - `data/team_needs_2026_27.json` / `.csv` - team needs and trade targets.
-- `data/salaries_2026_27.json` / `.csv` - 2026-27 salaries, 406 of
-  475 players matched (Nov 21, 2026), plus BBRef team payroll totals.
-- `data/rosters_2026_27.json` - roster pull: 528 athletes, 75 rookies.
+- `data/salaries_2026_27.json` / `.csv` - 2026-27 salaries matched
+  to box-score players (match count is on the BUCK page), plus
+  BBRef team payroll totals. Refreshed about every 3 days.
+- `data/rosters_2026_27.json` - roster pull, refreshed weekly.
 - `data/validation.json` - RPR validation numbers (split-half,
   team aggregation, distribution, centers).
 - `data/run_summary.json` - generated run summary (see above).
@@ -815,8 +820,7 @@ caveats in Notes at the bottom.
   ORtg (full) vs simple, TS%, GP, and the 3P% shrinkage applied.
   Sorting renumbers the Rk column. A Rookies only button filters
   the table to first-year players.
-- **Player profiles** (`players/<slug>.html`, one per player,
-  475 pages): headshot, bio (position, jersey, age, height,
+- **Player profiles** (`players/<slug>.html`, one per player): headshot, bio (position, jersey, age, height,
   weight, experience, GM tier), at-a-glance cards for RPR, PPG,
   RPG, APG, ORtg (full), and TS% each with its NBA rank (among
   all players with a value for that stat, denominator shown),
@@ -831,14 +835,14 @@ caveats in Notes at the bottom.
   and teammates linking to their own profiles. Players under
   40% of team minutes or under 5 games carry a small-sample
   note, since their ranks are among every player who appeared.
-  `players.html` carries the full 475-player table (inside a
+  `players.html` carries the full player table (inside a
   details block, after the leaders, SHARP, top 100, and rookies).
   `players/index.html` only redirects there. Player names link
   to their profile from the leader, top-100, rookie, and roster
   tables, and from team pages.
 - **Rookies**: top 10 rookies by RPR (same min 2 games and 40%
   minutes floor), plus notable rookies below the floor, labelled
-  as small samples. Best rookie so far: Aday Mara, RPR 0.77.
+  as small samples.
 - **GM board**: acquisition tiers, same as `gm_board.py`.
 - **BUCK**: `buck.html`, RPR per $1M of average salary over the
   years left on the deal, Top 25 qualified plus a Top 25 by
@@ -846,8 +850,7 @@ caveats in Notes at the bottom.
   qualified table, all sortable, linked from the index topnav.
   BUCK is also a stat on `distributions.html`, qualified only.
 - **Best MVP**: `best-mvp.html`, every MVP winner ranked by combined
-  PER, Win Shares, WS/48, BPM, and VORP, linked from the index
-  topnav. The pick is Jordan 1987-88, ahead of LeBron 2008-09 and
+  PER, Win Shares, WS/48, BPM, and VORP. The pick is Jordan 1987-88, ahead of LeBron 2008-09 and
   Jokic 2021-22. A static historical page, not rebuilt by the
   daily update, linked from the footer and How to read (off the
   main nav since Dec 21, 2026).
@@ -872,7 +875,7 @@ caveats in Notes at the bottom.
   skill chart.
 - **Data through**: the header of every page shows the data-through
   date and game count read from the games file by the builder,
-  never hardcoded (December 20, 2026, 415 games, at Phase 2).
+  never hardcoded.
 
 ## How to re-run daily
 
@@ -897,8 +900,10 @@ and run-summary outputs, `README.md`, `rpr-research.html`,
 `index.html` plus `ratings.html`, `players.html`, `gm-board.html`,
 `team-needs.html`, and `how-to-read.html`, and all 30 team pages) and pushes it, waiting for
 Ron's approval tap. A sync-base check stops the push if the
-branch head moved since the last sync. No cron is set up yet; the
-script is the 6:00 AM Chicago pattern, ready to schedule.
+branch head moved since the last sync. In production none of this
+is manual: cron-job.org triggers the Daily update workflow at
+6:30 AM America/Chicago and Actions runs
+`daily_update.sh --push-git`.
 
 Manual rebuild (same steps the script runs):
 
@@ -929,6 +934,67 @@ daily). Its push manifest includes the rebuilt CSVs and JSONs,
 `data/rosters_2026_27.json`, `data/fetch_state.json`, `README.md`,
 `rpr-research.html`, `index.html`, `ratings.html`, `players.html`,
 `gm-board.html`, `team-needs.html`, `how-to-read.html`, and all 30 team pages.
+
+## Data storage (what is kept, where, since when)
+
+Audited Dec 21, 2026. Rule: anything that cannot be rebuilt later
+is append-only in this repo; anything rebuildable from ESPN is
+cache. Secrets are never stored: provider keys live only in
+GitHub secrets and the collector reads them from the environment,
+never prints them, and never logs request URLs.
+
+In the repo, append-only, never overwritten:
+
+- `data/betting-history/propline/YYYY-MM-DDTHHMMZ.json`: one slim
+  PropLine extract per grab (5 grabs a day), UTC timestamp in the
+  filename, identical reruns skipped, same-minute reruns get a
+  `-2` suffix instead of overwriting. Four books (Pinnacle,
+  DraftKings, FanDuel, BetMGM), main markets only, both sides'
+  spread/total/moneyline prices, provider event id when present.
+  The raw 35+ book response is never saved. First-seen and
+  last-pre-tip (closing) lines are derived from the grab
+  timestamps against each game's commence time.
+- `data/betting-history/playbook_splits/YYYY-MM-DDTHHMMZ.json`:
+  Playbook splits saved as received, 3 grabs a day (budget: about
+  90 of Playbook's 500 requests a month; with RonPom college at
+  about 150, combined use is around 300 of 500).
+- `data/predictions_2026_27.csv`: every prediction snapshot
+  appended with UTC `snapshot_at`, ESPN `event_id` join key, and
+  `model_version`. First snapshot per game wins for scoring; the
+  market line is the first pre-tip capture. Intraday reruns append
+  only when substance changed.
+- `data/ratings_snapshots_2026_27.csv`: one row per team per day
+  from launch (Dec 21, 2026), first snapshot of the day wins.
+
+In the repo, rebuilt daily (git history is the archive):
+
+- Parsed games (`data/games_2026_27.json`, with ESPN event ids,
+  scores, team stats, and the ESPN pickcenter line as stored at
+  fetch time), player profiles and eval, team ratings, GM board,
+  team needs, BUCK, SHARP, rosters (weekly), salaries (about every
+  3 days), scored predictions, signal grades (rebuilt from the
+  grabs each run, so they self-heal), validation and run summary,
+  and every generated page. A daily commit means yesterday's
+  version of each file is one `git show` away.
+
+Cache only, never in the repo:
+
+- `data/raw/` (raw ESPN scoreboards, summaries, rosters, salary
+  HTML) and `data/parsed/` (per-date parsed box scores). These
+  live in the Actions cache and on the local machine (about
+  215 MB locally at 425 games). They are a speed cache, not the
+  record: if both copies die, the cold bootstrap refetches the
+  season from ESPN by event id in about 8 minutes, and the parsed
+  games file in the repo already holds the durable record.
+
+Known limits: 2026-27 only, no prior seasons, so there is no
+historical backtest beyond the walk-forward sample inside this
+season. Backfilling a prior season from ESPN is possible (about
+1,230 games, roughly 20 to 25 minutes of polite fetching, about
+3 MB of parsed games in the repo, raw summaries stay in cache)
+but has not been done. Repo growth is mostly the daily page and
+data rebuilds plus about 8 small grab files a day; no compression
+is needed yet.
 
 ## v2 ideas (not built)
 
