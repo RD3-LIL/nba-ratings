@@ -1,241 +1,241 @@
 team,team_net,star,top_need,target,target_team,target_tier,target_age,fills_need,target_rpr,quality_gain,fit_gain,usage_penalty,availability_discount,trade_score,target_salary,payroll_before,rpr_per_million,trade_score_per_million
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.12,0.056,0.0,0.023,0.209,19550160,198503800,0.075,0.011
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.128,0.035,0.0,0.0,0.197,5602689,198503800,0.213,0.035
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.1,0.039,0.0,0.0,0.178,5791680,198503800,0.186,0.031
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.113,0.032,0.0,0.0,0.177,19500000,198503800,0.057,0.009
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.01,0.067,0.0,0.0,0.143,13260317,198503800,0.008,0.011
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.05,0.043,0.0,0.014,0.123,2449421,198503800,0.329,0.05
-Atlanta Hawks,0.4,Dyson Daniels,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.009,0.054,0.0,0.0,0.117,5477000,198503800,0.018,0.021
-Atlanta Hawks,0.4,Dyson Daniels,shooting,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rim_protection,0.38,0.038,0.035,0.0,0.0,0.108,5477000,198503800,0.07,0.02
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.137,0.038,0.0,0.0,0.213,5602689,198722406,0.213,0.038
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.122,0.029,0.0,0.0,0.181,19500000,198722406,0.057,0.009
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,perimeter_defense,1.46,0.127,0.033,0.0,0.019,0.174,19550160,198722406,0.075,0.009
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.108,0.025,0.0,0.0,0.158,5791680,198722406,0.186,0.027
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.39,0.043,0.037,0.0,0.0,0.117,5416080,198722406,0.072,0.022
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,perimeter_defense,0.38,0.046,0.031,0.0,0.0,0.109,5477000,198722406,0.07,0.02
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Caleb Martin,Dallas Mavericks,Elite role player,31,perimeter_defense,0.84,0.084,0.018,0.0,0.012,0.107,10001493,198722406,0.084,0.011
-Boston Celtics,3.8,No clear star in this data,perimeter_defense,Quenton Jackson,Indiana Pacers,Elite role player,28,perimeter_defense,0.59,0.061,0.02,0.0,0.0,0.101,,198722406,,
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.147,0.039,0.0,0.0,0.224,5602689,160105139,0.213,0.04
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.135,0.045,0.0,0.022,0.201,19550160,160105139,0.075,0.01
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.131,0.029,0.0,0.0,0.189,19500000,160105139,0.057,0.01
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.117,0.029,0.0,0.0,0.175,5791680,160105139,0.186,0.03
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.39,0.051,0.041,0.0,0.0,0.132,5416080,160105139,0.072,0.024
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.025,0.049,0.0,0.0,0.124,5477000,160105139,0.018,0.023
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.028,0.046,0.0,0.0,0.119,13260317,160105139,0.008,0.009
-Brooklyn Nets,-6.2,Day'Ron Sharpe,shooting,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rim_protection,0.38,0.055,0.03,0.0,0.0,0.116,5477000,160105139,0.07,0.021
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,playmaking,1.19,0.258,0.052,0.0,0.0,0.363,5602689,170575884,0.213,0.065
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,playmaking,1.46,0.22,0.086,0.0,0.039,0.353,19550160,170575884,0.075,0.018
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,playmaking,0.1,0.124,0.097,0.0,0.0,0.318,5477000,170575884,0.018,0.058
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,Collin Gillespie,Phoenix Suns,Rotation / depth,27,playmaking,0.15,0.14,0.088,0.0,0.0,0.316,10714286,170575884,0.014,0.03
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,De'Aaron Fox,San Antonio Spurs,Rotation / depth,28,playmaking,0.14,0.163,0.076,0.0,0.0,0.315,49800000,170575884,0.003,0.006
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.133,0.083,0.0,0.0,0.299,13260317,170575884,0.008,0.023
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,playmaking,1.11,0.238,0.03,0.0,0.0,0.298,19500000,170575884,0.057,0.015
-Charlotte Hornets,-5.8,No clear star in this data,playmaking,Aday Mara,Oklahoma City Thunder,Elite role player,21,playmaking,1.08,0.214,0.039,0.0,0.0,0.292,5791680,170575884,0.186,0.05
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,perimeter_defense,1.46,0.117,0.058,0.0,0.023,0.209,19550160,164314296,0.075,0.011
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.124,0.04,0.0,0.0,0.205,5602689,164314296,0.213,0.037
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.11,0.036,0.0,0.0,0.182,19500000,164314296,0.057,0.009
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Quenton Jackson,Indiana Pacers,Elite role player,28,perimeter_defense,0.59,0.05,0.044,0.0,0.0,0.138,,164314296,,
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Caleb Martin,Dallas Mavericks,Elite role player,31,perimeter_defense,0.84,0.073,0.039,0.0,0.015,0.136,10001493,164314296,0.084,0.014
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Aday Mara,Oklahoma City Thunder,Elite role player,21,playmaking,1.08,0.097,0.017,0.0,0.0,0.131,5791680,164314296,0.186,0.023
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Collin Gillespie,Phoenix Suns,Rotation / depth,27,playmaking,0.15,0.011,0.055,0.0,0.0,0.121,10714286,164314296,0.014,0.011
-Chicago Bulls,-3.6,Jalen Smith,playmaking,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.39,0.032,0.043,0.0,0.0,0.118,5416080,164314296,0.072,0.022
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.077,0.042,0.0,0.0,0.161,5602689,208969955,0.213,0.029
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.065,0.037,0.0,0.0,0.139,19500000,208969955,0.057,0.007
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,perimeter_defense,1.46,0.082,0.036,0.0,0.015,0.138,19550160,208969955,0.075,0.007
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Aday Mara,Oklahoma City Thunder,Elite role player,21,perimeter_defense,1.08,0.057,0.013,0.0,0.0,0.083,5791680,208969955,0.186,0.014
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Caleb Martin,Dallas Mavericks,Elite role player,31,perimeter_defense,0.84,0.033,0.026,0.0,0.009,0.078,10001493,208969955,0.084,0.008
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Mitchell Robinson,Boston Celtics,Rotation / depth,28,perimeter_defense,0.61,0.01,0.035,0.0,0.008,0.071,15044000,208969955,0.041,0.005
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,perimeter_defense,0.38,-0.009,0.04,0.0,0.0,0.07,5477000,208969955,0.07,0.013
-Cleveland Cavaliers,0.5,Evan Mobley,perimeter_defense,Quenton Jackson,Indiana Pacers,Elite role player,28,perimeter_defense,0.59,0.011,0.029,0.0,0.0,0.069,,208969955,,
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.074,0.049,0.0,0.017,0.155,19550160,196163906,0.075,0.008
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.067,0.017,0.0,0.0,0.101,5602689,196163906,0.213,0.018
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.015,0.047,0.0,0.011,0.097,2449421,196163906,0.329,0.04
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,-0.047,0.07,0.0,0.0,0.093,13260317,196163906,0.008,0.007
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.048,0.018,0.0,0.0,0.084,5791680,196163906,0.186,0.015
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.056,0.013,0.0,0.0,0.081,19500000,196163906,0.057,0.004
-Dallas Mavericks,2.0,Cooper Flagg,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.045,0.058,0.0,0.0,0.072,5477000,196163906,0.018,0.013
-Dallas Mavericks,2.0,Cooper Flagg,shooting,Tyrese Proctor,Cleveland Cavaliers,Rotation / depth,22,shooting,0.29,-0.023,0.046,0.0,0.007,0.062,2150917,196163906,0.135,0.029
-Denver Nuggets,1.4,Nikola Jokic,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.083,0.098,0.0,0.028,0.251,19550160,219140512,0.075,0.013
-Denver Nuggets,1.4,Nikola Jokic,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,-0.036,0.125,0.0,0.0,0.214,13260317,219140512,0.008,0.016
-Denver Nuggets,1.4,Nikola Jokic,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.034,0.116,0.0,0.0,0.198,5477000,219140512,0.018,0.036
-Denver Nuggets,1.4,Nikola Jokic,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.022,0.085,0.0,0.019,0.172,2449421,219140512,0.329,0.07
-Denver Nuggets,1.4,Nikola Jokic,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,-0.032,0.099,0.0,0.0,0.167,10714286,219140512,0.014,0.016
-Denver Nuggets,1.4,Nikola Jokic,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.079,0.036,0.0,0.0,0.15,5602689,219140512,0.213,0.027
-Denver Nuggets,1.4,Nikola Jokic,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,33,shooting,0.04,-0.032,0.098,0.0,0.016,0.147,9658536,219140512,0.004,0.015
-Denver Nuggets,1.4,Nikola Jokic,shooting,Javon Small,Memphis Grizzlies,Rotation / depth,23,shooting,0.32,-0.012,0.087,0.0,0.016,0.145,,219140512,,
-Detroit Pistons,4.0,Ausar Thompson,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.084,0.059,0.0,0.02,0.183,19550160,193324469,0.075,0.009
-Detroit Pistons,4.0,Ausar Thompson,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,-0.034,0.085,0.0,0.0,0.137,13260317,193324469,0.008,0.01
-Detroit Pistons,4.0,Ausar Thompson,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.023,0.06,0.0,0.014,0.129,2449421,193324469,0.329,0.053
-Detroit Pistons,4.0,Ausar Thompson,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.033,0.078,0.0,0.0,0.123,5477000,193324469,0.018,0.022
-Detroit Pistons,4.0,Ausar Thompson,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,-0.03,0.07,0.0,0.0,0.109,10714286,193324469,0.014,0.01
-Detroit Pistons,4.0,Ausar Thompson,shooting,Javon Small,Memphis Grizzlies,Rotation / depth,23,shooting,0.32,-0.011,0.064,0.0,0.012,0.106,,193324469,,
-Detroit Pistons,4.0,Ausar Thompson,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,33,shooting,0.04,-0.031,0.074,0.0,0.012,0.105,9658536,193324469,0.004,0.011
-Detroit Pistons,4.0,Ausar Thompson,shooting,Tyrese Proctor,Cleveland Cavaliers,Rotation / depth,22,shooting,0.29,-0.013,0.064,0.0,0.012,0.104,2150917,193324469,0.135,0.048
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Paul Reed,Detroit Pistons,Elite role player,27,bench_scoring,1.19,0.135,0.031,0.0,0.0,0.197,5602689,219763627,0.213,0.035
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,bench_scoring,1.46,0.125,0.026,0.0,0.018,0.16,19550160,219763627,0.075,0.008
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Aday Mara,Oklahoma City Thunder,Elite role player,21,bench_scoring,1.08,0.106,0.022,0.0,0.0,0.15,5791680,219763627,0.186,0.026
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Jakob Poeltl,Toronto Raptors,Elite role player,31,bench_scoring,1.11,0.12,0.009,0.0,0.0,0.137,19500000,219763627,0.057,0.007
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Derik Queen,New Orleans Pelicans,Rotation / depth,21,bench_scoring,0.39,0.041,0.033,0.0,0.0,0.108,5416080,219763627,0.072,0.02
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,bench_scoring,0.81,0.054,0.032,0.0,0.012,0.106,2449421,219763627,0.329,0.043
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Nolan Traore,Brooklyn Nets,Rotation / depth,20,bench_scoring,0.3,0.034,0.041,0.0,0.012,0.104,4002000,219763627,0.076,0.026
-Golden State Warriors,0.7,Stephen Curry,bench_scoring,Quenton Jackson,Indiana Pacers,Elite role player,28,bench_scoring,0.59,0.059,0.023,0.0,0.0,0.104,,219763627,,
-Houston Rockets,6.2,Alperen Sengun,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.074,0.051,0.0,0.018,0.158,19550160,200412291,0.075,0.008
-Houston Rockets,6.2,Alperen Sengun,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.067,0.031,0.0,0.0,0.129,5602689,200412291,0.213,0.023
-Houston Rockets,6.2,Alperen Sengun,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.056,0.026,0.0,0.0,0.107,19500000,200412291,0.057,0.005
-Houston Rockets,6.2,Alperen Sengun,shooting,Caleb Martin,Dallas Mavericks,Elite role player,31,shooting,0.84,0.025,0.032,0.0,0.009,0.08,10001493,200412291,0.084,0.008
-Houston Rockets,6.2,Alperen Sengun,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.044,0.06,0.0,0.0,0.076,5477000,200412291,0.018,0.014
-Houston Rockets,6.2,Alperen Sengun,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,-0.043,0.057,0.0,0.0,0.071,10714286,200412291,0.014,0.007
-Houston Rockets,6.2,Alperen Sengun,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.015,0.03,0.0,0.008,0.068,2449421,200412291,0.329,0.028
-Houston Rockets,6.2,Alperen Sengun,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,perimeter_defense,1.08,0.048,0.008,0.0,0.0,0.064,5791680,200412291,0.186,0.011
-Indiana Pacers,-4.0,No clear star in this data,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.153,0.12,0.0,0.039,0.354,19550160,203715395,0.075,0.018
-Indiana Pacers,-4.0,No clear star in this data,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.171,0.081,0.0,0.0,0.333,5602689,203715395,0.213,0.059
-Indiana Pacers,-4.0,No clear star in this data,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.154,0.074,0.0,0.0,0.303,19500000,203715395,0.057,0.016
-Indiana Pacers,-4.0,No clear star in this data,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.047,0.12,0.0,0.0,0.288,5477000,203715395,0.018,0.053
-Indiana Pacers,-4.0,No clear star in this data,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.138,0.071,0.0,0.0,0.28,5791680,203715395,0.186,0.048
-Indiana Pacers,-4.0,No clear star in this data,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.051,0.1,0.0,0.0,0.25,13260317,203715395,0.008,0.019
-Indiana Pacers,-4.0,No clear star in this data,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,0.056,0.093,0.0,0.0,0.243,10714286,203715395,0.014,0.023
-Indiana Pacers,-4.0,No clear star in this data,shooting,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.39,0.072,0.082,0.0,0.0,0.235,5416080,203715395,0.072,0.043
-LA Clippers,-4.9,No clear star in this data,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.153,0.063,0.0,0.0,0.28,5602689,208331243,0.213,0.05
-LA Clippers,-4.9,No clear star in this data,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.138,0.053,0.0,0.0,0.244,19500000,208331243,0.057,0.013
-LA Clippers,-4.9,No clear star in this data,rim_protection,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.122,0.053,0.0,0.0,0.228,5791680,208331243,0.186,0.039
-LA Clippers,-4.9,No clear star in this data,rim_protection,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,rim_protection,1.46,0.14,0.05,0.0,0.024,0.216,19550160,208331243,0.075,0.011
-LA Clippers,-4.9,No clear star in this data,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.39,0.057,0.061,0.0,0.0,0.18,5416080,208331243,0.072,0.033
-LA Clippers,-4.9,No clear star in this data,rim_protection,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rim_protection,0.38,0.062,0.055,0.0,0.0,0.172,5477000,208331243,0.07,0.031
-LA Clippers,-4.9,No clear star in this data,rim_protection,Zaccharie Risacher,Dallas Mavericks,Rotation / depth,21,rim_protection,0.25,0.049,0.052,0.0,0.0,0.154,13826040,208331243,0.018,0.011
-LA Clippers,-4.9,No clear star in this data,rim_protection,Collin Murray-Boyles,Toronto Raptors,Rotation / depth,21,rim_protection,0.17,0.04,0.055,0.0,0.0,0.149,6649560,208331243,0.026,0.022
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,playmaking,1.46,0.079,0.049,0.0,0.018,0.16,19550160,201332759,0.075,0.008
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,playmaking,1.19,0.074,0.027,0.0,0.0,0.129,5602689,201332759,0.213,0.023
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Aday Mara,Oklahoma City Thunder,Elite role player,21,playmaking,1.08,0.054,0.027,0.0,0.0,0.107,5791680,201332759,0.186,0.019
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,1.11,0.062,0.019,0.0,0.0,0.1,19500000,201332759,0.057,0.005
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Javon Small,Memphis Grizzlies,Rotation / depth,23,playmaking,0.32,-0.016,0.053,0.0,0.009,0.081,,201332759,,
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Caleb Martin,Dallas Mavericks,Elite role player,31,playmaking,0.84,0.03,0.03,0.0,0.009,0.081,10001493,201332759,0.084,0.008
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.019,0.035,0.0,0.009,0.079,2449421,201332759,0.329,0.032
-Los Angeles Lakers,3.6,Walker Kessler,playmaking,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,playmaking,0.1,-0.039,0.057,0.0,0.0,0.076,5477000,201332759,0.018,0.014
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.066,0.076,0.0,0.0,0.219,5602689,164530150,0.213,0.039
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.055,0.07,0.0,0.0,0.194,19500000,164530150,0.057,0.01
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,rim_protection,1.46,0.073,0.06,0.0,0.019,0.173,19550160,164530150,0.075,0.009
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.047,0.053,0.0,0.0,0.154,5791680,164530150,0.186,0.027
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rim_protection,0.38,-0.019,0.073,0.0,0.0,0.127,5477000,164530150,0.07,0.023
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.39,-0.017,0.07,0.0,0.0,0.123,5416080,164530150,0.072,0.023
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Mitchell Robinson,Boston Celtics,Rotation / depth,28,rim_protection,0.61,0.003,0.066,0.0,0.014,0.122,15044000,164530150,0.041,0.008
-Memphis Grizzlies,5.8,Cam Spencer,rim_protection,Zaccharie Risacher,Dallas Mavericks,Rotation / depth,21,rim_protection,0.25,-0.032,0.07,0.0,0.0,0.107,13826040,164530150,0.018,0.008
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.066,0.063,0.0,0.019,0.173,19550160,214596273,0.075,0.009
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rebounding,1.19,0.056,0.041,0.0,0.0,0.139,5602689,214596273,0.213,0.025
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.009,0.062,0.0,0.013,0.12,2449421,214596273,0.329,0.049
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.054,0.081,0.0,0.0,0.109,5477000,214596273,0.018,0.02
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,1.11,0.045,0.029,0.0,0.0,0.104,19500000,214596273,0.057,0.005
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rebounding,1.08,0.038,0.03,0.0,0.0,0.098,5791680,214596273,0.186,0.017
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Caleb Martin,Dallas Mavericks,Elite role player,31,shooting,0.84,0.016,0.039,0.0,0.009,0.084,10001493,214596273,0.084,0.008
-Miami Heat,1.0,Giannis Antetokounmpo,shooting,Tyrese Proctor,Cleveland Cavaliers,Rotation / depth,22,shooting,0.29,-0.032,0.059,0.0,0.009,0.077,2150917,214596273,0.135,0.036
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.168,0.034,0.0,0.0,0.237,5602689,204757666,0.213,0.042
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,rim_protection,1.46,0.151,0.052,0.0,0.025,0.229,19550160,204757666,0.075,0.012
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.152,0.031,0.0,0.0,0.213,19500000,204757666,0.057,0.011
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.135,0.023,0.0,0.0,0.182,5791680,204757666,0.186,0.031
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.044,0.051,0.0,0.0,0.147,5477000,204757666,0.018,0.027
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rim_protection,0.38,0.075,0.034,0.0,0.0,0.143,5477000,204757666,0.07,0.026
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Dean Wade,Philadelphia 76ers,Rotation / depth,29,rim_protection,0.35,0.08,0.027,0.0,0.0,0.135,9000000,204757666,0.039,0.015
-Milwaukee Bucks,-8.2,No clear star in this data,rim_protection,Caleb Martin,Dallas Mavericks,Elite role player,31,perimeter_defense,0.84,0.11,0.019,0.0,0.015,0.134,10001493,204757666,0.084,0.013
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.114,0.047,0.0,0.021,0.187,19550160,215327417,0.075,0.01
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.119,0.022,0.0,0.0,0.163,5602689,215327417,0.213,0.029
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.105,0.015,0.0,0.0,0.136,19500000,215327417,0.057,0.007
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.093,0.015,0.0,0.0,0.123,5791680,215327417,0.186,0.021
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.001,0.054,0.0,0.0,0.108,5477000,215327417,0.018,0.02
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Caleb Martin,Dallas Mavericks,Elite role player,31,shooting,0.84,0.069,0.025,0.0,0.012,0.107,10001493,215327417,0.084,0.011
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.002,0.051,0.0,0.0,0.105,13260317,215327417,0.008,0.008
-Minnesota Timberwolves,6.3,No clear star in this data,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,0.007,0.048,0.0,0.0,0.102,10714286,215327417,0.014,0.01
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.125,0.091,0.0,0.031,0.276,19550160,196558353,0.075,0.014
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.016,0.105,0.0,0.0,0.226,13260317,196558353,0.008,0.017
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.014,0.102,0.0,0.0,0.219,5477000,196558353,0.018,0.04
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rebounding,1.19,0.134,0.034,0.0,0.0,0.201,5602689,196558353,0.213,0.036
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,0.021,0.087,0.0,0.0,0.195,10714286,196558353,0.014,0.018
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.054,0.079,0.0,0.021,0.191,2449421,196558353,0.329,0.078
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,1.11,0.119,0.029,0.0,0.0,0.178,19500000,196558353,0.057,0.009
-New Orleans Pelicans,-4.2,Zion Williamson,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rebounding,1.08,0.106,0.035,0.0,0.0,0.176,5791680,196558353,0.186,0.03
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.123,0.099,0.0,0.0,0.322,5602689,220398177,0.213,0.058
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,perimeter_defense,1.46,0.117,0.09,0.0,0.03,0.267,19550160,220398177,0.075,0.014
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.109,0.067,0.0,0.0,0.242,19500000,220398177,0.057,0.012
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.097,0.069,0.0,0.0,0.234,5791680,220398177,0.186,0.04
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.39,0.032,0.095,0.0,0.0,0.222,5416080,220398177,0.072,0.041
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,perimeter_defense,0.38,0.034,0.083,0.0,0.0,0.2,5477000,220398177,0.07,0.037
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.1,0.005,0.097,0.0,0.0,0.198,5477000,220398177,0.018,0.036
-New York Knicks,3.6,Karl-Anthony Towns,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Rotation / depth,21,perimeter_defense,0.17,0.013,0.09,0.0,0.0,0.193,6649560,220398177,0.026,0.029
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.091,0.037,0.0,0.0,0.165,5602689,218062392,0.213,0.029
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.078,0.03,0.0,0.0,0.138,19500000,218062392,0.057,0.007
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.024,0.075,0.0,0.0,0.127,5477000,218062392,0.018,0.023
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,-0.025,0.069,0.0,0.0,0.114,13260317,218062392,0.008,0.009
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.029,0.049,0.0,0.013,0.113,2449421,218062392,0.329,0.046
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,-0.02,0.063,0.0,0.0,0.107,10714286,218062392,0.014,0.01
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Caleb Martin,Dallas Mavericks,Elite role player,31,shooting,0.84,0.045,0.036,0.0,0.012,0.105,10001493,218062392,0.084,0.01
-Oklahoma City Thunder,2.3,Isaiah Hartenstein,shooting,Nolan Traore,Brooklyn Nets,Rotation / depth,20,shooting,0.3,-0.004,0.054,0.0,0.01,0.093,4002000,218062392,0.076,0.023
-Orlando Magic,-3.9,No clear star in this data,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.154,0.092,0.0,0.034,0.305,19550160,228574492,0.075,0.016
-Orlando Magic,-3.9,No clear star in this data,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.172,0.054,0.0,0.0,0.281,5602689,228574492,0.213,0.05
-Orlando Magic,-3.9,No clear star in this data,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.048,0.105,0.0,0.0,0.258,5477000,228574492,0.018,0.047
-Orlando Magic,-3.9,No clear star in this data,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,0.057,0.092,0.0,0.0,0.242,10714286,228574492,0.014,0.023
-Orlando Magic,-3.9,No clear star in this data,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.156,0.04,0.0,0.0,0.235,19500000,228574492,0.057,0.012
-Orlando Magic,-3.9,No clear star in this data,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.052,0.085,0.0,0.0,0.222,13260317,228574492,0.008,0.017
-Orlando Magic,-3.9,No clear star in this data,shooting,Nolan Traore,Brooklyn Nets,Rotation / depth,20,shooting,0.3,0.066,0.086,0.0,0.024,0.214,4002000,228574492,0.076,0.054
-Orlando Magic,-3.9,No clear star in this data,shooting,Caleb Martin,Dallas Mavericks,Elite role player,31,shooting,0.84,0.114,0.059,0.0,0.023,0.208,10001493,228574492,0.084,0.021
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rebounding,1.19,0.088,0.072,0.0,0.0,0.232,5602689,224388069,0.213,0.041
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.09,0.082,0.0,0.025,0.228,19550160,224388069,0.075,0.012
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,1.11,0.076,0.066,0.0,0.0,0.208,19500000,224388069,0.057,0.011
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rebounding,1.08,0.066,0.054,0.0,0.0,0.174,5791680,224388069,0.186,0.03
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rebounding,0.38,0.001,0.068,0.0,0.0,0.137,5477000,224388069,0.07,0.025
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.026,0.081,0.0,0.0,0.136,5477000,224388069,0.018,0.025
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rebounding,0.39,0.002,0.066,0.0,0.0,0.134,5416080,224388069,0.072,0.025
-Philadelphia 76ers,2.2,Tyrese Maxey,shooting,Mitchell Robinson,Boston Celtics,Rotation / depth,28,rebounding,0.61,0.018,0.062,0.0,0.014,0.128,15044000,224388069,0.041,0.008
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.131,0.1,0.0,0.0,0.332,5602689,220200885,0.213,0.059
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,perimeter_defense,1.46,0.123,0.101,0.0,0.032,0.292,19550160,220200885,0.075,0.015
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.117,0.086,0.0,0.0,0.288,19500000,220200885,0.057,0.015
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.103,0.072,0.0,0.0,0.248,5791680,220200885,0.186,0.043
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.39,0.038,0.093,0.0,0.0,0.223,5416080,220200885,0.072,0.041
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,perimeter_defense,0.38,0.041,0.091,0.0,0.0,0.223,5477000,220200885,0.07,0.041
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.1,0.012,0.104,0.0,0.0,0.22,5477000,220200885,0.018,0.04
-Phoenix Suns,0.3,Miles Bridges,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Rotation / depth,21,perimeter_defense,0.17,0.02,0.094,0.0,0.0,0.208,6649560,220200885,0.026,0.031
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,playmaking,1.19,0.108,0.034,0.0,0.0,0.177,5602689,214578330,0.213,0.032
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,playmaking,1.46,0.105,0.045,0.0,0.019,0.175,19550160,214578330,0.075,0.009
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.095,0.031,0.0,0.0,0.157,19500000,214578330,0.057,0.008
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Aday Mara,Oklahoma City Thunder,Elite role player,21,playmaking,1.08,0.083,0.023,0.0,0.0,0.13,5791680,214578330,0.186,0.022
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Caleb Martin,Dallas Mavericks,Elite role player,31,playmaking,0.84,0.06,0.029,0.0,0.012,0.106,10001493,214578330,0.084,0.011
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Quenton Jackson,Indiana Pacers,Elite role player,28,playmaking,0.59,0.037,0.032,0.0,0.0,0.101,,214578330,,
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Derik Queen,New Orleans Pelicans,Rotation / depth,21,playmaking,0.39,0.019,0.039,0.0,0.0,0.097,5416080,214578330,0.072,0.018
-Portland Trail Blazers,5.9,Donovan Clingan,playmaking,Al Horford,Golden State Warriors,Rotation / depth,40,playmaking,0.55,0.026,0.039,0.0,0.01,0.093,6822000,214578330,0.081,0.014
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.19,0.194,0.159,0.0,0.0,0.512,5602689,192643030,0.213,0.091
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,perimeter_defense,1.46,0.171,0.157,0.0,0.049,0.437,19550160,192643030,0.075,0.022
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,1.11,0.177,0.124,0.0,0.0,0.425,19500000,192643030,0.057,0.022
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.158,0.123,0.0,0.0,0.404,5791680,192643030,0.186,0.07
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.39,0.091,0.152,0.0,0.0,0.396,5416080,192643030,0.072,0.073
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.1,0.067,0.162,0.0,0.0,0.391,5477000,192643030,0.018,0.071
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Collin Murray-Boyles,Toronto Raptors,Rotation / depth,21,perimeter_defense,0.17,0.078,0.15,0.0,0.0,0.378,6649560,192643030,0.026,0.057
-Sacramento Kings,-7.5,Domantas Sabonis,rim_protection,Zaccharie Risacher,Dallas Mavericks,Rotation / depth,21,perimeter_defense,0.25,0.087,0.14,0.0,0.0,0.368,13826040,192643030,0.018,0.027
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.055,0.062,0.0,0.018,0.161,19550160,196130556,0.075,0.008
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Paul Reed,Detroit Pistons,Elite role player,27,bench_scoring,1.19,0.042,0.046,0.0,0.0,0.135,5602689,196130556,0.213,0.024
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Thomas Bryant,Cleveland Cavaliers,Rotation / depth,29,shooting,0.81,0.001,0.06,0.0,0.012,0.108,2449421,196130556,0.329,0.044
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,-0.07,0.086,0.0,0.0,0.103,13260317,196130556,0.008,0.008
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.026,0.035,0.0,0.0,0.096,5791680,196130556,0.186,0.017
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,-0.066,0.08,0.0,0.0,0.093,5477000,196130556,0.018,0.017
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,1.11,0.032,0.027,0.0,0.0,0.086,19500000,196130556,0.057,0.004
-San Antonio Spurs,7.1,Victor Wembanyama,shooting,Nolan Traore,Brooklyn Nets,Rotation / depth,20,shooting,0.3,-0.046,0.069,0.0,0.009,0.083,4002000,196130556,0.076,0.021
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.19,0.119,0.084,0.0,0.0,0.287,5602689,201188888,0.213,0.051
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,rim_protection,1.46,0.114,0.083,0.0,0.028,0.251,19550160,201188888,0.075,0.013
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Aday Mara,Oklahoma City Thunder,Elite role player,21,rim_protection,1.08,0.093,0.074,0.0,0.0,0.241,5791680,201188888,0.186,0.042
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Precious Achiuwa,Sacramento Kings,Rotation / depth,27,rim_protection,0.38,0.03,0.08,0.0,0.0,0.19,5477000,201188888,0.07,0.035
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.39,0.028,0.08,0.0,0.0,0.188,5416080,201188888,0.072,0.035
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Zaccharie Risacher,Dallas Mavericks,Rotation / depth,21,rim_protection,0.25,0.017,0.076,0.0,0.0,0.169,13826040,201188888,0.018,0.012
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Mitchell Robinson,Boston Celtics,Rotation / depth,28,rim_protection,0.61,0.039,0.074,0.0,0.019,0.167,15044000,201188888,0.041,0.011
-Toronto Raptors,-0.7,No clear star in this data,rim_protection,Al Horford,Golden State Warriors,Rotation / depth,40,rim_protection,0.55,0.033,0.072,0.0,0.018,0.16,6822000,201188888,0.081,0.023
-Utah Jazz,-4.3,Mo Bamba,playmaking,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,playmaking,1.46,0.148,0.097,0.0,0.034,0.308,19550160,179414010,0.075,0.016
-Utah Jazz,-4.3,Mo Bamba,playmaking,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.041,0.113,0.0,0.0,0.267,5477000,179414010,0.018,0.049
-Utah Jazz,-4.3,Mo Bamba,playmaking,Collin Gillespie,Phoenix Suns,Rotation / depth,27,playmaking,0.15,0.05,0.107,0.0,0.0,0.263,10714286,179414010,0.014,0.025
-Utah Jazz,-4.3,Mo Bamba,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,playmaking,1.19,0.165,0.046,0.0,0.0,0.257,5602689,179414010,0.213,0.046
-Utah Jazz,-4.3,Mo Bamba,playmaking,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.045,0.101,0.0,0.0,0.247,13260317,179414010,0.008,0.019
-Utah Jazz,-4.3,Mo Bamba,playmaking,Javon Small,Memphis Grizzlies,Rotation / depth,23,playmaking,0.32,0.058,0.101,0.0,0.026,0.234,,179414010,,
-Utah Jazz,-4.3,Mo Bamba,playmaking,Nolan Traore,Brooklyn Nets,Rotation / depth,20,playmaking,0.3,0.06,0.096,0.0,0.025,0.226,4002000,179414010,0.076,0.056
-Utah Jazz,-4.3,Mo Bamba,playmaking,De'Aaron Fox,San Antonio Spurs,Rotation / depth,28,playmaking,0.14,0.057,0.079,0.0,0.0,0.215,49800000,179414010,0.003,0.004
-Washington Wizards,-4.0,Anthony Davis,shooting,Alex Caruso,Oklahoma City Thunder,Rotation / depth,32,shooting,1.46,0.13,0.125,0.0,0.038,0.341,19550160,191462525,0.075,0.017
-Washington Wizards,-4.0,Anthony Davis,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.1,0.02,0.148,0.0,0.0,0.316,5477000,191462525,0.018,0.058
-Washington Wizards,-4.0,Anthony Davis,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.15,0.027,0.143,0.0,0.0,0.312,10714286,191462525,0.014,0.029
-Washington Wizards,-4.0,Anthony Davis,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.1,0.022,0.141,0.0,0.0,0.305,13260317,191462525,0.008,0.023
-Washington Wizards,-4.0,Anthony Davis,shooting,Javon Small,Memphis Grizzlies,Rotation / depth,23,shooting,0.32,0.038,0.134,0.0,0.031,0.275,,191462525,,
-Washington Wizards,-4.0,Anthony Davis,shooting,Nolan Traore,Brooklyn Nets,Rotation / depth,20,shooting,0.3,0.038,0.122,0.0,0.028,0.254,4002000,191462525,0.076,0.063
-Washington Wizards,-4.0,Anthony Davis,shooting,Tyrese Proctor,Cleveland Cavaliers,Rotation / depth,22,shooting,0.29,0.034,0.119,0.0,0.027,0.244,2150917,191462525,0.135,0.114
-Washington Wizards,-4.0,Anthony Davis,shooting,Jordan Poole,New Orleans Pelicans,Rotation / depth,27,shooting,0.19,0.028,0.12,0.0,0.027,0.241,34044642,191462525,0.006,0.007
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.32,0.143,0.048,0.0,0.0,0.239,5602689,198503800,0.235,0.043
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rim_protection,1.25,0.146,0.033,0.0,0.0,0.212,23148148,198503800,0.054,0.009
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,0.98,0.113,0.049,0.0,0.0,0.21,19500000,198503800,0.05,0.011
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.117,0.05,0.0,0.022,0.196,6649560,198503800,0.166,0.029
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Tari Eason,Houston Rockets,Elite role player,25,rim_protection,0.75,0.082,0.048,0.0,0.0,0.179,14051724,198503800,0.054,0.013
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Alex Caruso,Oklahoma City Thunder,Elite role player,32,rim_protection,1.01,0.096,0.046,0.0,0.019,0.169,19550160,198503800,0.052,0.009
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,rim_protection,0.58,0.07,0.048,0.0,0.0,0.165,8050000,198503800,0.072,0.021
+Atlanta Hawks,1.0,Dyson Daniels,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.41,0.043,0.048,0.0,0.0,0.14,5416080,198503800,0.076,0.026
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.119,0.034,0.0,0.0,0.186,5602689,198722406,0.235,0.033
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.12,0.02,0.0,0.0,0.159,23148148,198722406,0.054,0.007
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.087,0.031,0.0,0.0,0.149,19500000,198722406,0.05,0.008
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.093,0.036,0.0,0.016,0.148,6649560,198722406,0.166,0.022
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.058,0.033,0.0,0.0,0.125,14051724,198722406,0.054,0.009
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.075,0.025,0.0,0.012,0.112,19550160,198722406,0.052,0.006
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.044,0.029,0.0,0.0,0.102,8050000,198722406,0.072,0.013
+Boston Celtics,5.8,No clear star in this data,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.022,0.035,0.0,0.0,0.091,5416080,198722406,0.076,0.017
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.168,0.044,0.0,0.0,0.256,5602689,164843631,0.235,0.046
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.173,0.036,0.0,0.0,0.244,23148148,164843631,0.054,0.011
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.139,0.042,0.0,0.0,0.223,19500000,164843631,0.05,0.011
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.141,0.045,0.0,0.023,0.208,6649560,164843631,0.166,0.031
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.106,0.043,0.0,0.0,0.192,14051724,164843631,0.054,0.014
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.117,0.034,0.0,0.019,0.167,19550160,164843631,0.052,0.009
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,rim_protection,0.58,0.096,0.033,0.0,0.0,0.162,8050000,164843631,0.072,0.02
+Brooklyn Nets,-3.9,Day'Ron Sharpe,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.065,0.045,0.0,0.0,0.156,5416080,164843631,0.076,0.029
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.242,0.042,0.0,0.0,0.327,5602689,170575884,0.235,0.058
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,playmaking,1.25,0.253,0.033,0.0,0.0,0.32,23148148,170575884,0.054,0.014
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.216,0.037,0.0,0.0,0.291,19500000,170575884,0.05,0.015
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.213,0.044,0.0,0.03,0.27,6649560,170575884,0.166,0.041
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,bench_scoring,0.58,0.174,0.047,0.0,0.0,0.268,8050000,170575884,0.072,0.033
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.178,0.042,0.0,0.0,0.261,14051724,170575884,0.054,0.019
+Charlotte Hornets,-3.2,No clear star in this data,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.181,0.05,0.0,0.028,0.253,19550160,170575884,0.052,0.013
+Charlotte Hornets,-3.2,No clear star in this data,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.129,0.058,0.0,0.0,0.245,5477000,170575884,0.057,0.045
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.123,0.041,0.0,0.0,0.204,23148148,166064314,0.054,0.009
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.121,0.038,0.0,0.0,0.198,5602689,166064314,0.235,0.035
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.09,0.036,0.0,0.0,0.163,19500000,166064314,0.05,0.008
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.077,0.047,0.0,0.017,0.155,19550160,166064314,0.052,0.008
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.096,0.037,0.0,0.017,0.154,6649560,166064314,0.166,0.023
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.061,0.036,0.0,0.0,0.132,14051724,166064314,0.054,0.009
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.31,0.016,0.051,0.0,0.0,0.118,5477000,166064314,0.057,0.022
+Chicago Bulls,-2.5,No clear star in this data,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.047,0.027,0.0,0.0,0.102,8050000,166064314,0.072,0.013
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.105,0.03,0.0,0.0,0.164,5602689,208969955,0.235,0.029
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.105,0.025,0.0,0.0,0.154,23148148,208969955,0.054,0.007
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.073,0.028,0.0,0.0,0.129,19500000,208969955,0.05,0.007
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.08,0.03,0.0,0.014,0.126,6649560,208969955,0.166,0.019
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.045,0.028,0.0,0.0,0.102,14051724,208969955,0.054,0.007
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.063,0.025,0.0,0.011,0.102,19550160,208969955,0.052,0.005
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.01,0.03,0.0,0.0,0.069,5416080,208969955,0.076,0.013
+Cleveland Cavaliers,-1.6,Jarrett Allen,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.03,0.02,0.0,0.0,0.069,8050000,208969955,0.072,0.009
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.004,0.069,0.0,0.014,0.127,9658536,196163906,0.068,0.013
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.035,0.052,0.0,0.014,0.125,19550160,196163906,0.052,0.006
+Dallas Mavericks,2.3,Cooper Flagg,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.029,0.068,0.0,0.0,0.107,5477000,196163906,0.057,0.02
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Isaiah Joe,Detroit Pistons,Rotation / depth,27,shooting,0.26,-0.039,0.077,0.0,0.011,0.103,11323006,196163906,0.023,0.009
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.071,0.013,0.0,0.0,0.096,23148148,196163906,0.054,0.004
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Reed Sheppard,Houston Rockets,Rotation / depth,22,shooting,0.27,-0.028,0.066,0.0,0.01,0.094,11108880,196163906,0.024,0.008
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.02,-0.061,0.077,0.0,0.0,0.093,13260317,196163906,0.002,0.007
+Dallas Mavericks,2.3,Cooper Flagg,shooting,Paul Reed,Detroit Pistons,Elite role player,27,shooting,1.32,0.073,0.009,0.0,0.0,0.092,5602689,196163906,0.235,0.016
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.044,0.079,0.0,0.02,0.182,19550160,208176798,0.052,0.009
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.012,0.095,0.0,0.02,0.181,9658536,208176798,0.068,0.019
+Denver Nuggets,-0.3,Nikola Jokic,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.02,0.098,0.0,0.0,0.177,5477000,208176798,0.057,0.032
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.02,-0.051,0.113,0.0,0.0,0.175,13260317,208176798,0.002,0.013
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,0.007,0.079,0.0,0.0,0.164,8050000,208176798,0.072,0.02
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Isaiah Joe,Detroit Pistons,Rotation / depth,27,shooting,0.26,-0.028,0.104,0.0,0.018,0.161,11323006,208176798,0.023,0.014
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Jordan Poole,New Orleans Pelicans,Rotation / depth,27,shooting,0.28,-0.022,0.091,0.0,0.016,0.144,34044642,208176798,0.008,0.004
+Denver Nuggets,-0.3,Nikola Jokic,shooting,Reed Sheppard,Houston Rockets,Rotation / depth,22,shooting,0.27,-0.02,0.089,0.0,0.016,0.141,11108880,208176798,0.024,0.013
+Detroit Pistons,2.9,Ausar Thompson,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.091,0.019,0.0,0.0,0.129,23148148,193324469,0.054,0.006
+Detroit Pistons,2.9,Ausar Thompson,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.052,0.033,0.0,0.012,0.106,19550160,193324469,0.052,0.005
+Detroit Pistons,2.9,Ausar Thompson,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,0.98,0.06,0.018,0.0,0.0,0.096,19500000,193324469,0.05,0.005
+Detroit Pistons,2.9,Ausar Thompson,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.018,0.041,0.0,0.01,0.091,9658536,193324469,0.068,0.009
+Detroit Pistons,2.9,Ausar Thompson,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rebounding,1.1,0.067,0.016,0.0,0.01,0.089,6649560,193324469,0.166,0.013
+Detroit Pistons,2.9,Ausar Thompson,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.012,0.042,0.0,0.0,0.072,5477000,193324469,0.057,0.013
+Detroit Pistons,2.9,Ausar Thompson,shooting,Tari Eason,Houston Rockets,Elite role player,25,shooting,0.75,0.032,0.017,0.0,0.0,0.066,14051724,193324469,0.054,0.005
+Detroit Pistons,2.9,Ausar Thompson,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,0.016,0.022,0.0,0.0,0.06,8050000,193324469,0.072,0.007
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.109,0.071,0.0,0.0,0.252,5602689,219763627,0.235,0.045
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.084,0.074,0.0,0.023,0.209,6649560,219763627,0.166,0.031
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.078,0.065,0.0,0.0,0.208,19500000,219763627,0.05,0.011
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.11,0.041,0.0,0.0,0.193,23148148,219763627,0.054,0.008
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.049,0.07,0.0,0.0,0.189,14051724,219763627,0.054,0.013
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.014,0.074,0.0,0.0,0.161,5416080,219763627,0.076,0.03
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.034,0.063,0.0,0.0,0.159,8050000,219763627,0.072,0.02
+Golden State Warriors,0.3,Stephen Curry,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.067,0.053,0.0,0.017,0.156,19550160,219763627,0.052,0.008
+Houston Rockets,6.2,Alperen Sengun,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.062,0.036,0.0,0.0,0.134,5602689,200412291,0.235,0.024
+Houston Rockets,6.2,Alperen Sengun,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.026,0.052,0.0,0.013,0.117,19550160,200412291,0.052,0.006
+Houston Rockets,6.2,Alperen Sengun,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.059,0.022,0.0,0.0,0.104,23148148,200412291,0.054,0.004
+Houston Rockets,6.2,Alperen Sengun,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,-0.005,0.058,0.0,0.011,0.1,9658536,200412291,0.068,0.01
+Houston Rockets,6.2,Alperen Sengun,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.039,0.036,0.0,0.011,0.1,6649560,200412291,0.166,0.015
+Houston Rockets,6.2,Alperen Sengun,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.039,0.065,0.0,0.0,0.091,5477000,200412291,0.057,0.017
+Houston Rockets,6.2,Alperen Sengun,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.029,0.03,0.0,0.0,0.089,19500000,200412291,0.05,0.005
+Houston Rockets,6.2,Alperen Sengun,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,-0.015,0.049,0.0,0.0,0.083,8050000,200412291,0.072,0.01
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.133,0.112,0.0,0.0,0.358,5602689,203715395,0.235,0.064
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.136,0.096,0.0,0.0,0.327,23148148,203715395,0.054,0.014
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.103,0.11,0.0,0.0,0.323,19500000,203715395,0.05,0.017
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.107,0.112,0.0,0.033,0.299,6649560,203715395,0.166,0.045
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.072,0.108,0.0,0.0,0.289,14051724,203715395,0.054,0.021
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.087,0.102,0.0,0.029,0.262,19550160,203715395,0.052,0.013
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.035,0.111,0.0,0.0,0.257,5416080,203715395,0.076,0.047
+Indiana Pacers,-0.6,Tyrese Haliburton,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.31,0.027,0.101,0.0,0.0,0.23,5477000,203715395,0.057,0.042
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.165,0.069,0.0,0.0,0.303,23148148,219294957,0.054,0.013
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.161,0.07,0.0,0.0,0.3,5602689,219294957,0.235,0.054
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.131,0.065,0.0,0.0,0.26,19500000,219294957,0.05,0.013
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.134,0.07,0.0,0.027,0.246,6649560,219294957,0.166,0.037
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.099,0.067,0.0,0.0,0.233,14051724,219294957,0.054,0.017
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.111,0.067,0.0,0.024,0.22,19550160,219294957,0.052,0.011
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.059,0.074,0.0,0.0,0.206,5416080,219294957,0.076,0.038
+LA Clippers,-4.4,No clear star in this data,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.31,0.052,0.071,0.0,0.0,0.195,5477000,219294957,0.057,0.036
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,playmaking,1.25,0.077,0.043,0.0,0.0,0.162,23148148,201332759,0.054,0.007
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,playmaking,1.32,0.079,0.022,0.0,0.0,0.122,5602689,201332759,0.235,0.022
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Alex Caruso,Oklahoma City Thunder,Elite role player,32,playmaking,1.01,0.04,0.041,0.0,0.012,0.11,19550160,201332759,0.052,0.006
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,playmaking,1.1,0.054,0.021,0.0,0.01,0.087,6649560,201332759,0.166,0.013
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Buddy Hield,Chicago Bulls,Rotation / depth,34,playmaking,0.66,0.008,0.043,0.0,0.009,0.084,9658536,201332759,0.068,0.009
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,0.98,0.046,0.019,0.0,0.0,0.083,19500000,201332759,0.05,0.004
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,playmaking,0.31,-0.024,0.049,0.0,0.0,0.074,5477000,201332759,0.057,0.013
+Los Angeles Lakers,4.5,Walker Kessler,playmaking,Tari Eason,Houston Rockets,Elite role player,25,rebounding,0.75,0.019,0.021,0.0,0.0,0.062,14051724,201332759,0.054,0.004
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.32,0.107,0.044,0.0,0.0,0.195,5602689,164655731,0.235,0.035
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rim_protection,1.25,0.107,0.034,0.0,0.0,0.176,23148148,164655731,0.054,0.008
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,0.98,0.075,0.043,0.0,0.0,0.16,19500000,164655731,0.05,0.008
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.082,0.047,0.0,0.018,0.159,6649560,164655731,0.166,0.024
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.065,0.047,0.0,0.016,0.143,19550160,164655731,0.052,0.007
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Tari Eason,Houston Rockets,Elite role player,25,rim_protection,0.75,0.047,0.044,0.0,0.0,0.134,14051724,164655731,0.054,0.01
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,rim_protection,0.58,0.032,0.04,0.0,0.0,0.112,8050000,164655731,0.072,0.014
+Memphis Grizzlies,3.6,Cam Spencer,rim_protection,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rim_protection,0.41,0.012,0.047,0.0,0.0,0.106,5416080,164655731,0.076,0.02
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rebounding,1.32,0.065,0.029,0.0,0.0,0.122,5602689,214596273,0.235,0.022
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.062,0.022,0.0,0.0,0.105,23148148,214596273,0.054,0.005
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.028,0.043,0.0,0.011,0.103,19550160,214596273,0.052,0.005
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,-0.003,0.055,0.0,0.011,0.097,9658536,214596273,0.068,0.01
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rebounding,1.1,0.041,0.028,0.0,0.01,0.087,6649560,214596273,0.166,0.013
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,0.98,0.031,0.025,0.0,0.0,0.081,19500000,214596273,0.05,0.004
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.037,0.056,0.0,0.0,0.075,5477000,214596273,0.057,0.014
+Miami Heat,1.3,Giannis Antetokounmpo,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,-0.013,0.037,0.0,0.0,0.061,8050000,214596273,0.072,0.008
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,playmaking,1.25,0.181,0.032,0.0,0.0,0.246,23148148,207189435,0.054,0.011
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.32,0.176,0.031,0.0,0.0,0.238,5602689,207189435,0.235,0.042
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,0.98,0.146,0.03,0.0,0.0,0.207,19500000,207189435,0.05,0.011
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.148,0.033,0.0,0.021,0.192,6649560,207189435,0.166,0.029
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Alex Caruso,Oklahoma City Thunder,Elite role player,32,playmaking,1.01,0.124,0.037,0.0,0.02,0.178,19550160,207189435,0.052,0.009
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Tari Eason,Houston Rockets,Elite role player,25,rim_protection,0.75,0.113,0.031,0.0,0.0,0.175,14051724,207189435,0.054,0.012
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,rim_protection,0.58,0.104,0.028,0.0,0.0,0.16,8050000,207189435,0.072,0.02
+Milwaukee Bucks,-7.0,No clear star in this data,playmaking,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.31,0.066,0.039,0.0,0.0,0.144,5477000,207189435,0.057,0.026
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,playmaking,1.25,0.119,0.021,0.0,0.0,0.16,23148148,215327417,0.054,0.007
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.32,0.118,0.02,0.0,0.0,0.158,5602689,215327417,0.235,0.028
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.074,0.038,0.0,0.015,0.136,19550160,215327417,0.052,0.007
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,0.98,0.087,0.019,0.0,0.0,0.125,19500000,215327417,0.05,0.006
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.092,0.021,0.0,0.014,0.122,6649560,215327417,0.166,0.018
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,0.043,0.031,0.0,0.0,0.106,8050000,215327417,0.072,0.013
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.013,0.046,0.0,0.0,0.106,5477000,215327417,0.057,0.019
+Minnesota Timberwolves,4.9,No clear star in this data,shooting,Tari Eason,Houston Rockets,Elite role player,25,shooting,0.75,0.058,0.02,0.0,0.0,0.098,14051724,215327417,0.054,0.007
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.037,0.106,0.0,0.0,0.249,5477000,195285956,0.057,0.046
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.097,0.09,0.0,0.028,0.249,19550160,195285956,0.052,0.013
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.059,0.1,0.0,0.026,0.234,9658536,195285956,0.068,0.024
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Isaiah Joe,Detroit Pistons,Rotation / depth,27,shooting,0.26,0.036,0.109,0.0,0.025,0.228,11323006,195285956,0.023,0.02
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Jrue Holiday,Portland Trail Blazers,Rotation / depth,36,shooting,0.01,0.01,0.107,0.0,0.0,0.224,34800000,195285956,,0.006
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.05,0.013,0.105,0.0,0.0,0.224,10714286,195285956,0.005,0.021
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.02,0.01,0.106,0.0,0.0,0.222,13260317,195285956,0.002,0.017
+New Orleans Pelicans,-4.2,Zion Williamson,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.147,0.036,0.0,0.0,0.219,23148148,195285956,0.054,0.009
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.128,0.101,0.0,0.0,0.33,5602689,220398177,0.235,0.059
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.097,0.094,0.0,0.0,0.286,19500000,220398177,0.05,0.015
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.102,0.104,0.0,0.031,0.279,6649560,220398177,0.166,0.042
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.067,0.099,0.0,0.0,0.265,14051724,220398177,0.054,0.019
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.13,0.065,0.0,0.0,0.259,23148148,220398177,0.054,0.011
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.03,0.103,0.0,0.0,0.237,5416080,220398177,0.076,0.044
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.054,0.089,0.0,0.0,0.231,8050000,220398177,0.072,0.029
+New York Knicks,1.3,Karl-Anthony Towns,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.083,0.086,0.0,0.025,0.228,19550160,220398177,0.052,0.012
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.101,0.032,0.0,0.0,0.164,5602689,218062392,0.235,0.029
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.069,0.03,0.0,0.0,0.128,19500000,218062392,0.05,0.007
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.003,0.066,0.0,0.0,0.128,5477000,218062392,0.057,0.023
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.076,0.032,0.0,0.014,0.126,6649560,218062392,0.166,0.019
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.025,0.053,0.0,0.013,0.117,9658536,218062392,0.068,0.012
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,0.025,0.039,0.0,0.0,0.104,8050000,218062392,0.072,0.013
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Tari Eason,Houston Rockets,Elite role player,25,shooting,0.75,0.041,0.031,0.0,0.0,0.102,14051724,218062392,0.054,0.007
+Oklahoma City Thunder,1.0,No clear star in this data,shooting,Isaiah Joe,Detroit Pistons,Rotation / depth,27,shooting,0.26,-0.01,0.06,0.0,0.011,0.1,11323006,218062392,0.023,0.009
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.153,0.052,0.0,0.0,0.258,5602689,236396961,0.235,0.046
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.157,0.045,0.0,0.0,0.246,23148148,236396961,0.054,0.011
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.104,0.071,0.0,0.025,0.221,19550160,236396961,0.052,0.011
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.123,0.047,0.0,0.0,0.217,19500000,236396961,0.05,0.011
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.127,0.055,0.0,0.024,0.213,6649560,236396961,0.166,0.032
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.31,0.046,0.082,0.0,0.0,0.21,5477000,236396961,0.057,0.038
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.08,0.061,0.0,0.0,0.202,8050000,236396961,0.072,0.025
+Orlando Magic,-0.7,No clear star in this data,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.092,0.051,0.0,0.0,0.194,14051724,236396961,0.054,0.014
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rebounding,1.32,0.116,0.088,0.0,0.0,0.291,5602689,224388069,0.235,0.052
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.117,0.074,0.0,0.0,0.265,23148148,224388069,0.054,0.011
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,rebounding,0.98,0.085,0.088,0.0,0.0,0.26,19500000,224388069,0.05,0.013
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.091,0.086,0.0,0.026,0.237,6649560,224388069,0.166,0.036
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Tari Eason,Houston Rockets,Elite role player,25,rebounding,0.75,0.056,0.085,0.0,0.0,0.225,14051724,224388069,0.054,0.016
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.072,0.088,0.0,0.025,0.224,19550160,224388069,0.052,0.011
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.011,0.095,0.0,0.0,0.2,5477000,224388069,0.057,0.037
+Philadelphia 76ers,0.0,Tyrese Maxey,shooting,Derik Queen,New Orleans Pelicans,Rotation / depth,21,rebounding,0.41,0.019,0.088,0.0,0.0,0.195,5416080,224388069,0.076,0.036
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.32,0.138,0.077,0.0,0.0,0.291,5602689,216734790,0.235,0.052
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,0.98,0.107,0.071,0.0,0.0,0.25,19500000,216734790,0.05,0.013
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.112,0.081,0.0,0.027,0.246,6649560,216734790,0.166,0.037
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rim_protection,1.25,0.14,0.05,0.0,0.0,0.24,23148148,216734790,0.054,0.01
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,rim_protection,0.58,0.064,0.085,0.0,0.0,0.234,8050000,216734790,0.072,0.029
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Tari Eason,Houston Rockets,Elite role player,25,rim_protection,0.75,0.077,0.076,0.0,0.0,0.229,14051724,216734790,0.054,0.016
+Phoenix Suns,0.0,No clear star in this data,rim_protection,Alex Caruso,Oklahoma City Thunder,Elite role player,32,rim_protection,1.01,0.091,0.079,0.0,0.025,0.225,19550160,216734790,0.052,0.012
+Phoenix Suns,0.0,No clear star in this data,rim_protection,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.031,0.088,0.0,0.0,0.207,5477000,216734790,0.057,0.038
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,playmaking,1.25,0.143,0.035,0.0,0.0,0.213,23148148,214578330,0.054,0.009
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.14,0.03,0.0,0.0,0.2,5602689,214578330,0.235,0.036
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.109,0.029,0.0,0.0,0.168,19500000,214578330,0.05,0.009
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.114,0.03,0.0,0.017,0.156,6649560,214578330,0.166,0.023
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Alex Caruso,Oklahoma City Thunder,Elite role player,32,playmaking,1.01,0.093,0.032,0.0,0.016,0.142,19550160,214578330,0.052,0.007
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.079,0.029,0.0,0.0,0.136,14051724,214578330,0.054,0.01
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.066,0.019,0.0,0.0,0.105,8050000,214578330,0.072,0.013
+Portland Trail Blazers,3.2,Donovan Clingan,playmaking,Derik Queen,New Orleans Pelicans,Rotation / depth,21,perimeter_defense,0.41,0.04,0.029,0.0,0.0,0.099,5416080,214578330,0.076,0.018
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Paul Reed,Detroit Pistons,Elite role player,27,perimeter_defense,1.32,0.198,0.119,0.0,0.0,0.437,5602689,191149394,0.235,0.078
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Jakob Poeltl,Toronto Raptors,Elite role player,31,perimeter_defense,0.98,0.17,0.112,0.0,0.0,0.395,19500000,191149394,0.05,0.02
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.206,0.092,0.0,0.0,0.389,23148148,191149394,0.054,0.017
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,perimeter_defense,1.1,0.17,0.124,0.0,0.042,0.376,6649560,191149394,0.166,0.057
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,perimeter_defense,0.31,0.088,0.141,0.0,0.0,0.371,5477000,191149394,0.057,0.068
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Tari Eason,Houston Rockets,Elite role player,25,perimeter_defense,0.75,0.136,0.117,0.0,0.0,0.37,14051724,191149394,0.054,0.026
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,perimeter_defense,0.58,0.128,0.121,0.0,0.0,0.369,8050000,191149394,0.072,0.046
+Sacramento Kings,-7.9,No clear star in this data,perimeter_defense,Alex Caruso,Oklahoma City Thunder,Elite role player,32,perimeter_defense,1.01,0.143,0.128,0.0,0.04,0.359,19550160,191149394,0.052,0.018
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Paul Reed,Detroit Pistons,Elite role player,27,bench_scoring,1.32,0.047,0.034,0.0,0.0,0.116,5602689,196130556,0.235,0.021
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.013,0.045,0.0,0.01,0.094,19550160,196130556,0.052,0.005
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,bench_scoring,1.1,0.024,0.036,0.0,0.01,0.087,6649560,196130556,0.166,0.013
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,-0.016,0.053,0.0,0.009,0.081,9658536,196130556,0.068,0.008
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,-0.031,0.053,0.0,0.0,0.075,8050000,196130556,0.072,0.009
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,perimeter_defense,1.25,0.043,0.014,0.0,0.0,0.071,23148148,196130556,0.054,0.003
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,Jakob Poeltl,Toronto Raptors,Elite role player,31,bench_scoring,0.98,0.013,0.028,0.0,0.0,0.07,19500000,196130556,0.05,0.004
+San Antonio Spurs,6.7,Victor Wembanyama,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,-0.053,0.058,0.0,0.0,0.062,5477000,196130556,0.057,0.011
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.078,0.095,0.0,0.027,0.241,19550160,201188888,0.052,0.012
+Toronto Raptors,-0.7,Scottie Barnes,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.017,0.112,0.0,0.0,0.24,5477000,201188888,0.057,0.044
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Paul Reed,Detroit Pistons,Elite role player,27,rebounding,1.32,0.122,0.048,0.0,0.0,0.219,5602689,201188888,0.235,0.039
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.124,0.048,0.0,0.0,0.219,23148148,201188888,0.054,0.009
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.042,0.093,0.0,0.023,0.205,9658536,201188888,0.068,0.021
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,shooting,0.58,0.048,0.078,0.0,0.0,0.204,8050000,201188888,0.072,0.025
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Klay Thompson,Miami Heat,Rotation / depth,36,shooting,0.02,-0.012,0.102,0.0,0.0,0.192,13260317,201188888,0.002,0.015
+Toronto Raptors,-0.7,Scottie Barnes,shooting,Isaiah Joe,Detroit Pistons,Rotation / depth,27,shooting,0.26,0.013,0.1,0.0,0.021,0.191,11323006,201188888,0.023,0.017
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,rebounding,1.25,0.198,0.047,0.0,0.0,0.292,23148148,184038732,0.054,0.013
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Paul Reed,Detroit Pistons,Elite role player,27,rim_protection,1.32,0.192,0.049,0.0,0.0,0.29,5602689,184038732,0.235,0.052
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Jakob Poeltl,Toronto Raptors,Elite role player,31,rim_protection,0.98,0.163,0.047,0.0,0.0,0.257,19500000,184038732,0.05,0.013
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Collin Murray-Boyles,Toronto Raptors,Elite role player,21,rim_protection,1.1,0.164,0.051,0.0,0.027,0.239,6649560,184038732,0.166,0.036
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Tari Eason,Houston Rockets,Elite role player,25,rim_protection,0.75,0.129,0.049,0.0,0.0,0.227,14051724,184038732,0.054,0.016
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Alex Caruso,Oklahoma City Thunder,Elite role player,32,rim_protection,1.01,0.137,0.055,0.0,0.025,0.223,19550160,184038732,0.052,0.011
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,Kelly Oubre Jr.,Indiana Pacers,Elite role player,31,rim_protection,0.58,0.121,0.044,0.0,0.0,0.208,8050000,184038732,0.072,0.026
+Utah Jazz,-4.0,Jusuf Nurkic,rim_protection,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.081,0.061,0.0,0.0,0.203,5477000,184038732,0.057,0.037
+Washington Wizards,-4.1,Anthony Davis,shooting,De'Anthony Melton,Golden State Warriors,Rotation / depth,28,shooting,0.31,0.041,0.12,0.0,0.0,0.281,5477000,191462525,0.057,0.051
+Washington Wizards,-4.1,Anthony Davis,shooting,Jrue Holiday,Portland Trail Blazers,Rotation / depth,36,shooting,0.01,0.014,0.128,0.0,0.0,0.271,34800000,191462525,,0.008
+Washington Wizards,-4.1,Anthony Davis,shooting,Alex Caruso,Oklahoma City Thunder,Elite role player,32,shooting,1.01,0.1,0.101,0.0,0.03,0.271,19550160,191462525,0.052,0.014
+Washington Wizards,-4.1,Anthony Davis,shooting,Isaiah Joe,Detroit Pistons,Rotation / depth,27,shooting,0.26,0.04,0.125,0.0,0.029,0.261,11323006,191462525,0.023,0.023
+Washington Wizards,-4.1,Anthony Davis,shooting,Buddy Hield,Chicago Bulls,Rotation / depth,34,shooting,0.66,0.062,0.112,0.0,0.029,0.257,9658536,191462525,0.068,0.027
+Washington Wizards,-4.1,Anthony Davis,shooting,Isaiah Hartenstein,Oklahoma City Thunder,Elite role player,28,playmaking,1.25,0.152,0.053,0.0,0.0,0.257,23148148,191462525,0.054,0.011
+Washington Wizards,-4.1,Anthony Davis,shooting,Collin Gillespie,Phoenix Suns,Rotation / depth,27,shooting,0.05,0.017,0.118,0.0,0.0,0.253,10714286,191462525,0.005,0.024
+Washington Wizards,-4.1,Anthony Davis,shooting,Paul Reed,Detroit Pistons,Elite role player,27,playmaking,1.32,0.148,0.045,0.0,0.0,0.239,5602689,191462525,0.235,0.043

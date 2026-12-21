@@ -65,9 +65,9 @@
       "20261220",
       "20261221"
     ],
-    "fetched": 478,
-    "reused": 167,
-    "skipped_unplayed": 107,
+    "fetched": 451,
+    "reused": 0,
+    "skipped_unplayed": 20,
     "failed": 0
   }
 }

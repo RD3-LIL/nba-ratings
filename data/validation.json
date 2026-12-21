@@ -1,63 +1,63 @@
 {
   "version": "v1.2",
-  "n_split_half": 244,
-  "n_split_half_v13": 239,
+  "n_split_half": 306,
+  "n_split_half_v13": 303,
   "split_half_r": {
-    "v1": 0.564,
-    "v1.1": 0.704,
-    "v1.2": 0.622,
-    "v1.3": 0.558
+    "v1": 0.577,
+    "v1.1": 0.727,
+    "v1.2": 0.634,
+    "v1.3": 0.562
   },
   "mse_predict_own_2nd_half": {
-    "v1": 4.82,
-    "v1.1": 1.58,
-    "v1.2": 1.32,
+    "v1": 3.8,
+    "v1.1": 1.44,
+    "v1.2": 1.14,
     "v1.3": 0.71
   },
   "team_aggregation_r": {
-    "v1.2": 0.739,
-    "v1.3": 0.715,
-    "v1.1": 0.686,
-    "v1": 0.716
+    "v1.2": 0.706,
+    "v1.3": 0.684,
+    "v1.1": 0.669,
+    "v1": 0.704
   },
   "distribution": {
     "v1.2": {
-      "median": -0.123,
-      "mean": 0.026,
-      "neg_share": 0.556,
-      "n": 482,
-      "min": -3.26,
-      "max": 7.602
+      "median": -0.124,
+      "mean": -0.008,
+      "neg_share": 0.559,
+      "n": 513,
+      "min": -3.198,
+      "max": 7.87
     },
     "v1.3": {
-      "median": -0.086,
-      "mean": 0.031,
-      "neg_share": 0.57,
-      "n": 381,
-      "min": -2.711,
-      "max": 5.204
+      "median": -0.078,
+      "mean": 0.02,
+      "neg_share": 0.568,
+      "n": 428,
+      "min": -3.028,
+      "max": 5.859
     },
     "v1.1": {
-      "median": 2.15,
-      "mean": 2.376,
-      "neg_share": 0.021,
-      "n": 482,
-      "min": -1.036,
-      "max": 11.395
+      "median": 2.118,
+      "mean": 2.352,
+      "neg_share": 0.014,
+      "n": 513,
+      "min": -1.019,
+      "max": 11.909
     },
     "v1": {
-      "median": 1.834,
-      "mean": 2.258,
-      "neg_share": 0.106,
-      "n": 482,
+      "median": 2.033,
+      "mean": 2.225,
+      "neg_share": 0.111,
+      "n": 513,
       "min": -4.0,
-      "max": 12.371
+      "max": 12.736
     }
   },
   "centers_per36": {
-    "play_per36": 0.88,
-    "defense_per36": 1.961,
-    "rebounding_per36": 1.634
+    "play_per36": 0.897,
+    "defense_per36": 1.947,
+    "rebounding_per36": 1.621
   },
-  "league_ortg": 99.87
+  "league_ortg": 100.27
 }

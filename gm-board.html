@@ -6,27 +6,31 @@
 <title>GM acquisition board | NBA Ratings</title>
 <style>
 body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #1f2328;
-  line-height: 1.5; }
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #e8ecf1;
+  background: #0b0e13; color-scheme: dark; line-height: 1.5; }
+/* Dec 21, 2026: RonPom dark theme ported over. Links green,
+   muted text grey, panels #11161d, borders #232b36. */
+a { color: #7ee787; }
+input, button, select { background: #11161d; color: #e8ecf1; }
 h1 { font-size: 2em; margin-bottom: 0; }
-h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 40px; }
+h2 { border-bottom: 1px solid #232b36; padding-bottom: 6px; margin-top: 40px; }
 h3 { margin-top: 28px; }
-.subtitle { color: #656d76; margin-top: 4px; }
+.subtitle { color: #9aa7b4; margin-top: 4px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
-th { background: #f6f8fa; }
+th, td { border: 1px solid #232b36; padding: 6px 10px; text-align: left; }
+th { background: #11161d; }
 /* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
    so its height is fixed at about 44px and nothing slides under it. */
-nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
-  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #11161d;
+  border-bottom: 1px solid #232b36; padding: 6px 0; display: flex;
   gap: 6px; flex-wrap: nowrap; overflow-x: auto;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 nav.topnav::-webkit-scrollbar { display: none; }
-nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #7ee787;
   text-decoration: none; font-weight: 600; font-size: 14px;
   white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
-nav.topnav a:hover { background: #eaeef2; }
-nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+nav.topnav a:hover { background: #232b36; }
+nav.topnav a:active { background: #0f2a1a; border-color: #7ee787; }
 section, div[id] { scroll-margin-top: 60px; }
 table.ratings { font-size: 13px; }
 table.ratings th, table.ratings td { padding: 3px 8px; }
@@ -37,25 +41,25 @@ table.ratings th, table.ratings td { padding: 3px 8px; }
    Phones had the same failure and already unstuck both. */
 table.ratings thead th { cursor: pointer;
   user-select: none; }
-table.ratings thead th:hover { background: #eaeef2; }
+table.ratings thead th:hover { background: #232b36; }
 table.ratings thead th.sorted-asc::after { content: " \25B2"; }
 table.ratings thead th.sorted-desc::after { content: " \25BC"; }
-table.ratings tbody tr:nth-child(even) td { background: #f6f8fa; }
+table.ratings tbody tr:nth-child(even) td { background: #11161d; }
 table.ratings tbody tr.team { cursor: pointer; }
-table.ratings tbody tr.team:hover td { background: #eef4ff; }
+table.ratings tbody tr.team:hover td { background: #16202e; }
 table.ratings tbody tr.player { cursor: pointer; }
-table.ratings tbody tr.player:hover td { background: #eef4ff; }
+table.ratings tbody tr.player:hover td { background: #16202e; }
 table.roster tbody tr.player { cursor: pointer; }
-table.roster tbody tr.player:hover td { background: #eef4ff; }
+table.roster tbody tr.player:hover td { background: #16202e; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .player-detail { font-size: 14px; line-height: 1.6; }
 .player-detail .pd-comp { font-variant-numeric: tabular-nums; }
-.player-detail .pd-note { color: #656d76; font-size: 13px; }
+.player-detail .pd-note { color: #9aa7b4; font-size: 13px; }
 table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
 table.ratings td.net { font-weight: 700; }
 table.ratings td .sub-rank { display: block; font-size: 10px;
-  line-height: 1.1; color: #656d76; font-weight: 400; }
-tr.detail td { background: #fff; padding: 10px 14px; cursor: default; }
+  line-height: 1.1; color: #9aa7b4; font-weight: 400; }
+tr.detail td { background: #11161d; padding: 10px 14px; cursor: default; }
 .detail-box { margin-bottom: 8px; }
 table.gamelog { font-size: 13px; width: auto; margin: 0; }
 table.gamelog th, table.gamelog td { padding: 2px 10px; }
@@ -64,35 +68,35 @@ table.gamelog td:nth-child(n+3) { text-align: right; }
 table.roster { font-size: 13px; width: auto; margin: 0; }
 table.roster th, table.roster td { padding: 2px 10px; }
 table.roster td:nth-child(n+3) { text-align: right; }
-a.team-link, a.team-page-link { color: #0969da; text-decoration: none; }
+a.team-link, a.team-page-link { color: #7ee787; text-decoration: none; }
 a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
 .conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
 button.conf-tab { padding: 3px 9px; font-size: 12px;
-  border: 1px solid #d0d7de; border-radius: 999px; background: #fff;
+  border: 1px solid #232b36; border-radius: 999px; background: #11161d;
   cursor: pointer; }
-button.conf-tab.active { background: #1f2328; color: #fff;
-  border-color: #1f2328; }
+button.conf-tab.active { background: #e8ecf1; color: #0b0e13;
+  border-color: #e8ecf1; }
 input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   max-width: 320px; box-sizing: border-box;
-  border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
+  border: 1px solid #232b36; border-radius: 6px; margin: 4px 0; }
 .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .leaders table { font-size: 15px; }
 .leaders td:nth-child(n+3) { text-align: right; }
 @media (max-width: 700px) {
   .leaders { grid-template-columns: 1fr; }
 }
-.note { color: #656d76; font-size: 14px; }
+.note { color: #9aa7b4; font-size: 14px; }
 .skill-chart { max-width: 640px; margin: 8px 0 4px; }
 .skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .skill-label { font-size: 15px; }
 .skill-track { position: relative; display: block; height: 16px;
-  background: #eaeef2; border-radius: 999px; overflow: visible; }
+  background: #232b36; border-radius: 999px; overflow: visible; }
 .skill-fill { display: block; height: 100%; border-radius: 999px; }
 .skill-fill.below { background: #f59e0b; }
 .skill-fill.above { background: #38bdf8; }
 .skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
-  width: 2px; background: #656d76; }
+  width: 2px; background: #9aa7b4; }
 .skill-value { text-align: right; font-variant-numeric: tabular-nums;
   font-weight: 600; }
 /* At-a-glance cards and diverging bars, same visual language as
@@ -100,57 +104,57 @@ input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   underneath with a rank bar, and diverging bars centered at
   league average. Blue is above average, orange is below. */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
-.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
 .stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-card .rank { font-size: 13px; color: #656d76; }
-.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .rank-bar span { display: block; height: 100%; background: #38bdf8; }
 .comp-chart { max-width: 640px; margin: 8px 0; }
 .comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .comp-row .comp-label { font-size: 15px; }
-.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
-.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
-.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #1f2328; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #e8ecf1; }
 .comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
 .comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.04em; color: #656d76; margin: 16px 0 4px; }
-.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
-.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+  letter-spacing: 0.04em; color: #9aa7b4; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
 .tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
 table.targets { font-size: 13px; }
 table.targets th, table.targets td { padding: 4px 10px; }
 table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
-.warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
+table.targets td .sub { display: block; font-size: 11px; color: #9aa7b4; font-weight: 400; }
+.warn { background: #2a2113; border: 1px solid #e3b341; padding: 10px 14px;
   border-radius: 6px; }
-.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
-.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
-.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
-  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+.datestamp { color: #9aa7b4; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #e8ecf1; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #ffd479;
+  background: #2a2113; border: 1px solid #e3b341; border-radius: 999px;
   padding: 2px 8px; vertical-align: middle; margin-left: 8px;
   white-space: nowrap; }
 .hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+  text-transform: uppercase; color: #9aa7b4; margin: 16px 0 8px; }
 .hub-cards { display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px; margin: 0 0 8px; }
 a.hub-card { display: flex; flex-direction: column; min-height: 96px;
-  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
-  text-decoration: none; color: #1f2328; background: #fff;
+  border: 1px solid #232b36; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #e8ecf1; background: #11161d;
   box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
-a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
-a.hub-card:active { background: #dbeafe; }
+a.hub-card:hover { background: #16202e; border-color: #7ee787; }
+a.hub-card:active { background: #0f2a1a; }
 a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
-  color: #0969da; margin-bottom: 4px; }
+  color: #7ee787; margin-bottom: 4px; }
 a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
-  color: #656d76; }
+  color: #9aa7b4; }
 a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
-  font-size: 13px; font-weight: 700; color: #0969da; }
+  font-size: 13px; font-weight: 700; color: #7ee787; }
 @media (min-width: 700px) {
   .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   a.hub-card { min-height: 110px; }
@@ -159,10 +163,10 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   align-items: baseline; justify-content: space-between; }
 .top5-head a { font-size: 14px; font-weight: 600;
   text-decoration: none; }
-.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+.site-notes { margin-top: 28px; border-top: 1px solid #232b36;
   padding-top: 4px; }
 .site-notes summary { cursor: pointer; font-weight: 700;
-  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+  font-size: 15px; padding: 10px 0 4px; color: #e8ecf1; }
 .site-notes .subtitle { margin-top: 8px; }
 .detail-box { max-width: calc(100vw - 40px); }
 @media (max-width: 600px) {
@@ -172,28 +176,47 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   .comp-row .comp-label { font-size: 13px; }
   tr.detail td { overflow-wrap: anywhere; }
 }
-footer { margin-top: 48px; color: #656d76; font-size: 14px;
-  border-top: 1px solid #d0d7de; padding-top: 16px; }
+
+/* Predictions page (Phase 2, Dec 21, 2026), RonPom style. */
+table.preds { font-size: 14px; }
+table.preds td { font-variant-numeric: tabular-nums; }
+.pred-detail td { background: #11161d; padding: 12px 14px; }
+.matchup-head { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.matchup-summary { display: flex; gap: 16px; align-items: stretch;
+  background: #11161d; border: 1px solid #232b36; border-radius: 10px;
+  padding: 12px 14px; margin: 8px 0; }
+.line-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+.line-cell .line-label { font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: #9aa7b4; }
+.line-cell .line-value { font-size: 18px; font-weight: 700; }
+.line-cell .line-sub { font-size: 12px; color: #9aa7b4; }
+@media (max-width: 600px) { .line-grid { grid-template-columns: repeat(2, 1fr); } }
+.pts-good { color: #2fd673; } .pts-bad { color: #ff6b5e; } .pts-neutral { color: #9aa7b4; }
+footer { margin-top: 48px; color: #9aa7b4; font-size: 14px;
+  border-top: 1px solid #232b36; padding-top: 16px; }
 </style>
 </head>
 <body>
 <h1>NBA Ratings</h1>
-<p class="datestamp">Data through November 27, 2026 (271 games)</p>
-<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="distributions.html">Distributions</a><a href="buck.html">BUCK</a><a href="best-mvp.html">Best MVP</a><a href="rpr-research.html">RPR research</a><a href="how-to-read.html">How to read</a></nav><section id="gm-board"><h2>GM acquisition board</h2>
+<p class="datestamp">Data through December 20, 2026 (425 games)</p>
+<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="live.html">Live</a><a href="predictions.html">Predictions</a><a href="distributions.html">Distributions</a><a href="history.html">History</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="buck.html">BUCK</a><a href="how-to-read.html">How to read</a></nav><section id="gm-board"><h2>GM acquisition board</h2>
 <p class="lede">Players grouped by what they give you and what they would cost to get. Tiers are by RPR, efficiency, and minutes, not by reputation.</p>
-<h3>Franchise cornerstone (3)</h3><p class="note">A player to build a team around.</p><p>Victor Wembanyama (San Antonio Spurs, RPR 7.6), Giannis Antetokounmpo (Miami Heat, RPR 4.36), Nikola Jokic (Denver Nuggets, RPR 3.95)</p>
-<h3>All-Star level (9)</h3><p class="note">Plays at an All-Star level this season.</p><p>Alperen Sengun (Houston Rockets, RPR 3.48), Bam Adebayo (Miami Heat, RPR 3.19), Stephen Curry (Golden State Warriors, RPR 3.19), Walker Kessler (Los Angeles Lakers, RPR 3.1), Jamal Murray (Denver Nuggets, RPR 2.94), Donovan Clingan (Portland Trail Blazers, RPR 2.91), Karl-Anthony Towns (New York Knicks, RPR 2.81), Cooper Flagg (Dallas Mavericks, RPR 2.65), Luka Doncic (Los Angeles Lakers, RPR 2.54)</p>
-<h3>High-value starter (20)</h3><p class="note">A good starter on a good team.</p><p>Dyson Daniels (Atlanta Hawks, RPR 2.91), Jalen Smith (Chicago Bulls, RPR 2.36), Zion Williamson (New Orleans Pelicans, RPR 2.33), Anthony Davis (Washington Wizards, RPR 2.23), Day&#x27;Ron Sharpe (Brooklyn Nets, RPR 2.2), Ausar Thompson (Detroit Pistons, RPR 2.06), Yves Missi (New Orleans Pelicans, RPR 1.94), Cam Spencer (Memphis Grizzlies, RPR 1.93), Cedric Coward (Memphis Grizzlies, RPR 1.92), Daniel Gafford (Dallas Mavericks, RPR 1.88)</p>
-<h3>Undervalued / buy-low (2)</h3><p class="note">Good production, low profile: the cheapest way to add real value.</p><p>Mo Bamba (Utah Jazz, RPR 1.79), Robert Williams III (Portland Trail Blazers, RPR 1.67)</p>
-<h3>Elite role player (30)</h3><p class="note">Excellent at one job, not asked to do everything.</p><p>Shai Gilgeous-Alexander (Oklahoma City Thunder, RPR 1.49), Kris Dunn (LA Clippers, RPR 1.42), Fred VanVleet (Houston Rockets, RPR 1.25), Immanuel Quickley (Toronto Raptors, RPR 1.23), Jaden McDaniels (Minnesota Timberwolves, RPR 1.2), Paul Reed (Detroit Pistons, RPR 1.19), Jaxson Hayes (Utah Jazz, RPR 1.14), Alex Sarr (Washington Wizards, RPR 1.12), Jakob Poeltl (Toronto Raptors, RPR 1.11), Jordan Goodwin (Phoenix Suns, RPR 1.1)</p>
-<h3>Inefficient high usage (29)</h3><p class="note">Uses a lot of possessions without producing enough to match.</p><p>Brandon Williams (Golden State Warriors, RPR -0.23), Joel Embiid (Philadelphia 76ers, RPR -0.36), Yaxel Lendeborg (Golden State Warriors, RPR -0.45), Caleb Wilson (Chicago Bulls, RPR -0.75), RJ Barrett (Toronto Raptors, RPR -0.77), LaMelo Ball (Minnesota Timberwolves, RPR -0.84), Collin Sexton (Los Angeles Lakers, RPR -0.85), Keyonte George (Utah Jazz, RPR -0.89), Julius Randle (Brooklyn Nets, RPR -0.9), Nickeil Alexander-Walker (Atlanta Hawks, RPR -0.91)</p>
-<h3>Rotation / depth (219)</h3><p class="note">A solid rotation player.</p><p>Alex Caruso (Oklahoma City Thunder, RPR 1.46), Isaiah Jackson (LA Clippers, RPR 1.31), Tre Jones (Chicago Bulls, RPR 1.07), Joan Beringer (Minnesota Timberwolves, RPR 1.04), Charles Bassey (Golden State Warriors, RPR 1.03), Jalen Slawson (Indiana Pacers, RPR 0.89), Leaky Black (Sacramento Kings, RPR 0.81), Thomas Bryant (Cleveland Cavaliers, RPR 0.81), Ryan Kalkbrenner (Charlotte Hornets, RPR 0.81), Zach Edey (Memphis Grizzlies, RPR 0.77)</p>
-<h3>Insufficient minutes (170)</h3><p class="note">Has not played enough to tier fairly.</p><p>Jusuf Nurkic (Utah Jazz, RPR 4.73), Tyrese Haliburton (Indiana Pacers, RPR 3.15), Jalen Duren (Detroit Pistons, RPR 2.24), Chet Holmgren (Oklahoma City Thunder, RPR 2.05), Dominick Barlow (Philadelphia 76ers, RPR 1.96), Kawhi Leonard (Toronto Raptors, RPR 1.66), Tobe Awaka (Chicago Bulls, RPR 1.44), Clint Capela (Houston Rockets, RPR 1.44), RayJ Dennis (Atlanta Hawks, RPR 1.39), Justin Champagnie (Washington Wizards, RPR 1.36)</p>
+<h3>Franchise cornerstone (4)</h3><p class="note">A player to build a team around.</p><p>Victor Wembanyama (San Antonio Spurs, RPR 7.87), Giannis Antetokounmpo (Miami Heat, RPR 4.65), Stephen Curry (Golden State Warriors, RPR 3.95), Alperen Sengun (Houston Rockets, RPR 3.51)</p>
+<h3>All-Star level (10)</h3><p class="note">Plays at an All-Star level this season.</p><p>Cooper Flagg (Dallas Mavericks, RPR 3.48), Nikola Jokic (Denver Nuggets, RPR 3.18), Anthony Davis (Washington Wizards, RPR 3.13), Walker Kessler (Los Angeles Lakers, RPR 3.1), Jamal Murray (Denver Nuggets, RPR 3.07), Karl-Anthony Towns (New York Knicks, RPR 2.89), Bam Adebayo (Miami Heat, RPR 2.84), Donovan Clingan (Portland Trail Blazers, RPR 2.78), Dyson Daniels (Atlanta Hawks, RPR 2.78), Tyrese Haliburton (Indiana Pacers, RPR 2.74)</p>
+<h3>High-value starter (11)</h3><p class="note">A good starter on a good team.</p><p>Day&#x27;Ron Sharpe (Brooklyn Nets, RPR 2.37), Daniel Gafford (Dallas Mavericks, RPR 2.26), Ausar Thompson (Detroit Pistons, RPR 2.24), Luka Doncic (Los Angeles Lakers, RPR 2.22), Zion Williamson (New Orleans Pelicans, RPR 2.0), Jarrett Allen (Cleveland Cavaliers, RPR 1.9), Cam Spencer (Memphis Grizzlies, RPR 1.81), Scottie Barnes (Toronto Raptors, RPR 1.65), Cade Cunningham (Detroit Pistons, RPR 1.62), Tyrese Maxey (Philadelphia 76ers, RPR 1.59)</p>
+<h3>Undervalued / buy-low (3)</h3><p class="note">Good production, low profile: the cheapest way to add real value.</p><p>Jusuf Nurkic (Utah Jazz, RPR 2.27), Joan Beringer (Minnesota Timberwolves, RPR 1.56), Robert Williams III (Portland Trail Blazers, RPR 1.53)</p>
+<h3>Elite role player (43)</h3><p class="note">Excellent at one job, not asked to do everything.</p><p>Moussa Diabate (Charlotte Hornets, RPR 1.5), Jaxson Hayes (Utah Jazz, RPR 1.43), Fred VanVleet (Houston Rockets, RPR 1.39), Aday Mara (Oklahoma City Thunder, RPR 1.39), Shai Gilgeous-Alexander (Oklahoma City Thunder, RPR 1.36), Jalen Smith (Chicago Bulls, RPR 1.35), Paul Reed (Detroit Pistons, RPR 1.32), Miles Bridges (Phoenix Suns, RPR 1.25), Isaiah Hartenstein (Oklahoma City Thunder, RPR 1.25), Tre Jones (Chicago Bulls, RPR 1.22)</p>
+<h3>Inefficient high usage (35)</h3><p class="note">Uses a lot of possessions without producing enough to match.</p><p>Franz Wagner (Orlando Magic, RPR -0.01), Jaren Jackson Jr. (Utah Jazz, RPR -0.09), Jalen Johnson (Atlanta Hawks, RPR -0.16), Yaxel Lendeborg (Golden State Warriors, RPR -0.61), LaMelo Ball (Minnesota Timberwolves, RPR -0.64), Caleb Wilson (Chicago Bulls, RPR -0.84), Scotty Pippen Jr. (Memphis Grizzlies, RPR -0.9), Collin Sexton (Los Angeles Lakers, RPR -0.93), Julius Randle (Brooklyn Nets, RPR -0.99), Kyle Kuzma (Milwaukee Bucks, RPR -1.0)</p>
+<h3>Rotation / depth (249)</h3><p class="note">A solid rotation player.</p><p>Isaiah Jackson (LA Clippers, RPR 1.43), Dominick Barlow (Philadelphia 76ers, RPR 1.43), Mo Bamba (Utah Jazz, RPR 1.38), T.J. McConnell (Indiana Pacers, RPR 1.23), Mitchell Robinson (Boston Celtics, RPR 1.16), Jalen Slawson (Indiana Pacers, RPR 1.13), Charles Bassey (Golden State Warriors, RPR 1.11), Bones Hyland (Minnesota Timberwolves, RPR 1.11), Ryan Kalkbrenner (Charlotte Hornets, RPR 1.07), Leaky Black (Sacramento Kings, RPR 1.0)</p>
+<h3>Insufficient minutes (158)</h3><p class="note">Has not played enough to tier fairly.</p><p>Chet Holmgren (Oklahoma City Thunder, RPR 2.06), Jalen Duren (Detroit Pistons, RPR 1.82), Kawhi Leonard (Toronto Raptors, RPR 1.68), Justin Champagnie (Washington Wizards, RPR 1.37), Tobe Awaka (Chicago Bulls, RPR 1.2), Mike Conley (Boston Celtics, RPR 1.17), Trayce Jackson-Davis (Toronto Raptors, RPR 1.11), Paolo Banchero (Orlando Magic, RPR 1.08), Clint Capela (Houston Rockets, RPR 1.06), Cason Wallace (Oklahoma City Thunder, RPR 1.01)</p>
 <p class="note">Tiers are set by thresholds on RPR v1.2, efficiency at usage, and minutes per game when the player plays, not by reputation and not by %Min (a star who missed games looks like a bench player on %Min). Players with under 8 games or under 150 total minutes are not tiered: they sit in Insufficient minutes. No contracts or salaries. Age, height (inches), and weight (lbs) come from the roster pull and are in the CSVs. Early-season caveat: at about 15 games per team these labels are noisy. A famous name in a low tier (LeBron as Elite role player, Harden as Rotation / depth on the Nov 22 run) is an early-season sample, not a career judgment, and a positive-RPR player is never labelled Inefficient high usage. Full board in <a href="data/gm_board_2026_27.csv">gm_board_2026_27.csv</a>.</p></section>
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
-<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through November 27, 2026
-(271 games). Built December 5, 2026.</p>
+<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through December 20, 2026
+(425 games). Built December 21, 2026. More:
+<a href="best-mvp.html">Best MVP</a> &middot;
+<a href="rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 <script>var GAME_LOGS = {};</script>
 <script>var ROSTERS = {};</script>

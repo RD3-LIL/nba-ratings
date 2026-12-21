@@ -6,27 +6,31 @@
 <title>How to read | NBA Ratings</title>
 <style>
 body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #1f2328;
-  line-height: 1.5; }
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #e8ecf1;
+  background: #0b0e13; color-scheme: dark; line-height: 1.5; }
+/* Dec 21, 2026: RonPom dark theme ported over. Links green,
+   muted text grey, panels #11161d, borders #232b36. */
+a { color: #7ee787; }
+input, button, select { background: #11161d; color: #e8ecf1; }
 h1 { font-size: 2em; margin-bottom: 0; }
-h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 40px; }
+h2 { border-bottom: 1px solid #232b36; padding-bottom: 6px; margin-top: 40px; }
 h3 { margin-top: 28px; }
-.subtitle { color: #656d76; margin-top: 4px; }
+.subtitle { color: #9aa7b4; margin-top: 4px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
-th { background: #f6f8fa; }
+th, td { border: 1px solid #232b36; padding: 6px 10px; text-align: left; }
+th { background: #11161d; }
 /* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
    so its height is fixed at about 44px and nothing slides under it. */
-nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
-  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #11161d;
+  border-bottom: 1px solid #232b36; padding: 6px 0; display: flex;
   gap: 6px; flex-wrap: nowrap; overflow-x: auto;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 nav.topnav::-webkit-scrollbar { display: none; }
-nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #7ee787;
   text-decoration: none; font-weight: 600; font-size: 14px;
   white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
-nav.topnav a:hover { background: #eaeef2; }
-nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+nav.topnav a:hover { background: #232b36; }
+nav.topnav a:active { background: #0f2a1a; border-color: #7ee787; }
 section, div[id] { scroll-margin-top: 60px; }
 table.ratings { font-size: 13px; }
 table.ratings th, table.ratings td { padding: 3px 8px; }
@@ -37,25 +41,25 @@ table.ratings th, table.ratings td { padding: 3px 8px; }
    Phones had the same failure and already unstuck both. */
 table.ratings thead th { cursor: pointer;
   user-select: none; }
-table.ratings thead th:hover { background: #eaeef2; }
+table.ratings thead th:hover { background: #232b36; }
 table.ratings thead th.sorted-asc::after { content: " \25B2"; }
 table.ratings thead th.sorted-desc::after { content: " \25BC"; }
-table.ratings tbody tr:nth-child(even) td { background: #f6f8fa; }
+table.ratings tbody tr:nth-child(even) td { background: #11161d; }
 table.ratings tbody tr.team { cursor: pointer; }
-table.ratings tbody tr.team:hover td { background: #eef4ff; }
+table.ratings tbody tr.team:hover td { background: #16202e; }
 table.ratings tbody tr.player { cursor: pointer; }
-table.ratings tbody tr.player:hover td { background: #eef4ff; }
+table.ratings tbody tr.player:hover td { background: #16202e; }
 table.roster tbody tr.player { cursor: pointer; }
-table.roster tbody tr.player:hover td { background: #eef4ff; }
+table.roster tbody tr.player:hover td { background: #16202e; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .player-detail { font-size: 14px; line-height: 1.6; }
 .player-detail .pd-comp { font-variant-numeric: tabular-nums; }
-.player-detail .pd-note { color: #656d76; font-size: 13px; }
+.player-detail .pd-note { color: #9aa7b4; font-size: 13px; }
 table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
 table.ratings td.net { font-weight: 700; }
 table.ratings td .sub-rank { display: block; font-size: 10px;
-  line-height: 1.1; color: #656d76; font-weight: 400; }
-tr.detail td { background: #fff; padding: 10px 14px; cursor: default; }
+  line-height: 1.1; color: #9aa7b4; font-weight: 400; }
+tr.detail td { background: #11161d; padding: 10px 14px; cursor: default; }
 .detail-box { margin-bottom: 8px; }
 table.gamelog { font-size: 13px; width: auto; margin: 0; }
 table.gamelog th, table.gamelog td { padding: 2px 10px; }
@@ -64,35 +68,35 @@ table.gamelog td:nth-child(n+3) { text-align: right; }
 table.roster { font-size: 13px; width: auto; margin: 0; }
 table.roster th, table.roster td { padding: 2px 10px; }
 table.roster td:nth-child(n+3) { text-align: right; }
-a.team-link, a.team-page-link { color: #0969da; text-decoration: none; }
+a.team-link, a.team-page-link { color: #7ee787; text-decoration: none; }
 a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
 .conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
 button.conf-tab { padding: 3px 9px; font-size: 12px;
-  border: 1px solid #d0d7de; border-radius: 999px; background: #fff;
+  border: 1px solid #232b36; border-radius: 999px; background: #11161d;
   cursor: pointer; }
-button.conf-tab.active { background: #1f2328; color: #fff;
-  border-color: #1f2328; }
+button.conf-tab.active { background: #e8ecf1; color: #0b0e13;
+  border-color: #e8ecf1; }
 input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   max-width: 320px; box-sizing: border-box;
-  border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
+  border: 1px solid #232b36; border-radius: 6px; margin: 4px 0; }
 .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .leaders table { font-size: 15px; }
 .leaders td:nth-child(n+3) { text-align: right; }
 @media (max-width: 700px) {
   .leaders { grid-template-columns: 1fr; }
 }
-.note { color: #656d76; font-size: 14px; }
+.note { color: #9aa7b4; font-size: 14px; }
 .skill-chart { max-width: 640px; margin: 8px 0 4px; }
 .skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .skill-label { font-size: 15px; }
 .skill-track { position: relative; display: block; height: 16px;
-  background: #eaeef2; border-radius: 999px; overflow: visible; }
+  background: #232b36; border-radius: 999px; overflow: visible; }
 .skill-fill { display: block; height: 100%; border-radius: 999px; }
 .skill-fill.below { background: #f59e0b; }
 .skill-fill.above { background: #38bdf8; }
 .skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
-  width: 2px; background: #656d76; }
+  width: 2px; background: #9aa7b4; }
 .skill-value { text-align: right; font-variant-numeric: tabular-nums;
   font-weight: 600; }
 /* At-a-glance cards and diverging bars, same visual language as
@@ -100,57 +104,57 @@ input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   underneath with a rank bar, and diverging bars centered at
   league average. Blue is above average, orange is below. */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
-.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
 .stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-card .rank { font-size: 13px; color: #656d76; }
-.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .rank-bar span { display: block; height: 100%; background: #38bdf8; }
 .comp-chart { max-width: 640px; margin: 8px 0; }
 .comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .comp-row .comp-label { font-size: 15px; }
-.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
-.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
-.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #1f2328; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #e8ecf1; }
 .comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
 .comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.04em; color: #656d76; margin: 16px 0 4px; }
-.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
-.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+  letter-spacing: 0.04em; color: #9aa7b4; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
 .tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
 table.targets { font-size: 13px; }
 table.targets th, table.targets td { padding: 4px 10px; }
 table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
-.warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
+table.targets td .sub { display: block; font-size: 11px; color: #9aa7b4; font-weight: 400; }
+.warn { background: #2a2113; border: 1px solid #e3b341; padding: 10px 14px;
   border-radius: 6px; }
-.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
-.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
-.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
-  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+.datestamp { color: #9aa7b4; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #e8ecf1; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #ffd479;
+  background: #2a2113; border: 1px solid #e3b341; border-radius: 999px;
   padding: 2px 8px; vertical-align: middle; margin-left: 8px;
   white-space: nowrap; }
 .hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+  text-transform: uppercase; color: #9aa7b4; margin: 16px 0 8px; }
 .hub-cards { display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px; margin: 0 0 8px; }
 a.hub-card { display: flex; flex-direction: column; min-height: 96px;
-  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
-  text-decoration: none; color: #1f2328; background: #fff;
+  border: 1px solid #232b36; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #e8ecf1; background: #11161d;
   box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
-a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
-a.hub-card:active { background: #dbeafe; }
+a.hub-card:hover { background: #16202e; border-color: #7ee787; }
+a.hub-card:active { background: #0f2a1a; }
 a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
-  color: #0969da; margin-bottom: 4px; }
+  color: #7ee787; margin-bottom: 4px; }
 a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
-  color: #656d76; }
+  color: #9aa7b4; }
 a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
-  font-size: 13px; font-weight: 700; color: #0969da; }
+  font-size: 13px; font-weight: 700; color: #7ee787; }
 @media (min-width: 700px) {
   .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   a.hub-card { min-height: 110px; }
@@ -159,10 +163,10 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   align-items: baseline; justify-content: space-between; }
 .top5-head a { font-size: 14px; font-weight: 600;
   text-decoration: none; }
-.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+.site-notes { margin-top: 28px; border-top: 1px solid #232b36;
   padding-top: 4px; }
 .site-notes summary { cursor: pointer; font-weight: 700;
-  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+  font-size: 15px; padding: 10px 0 4px; color: #e8ecf1; }
 .site-notes .subtitle { margin-top: 8px; }
 .detail-box { max-width: calc(100vw - 40px); }
 @media (max-width: 600px) {
@@ -172,17 +176,33 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   .comp-row .comp-label { font-size: 13px; }
   tr.detail td { overflow-wrap: anywhere; }
 }
-footer { margin-top: 48px; color: #656d76; font-size: 14px;
-  border-top: 1px solid #d0d7de; padding-top: 16px; }
+
+/* Predictions page (Phase 2, Dec 21, 2026), RonPom style. */
+table.preds { font-size: 14px; }
+table.preds td { font-variant-numeric: tabular-nums; }
+.pred-detail td { background: #11161d; padding: 12px 14px; }
+.matchup-head { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.matchup-summary { display: flex; gap: 16px; align-items: stretch;
+  background: #11161d; border: 1px solid #232b36; border-radius: 10px;
+  padding: 12px 14px; margin: 8px 0; }
+.line-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+.line-cell .line-label { font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: #9aa7b4; }
+.line-cell .line-value { font-size: 18px; font-weight: 700; }
+.line-cell .line-sub { font-size: 12px; color: #9aa7b4; }
+@media (max-width: 600px) { .line-grid { grid-template-columns: repeat(2, 1fr); } }
+.pts-good { color: #2fd673; } .pts-bad { color: #ff6b5e; } .pts-neutral { color: #9aa7b4; }
+footer { margin-top: 48px; color: #9aa7b4; font-size: 14px;
+  border-top: 1px solid #232b36; padding-top: 16px; }
 </style>
 </head>
 <body>
 <h1>NBA Ratings</h1>
-<p class="datestamp">Data through November 27, 2026 (271 games)</p>
-<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="distributions.html">Distributions</a><a href="buck.html">BUCK</a><a href="best-mvp.html">Best MVP</a><a href="rpr-research.html">RPR research</a><a href="how-to-read.html">How to read</a></nav><section id="how-to-read"><h2>How to read this</h2>
+<p class="datestamp">Data through December 20, 2026 (425 games)</p>
+<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="live.html">Live</a><a href="predictions.html">Predictions</a><a href="distributions.html">Distributions</a><a href="history.html">History</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="buck.html">BUCK</a><a href="how-to-read.html">How to read</a></nav><section id="how-to-read"><h2>How to read this</h2>
 <p class="lede">What Net, AdjO, AdjD, RPR, SHARP, and BUCK mean, in plain English.</p>
 <h3>Getting around</h3>
-<p>The bar at the top jumps to the team ratings, the players, the GM board, or the team needs. East / West tabs above the team table filter to one conference; the filter box searches team names. Click a team name anywhere to open that team's own page, with its ratings, game log, and roster. Click a team row to see its game log and roster for the season right there. The <a href="rpr-research.html">RPR research</a> page ranks the free data sources that could improve RPR, with the proposed formulas, the validation gate, and what is not worth adding.</p>
+<p>The bar at the top jumps to Ratings, Players, Live, Predictions, Distributions, History, the GM board, team needs, and BUCK. Best MVP and RPR research live in the footer. East / West tabs above the team table filter to one conference; the filter box searches team names. Click a team name anywhere to open that team's own page, with its ratings, game log, and roster. Click a team row to see its game log and roster for the season right there. The <a href="rpr-research.html">RPR research</a> page ranks the free data sources that could improve RPR, with the proposed formulas, the validation gate, and what is not worth adding.</p>
 <h3>AdjO, AdjD, Net, AdjT</h3>
 <p>AdjO is points scored per 100 possessions, adjusted for opponent. AdjD is points allowed per 100 possessions, adjusted the same way. Net is AdjO minus AdjD, and it is the ranking. AdjT is adjusted tempo, possessions per game. The small number under each value is that team's rank in the metric; AdjD rank 1 is the best defense. W-L is the record in the games these ratings are built from, so W+L equals GP.</p>
 <h3>ORtg and RPR</h3>
@@ -199,12 +219,23 @@ footer { margin-top: 48px; color: #656d76; font-size: 14px;
 <p>BUCK is RPR divided by the average salary over the years left on the deal, in $M, including this season, so years left enter through the average, not through an invented weight. 0 is average production per dollar, positive is above average per dollar, negative is below average however cheap. The Top 25 uses the same 40% minutes floor as the leaderboards. See the <a href="buck.html">BUCK page</a>.</p>
 <h3>Best MVP</h3>
 <p>The best MVP season in history, on the <a href="best-mvp.html">Best MVP page</a>. Every MVP winner ranked by combined PER, Win Shares, WS/48, BPM, and VORP from Basketball-Reference. The pick is Jordan 1987-88, ahead of LeBron 2008-09 and Jokic 2021-22. It is a historical page, separate from the 2026-27 ratings, and the daily update does not rebuild it.</p>
+<h3>Predictions</h3>
+<p>The <a href="predictions.html">Predictions page</a> turns the team ratings into a model spread, total, and win chance for upcoming games, in the same style as RonPom. Labels always name the team and the points, for example Spurs by 4.5, never a bare signed number. The market line, when ESPN has one, sits next to the model line and the gap between them is shown as a plain difference. There is no betting grade and no confidence signal: the matchup detail lays out the good, bad, and neutral points and you judge. Walk-forward backtest numbers are printed on the Predictions page itself. There is no proven betting edge, and the sample is far below the bar RonPom uses before claiming one (a 100-game hint, then 500 games at p below 0.01).</p>
+<h3>Live</h3>
+<p>The <a href="live.html">Live page</a> shows today's games from ESPN, checked every 30 seconds while the tab is visible. During a game, the Live model spread and total are pace lines: current score plus the pregame expectation pro-rated by the fraction of the 48 minutes left (overtime pro-rated as 5 minutes). The Spread and Total pace lines are labeled separately and each colored green or red on its own pace; the card border follows the spread pace. Pace is simple clock arithmetic with no pace blending and no fouling adjustment, points only, and not a proven live betting edge. The Spread today and Over/under today boxes grade finals against the saved pregame line, with a Projected line adding live games at their current pace.</p>
+<h3>Betting lines and signals</h3>
+<p>Each Predictions matchup detail carries the four saved PropLine books (Pinnacle, DraftKings, FanDuel, BetMGM) and Playbook bet and money splits once the collector is running; until then the market line is ESPN pickcenter and is labeled as that fallback. Six signals with thresholds locked Dec 21, 2026, before any forward NBA results, are tracked forward only and judged per signal at a few hundred games, with model agreement always stated. A signal highlighted green agrees with the model at the last grab before tip; green means look here first, not bet this. There is no NBA discovery sample for these signals, and the walk-forward backtest is a separate sample. No proven betting edge.</p>
+<h3>History</h3>
+<p>The <a href="history.html">History page</a> is forward-only from launch, Dec 21, 2026: spread and over/under record overall, last 7 days, and yesterday, each locked signal judged on its own with green (agrees with the model) and plain (disagrees) split out, and daily ratings snapshots starting at launch. There are no prior seasons on this site and nothing is backfilled. Empty tables there mean no scored forward games yet, not missing data. No proven betting edge.</p>
 <h3>Honest limits</h3>
-<p>About 15 games per team, so the order is still noisy. League-average prior only, no last-season prior, so the shrinkage pulls every player toward the same league average, rookies and veterans alike. Box-score only: no tracking, no on/off. RPR v1.2 adjusts ORtg for opponent defence; ORtg_full does not. Salaries on the team pages come from Basketball-Reference contracts and are display only: they do not change any rating or TradeScore, and a salary shown there does not prove a trade is legal. Teams reflect the 2026-27 rosters after a busy 2026 offseason: Giannis Antetokounmpo to Miami, LeBron James to Philadelphia, Walker Kessler to the Lakers, and Anthony Davis to Washington, among others. Full method in the README.</p></section>
+<p>About 28 games per team, so the order is firmer than November but still moves. League-average prior only, no last-season prior, so the shrinkage pulls every player toward the same league average, rookies and veterans alike. Box-score only: no tracking, no on/off. RPR v1.2 adjusts ORtg for opponent defence; ORtg_full does not. Salaries on the team pages come from Basketball-Reference contracts and are display only: they do not change any rating or TradeScore, and a salary shown there does not prove a trade is legal. Teams reflect the 2026-27 rosters after a busy 2026 offseason: Giannis Antetokounmpo to Miami, LeBron James to Philadelphia, Walker Kessler to the Lakers, and Anthony Davis to Washington, among others. Full method in the README.</p></section>
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
-<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through November 27, 2026
-(271 games). Built December 5, 2026.</p>
+<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through December 20, 2026
+(425 games). Built December 21, 2026. More:
+<a href="best-mvp.html">Best MVP</a> &middot;
+<a href="rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 <script>var GAME_LOGS = {};</script>
 <script>var ROSTERS = {};</script>

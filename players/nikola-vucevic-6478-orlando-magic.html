@@ -6,27 +6,31 @@
 <title>Nikola Vucevic | NBA Ratings</title>
 <style>
 body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #1f2328;
-  line-height: 1.5; }
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #e8ecf1;
+  background: #0b0e13; color-scheme: dark; line-height: 1.5; }
+/* Dec 21, 2026: RonPom dark theme ported over. Links green,
+   muted text grey, panels #11161d, borders #232b36. */
+a { color: #7ee787; }
+input, button, select { background: #11161d; color: #e8ecf1; }
 h1 { font-size: 2em; margin-bottom: 0; }
-h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 40px; }
+h2 { border-bottom: 1px solid #232b36; padding-bottom: 6px; margin-top: 40px; }
 h3 { margin-top: 28px; }
-.subtitle { color: #656d76; margin-top: 4px; }
+.subtitle { color: #9aa7b4; margin-top: 4px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
-th { background: #f6f8fa; }
+th, td { border: 1px solid #232b36; padding: 6px 10px; text-align: left; }
+th { background: #11161d; }
 /* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
    so its height is fixed at about 44px and nothing slides under it. */
-nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
-  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #11161d;
+  border-bottom: 1px solid #232b36; padding: 6px 0; display: flex;
   gap: 6px; flex-wrap: nowrap; overflow-x: auto;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 nav.topnav::-webkit-scrollbar { display: none; }
-nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #7ee787;
   text-decoration: none; font-weight: 600; font-size: 14px;
   white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
-nav.topnav a:hover { background: #eaeef2; }
-nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+nav.topnav a:hover { background: #232b36; }
+nav.topnav a:active { background: #0f2a1a; border-color: #7ee787; }
 section, div[id] { scroll-margin-top: 60px; }
 table.ratings { font-size: 13px; }
 table.ratings th, table.ratings td { padding: 3px 8px; }
@@ -37,25 +41,25 @@ table.ratings th, table.ratings td { padding: 3px 8px; }
    Phones had the same failure and already unstuck both. */
 table.ratings thead th { cursor: pointer;
   user-select: none; }
-table.ratings thead th:hover { background: #eaeef2; }
+table.ratings thead th:hover { background: #232b36; }
 table.ratings thead th.sorted-asc::after { content: " \25B2"; }
 table.ratings thead th.sorted-desc::after { content: " \25BC"; }
-table.ratings tbody tr:nth-child(even) td { background: #f6f8fa; }
+table.ratings tbody tr:nth-child(even) td { background: #11161d; }
 table.ratings tbody tr.team { cursor: pointer; }
-table.ratings tbody tr.team:hover td { background: #eef4ff; }
+table.ratings tbody tr.team:hover td { background: #16202e; }
 table.ratings tbody tr.player { cursor: pointer; }
-table.ratings tbody tr.player:hover td { background: #eef4ff; }
+table.ratings tbody tr.player:hover td { background: #16202e; }
 table.roster tbody tr.player { cursor: pointer; }
-table.roster tbody tr.player:hover td { background: #eef4ff; }
+table.roster tbody tr.player:hover td { background: #16202e; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .player-detail { font-size: 14px; line-height: 1.6; }
 .player-detail .pd-comp { font-variant-numeric: tabular-nums; }
-.player-detail .pd-note { color: #656d76; font-size: 13px; }
+.player-detail .pd-note { color: #9aa7b4; font-size: 13px; }
 table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
 table.ratings td.net { font-weight: 700; }
 table.ratings td .sub-rank { display: block; font-size: 10px;
-  line-height: 1.1; color: #656d76; font-weight: 400; }
-tr.detail td { background: #fff; padding: 10px 14px; cursor: default; }
+  line-height: 1.1; color: #9aa7b4; font-weight: 400; }
+tr.detail td { background: #11161d; padding: 10px 14px; cursor: default; }
 .detail-box { margin-bottom: 8px; }
 table.gamelog { font-size: 13px; width: auto; margin: 0; }
 table.gamelog th, table.gamelog td { padding: 2px 10px; }
@@ -64,35 +68,35 @@ table.gamelog td:nth-child(n+3) { text-align: right; }
 table.roster { font-size: 13px; width: auto; margin: 0; }
 table.roster th, table.roster td { padding: 2px 10px; }
 table.roster td:nth-child(n+3) { text-align: right; }
-a.team-link, a.team-page-link { color: #0969da; text-decoration: none; }
+a.team-link, a.team-page-link { color: #7ee787; text-decoration: none; }
 a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
 .conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
 button.conf-tab { padding: 3px 9px; font-size: 12px;
-  border: 1px solid #d0d7de; border-radius: 999px; background: #fff;
+  border: 1px solid #232b36; border-radius: 999px; background: #11161d;
   cursor: pointer; }
-button.conf-tab.active { background: #1f2328; color: #fff;
-  border-color: #1f2328; }
+button.conf-tab.active { background: #e8ecf1; color: #0b0e13;
+  border-color: #e8ecf1; }
 input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   max-width: 320px; box-sizing: border-box;
-  border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
+  border: 1px solid #232b36; border-radius: 6px; margin: 4px 0; }
 .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .leaders table { font-size: 15px; }
 .leaders td:nth-child(n+3) { text-align: right; }
 @media (max-width: 700px) {
   .leaders { grid-template-columns: 1fr; }
 }
-.note { color: #656d76; font-size: 14px; }
+.note { color: #9aa7b4; font-size: 14px; }
 .skill-chart { max-width: 640px; margin: 8px 0 4px; }
 .skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .skill-label { font-size: 15px; }
 .skill-track { position: relative; display: block; height: 16px;
-  background: #eaeef2; border-radius: 999px; overflow: visible; }
+  background: #232b36; border-radius: 999px; overflow: visible; }
 .skill-fill { display: block; height: 100%; border-radius: 999px; }
 .skill-fill.below { background: #f59e0b; }
 .skill-fill.above { background: #38bdf8; }
 .skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
-  width: 2px; background: #656d76; }
+  width: 2px; background: #9aa7b4; }
 .skill-value { text-align: right; font-variant-numeric: tabular-nums;
   font-weight: 600; }
 /* At-a-glance cards and diverging bars, same visual language as
@@ -100,57 +104,57 @@ input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   underneath with a rank bar, and diverging bars centered at
   league average. Blue is above average, orange is below. */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
-.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
 .stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-card .rank { font-size: 13px; color: #656d76; }
-.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .rank-bar span { display: block; height: 100%; background: #38bdf8; }
 .comp-chart { max-width: 640px; margin: 8px 0; }
 .comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .comp-row .comp-label { font-size: 15px; }
-.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
-.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
-.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #1f2328; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #e8ecf1; }
 .comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
 .comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.04em; color: #656d76; margin: 16px 0 4px; }
-.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
-.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+  letter-spacing: 0.04em; color: #9aa7b4; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
 .tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
 table.targets { font-size: 13px; }
 table.targets th, table.targets td { padding: 4px 10px; }
 table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
-.warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
+table.targets td .sub { display: block; font-size: 11px; color: #9aa7b4; font-weight: 400; }
+.warn { background: #2a2113; border: 1px solid #e3b341; padding: 10px 14px;
   border-radius: 6px; }
-.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
-.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
-.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
-  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+.datestamp { color: #9aa7b4; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #e8ecf1; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #ffd479;
+  background: #2a2113; border: 1px solid #e3b341; border-radius: 999px;
   padding: 2px 8px; vertical-align: middle; margin-left: 8px;
   white-space: nowrap; }
 .hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+  text-transform: uppercase; color: #9aa7b4; margin: 16px 0 8px; }
 .hub-cards { display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px; margin: 0 0 8px; }
 a.hub-card { display: flex; flex-direction: column; min-height: 96px;
-  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
-  text-decoration: none; color: #1f2328; background: #fff;
+  border: 1px solid #232b36; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #e8ecf1; background: #11161d;
   box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
-a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
-a.hub-card:active { background: #dbeafe; }
+a.hub-card:hover { background: #16202e; border-color: #7ee787; }
+a.hub-card:active { background: #0f2a1a; }
 a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
-  color: #0969da; margin-bottom: 4px; }
+  color: #7ee787; margin-bottom: 4px; }
 a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
-  color: #656d76; }
+  color: #9aa7b4; }
 a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
-  font-size: 13px; font-weight: 700; color: #0969da; }
+  font-size: 13px; font-weight: 700; color: #7ee787; }
 @media (min-width: 700px) {
   .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   a.hub-card { min-height: 110px; }
@@ -159,10 +163,10 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   align-items: baseline; justify-content: space-between; }
 .top5-head a { font-size: 14px; font-weight: 600;
   text-decoration: none; }
-.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+.site-notes { margin-top: 28px; border-top: 1px solid #232b36;
   padding-top: 4px; }
 .site-notes summary { cursor: pointer; font-weight: 700;
-  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+  font-size: 15px; padding: 10px 0 4px; color: #e8ecf1; }
 .site-notes .subtitle { margin-top: 8px; }
 .detail-box { max-width: calc(100vw - 40px); }
 @media (max-width: 600px) {
@@ -172,30 +176,46 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   .comp-row .comp-label { font-size: 13px; }
   tr.detail td { overflow-wrap: anywhere; }
 }
-footer { margin-top: 48px; color: #656d76; font-size: 14px;
-  border-top: 1px solid #d0d7de; padding-top: 16px; }
+
+/* Predictions page (Phase 2, Dec 21, 2026), RonPom style. */
+table.preds { font-size: 14px; }
+table.preds td { font-variant-numeric: tabular-nums; }
+.pred-detail td { background: #11161d; padding: 12px 14px; }
+.matchup-head { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.matchup-summary { display: flex; gap: 16px; align-items: stretch;
+  background: #11161d; border: 1px solid #232b36; border-radius: 10px;
+  padding: 12px 14px; margin: 8px 0; }
+.line-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+.line-cell .line-label { font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: #9aa7b4; }
+.line-cell .line-value { font-size: 18px; font-weight: 700; }
+.line-cell .line-sub { font-size: 12px; color: #9aa7b4; }
+@media (max-width: 600px) { .line-grid { grid-template-columns: repeat(2, 1fr); } }
+.pts-good { color: #2fd673; } .pts-bad { color: #ff6b5e; } .pts-neutral { color: #9aa7b4; }
+footer { margin-top: 48px; color: #9aa7b4; font-size: 14px;
+  border-top: 1px solid #232b36; padding-top: 16px; }
 
 .profile-head { display: flex; gap: 16px; align-items: flex-start; margin: 12px 0; }
-.profile-head img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid #d0d7de; background: #f6f8fa; }
-.profile-head .bio { color: #656d76; }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eaeef2; font-size: 12px; font-weight: 600; margin-right: 4px; }
-.badge.rookie { background: #dbeafe; color: #1d4ed8; }
-.badge.tier { background: #dcfce7; color: #166534; }
+.profile-head img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid #232b36; background: #11161d; }
+.profile-head .bio { color: #9aa7b4; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #232b36; font-size: 12px; font-weight: 600; margin-right: 4px; }
+.badge.rookie { background: #0f2a1a; color: #7ee787; }
+.badge.tier { background: #0f2a1a; color: #7ee787; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
-.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
-.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
-.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
 .tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
-.shoot-row .tip { border-bottom: 1px dotted #656d76; }
+.shoot-row .tip { border-bottom: 1px dotted #9aa7b4; }
 .stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-card .rank { font-size: 13px; color: #656d76; }
-.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .rank-bar span { display: block; height: 100%; background: #38bdf8; }
 .comp-chart { max-width: 640px; margin: 8px 0; }
 .comp-row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; margin: 8px 0; }
-.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
-.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
 .comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
@@ -205,16 +225,16 @@ footer { margin-top: 48px; color: #656d76; font-size: 14px;
   .shoot-row { grid-template-columns: 72px 1fr 92px; gap: 6px; }
 }
 .shoot-row { display: grid; grid-template-columns: 90px 1fr 110px; align-items: center; gap: 10px; margin: 8px 0; max-width: 640px; }
-.shoot-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
+.shoot-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
 .shoot-fill { display: block; height: 100%; background: #38bdf8; border-radius: 999px; }
-.shoot-league { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
+.shoot-league { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
 .stacked { display: flex; height: 22px; border-radius: 999px; overflow: hidden; max-width: 640px; margin: 8px 0; }
 .stacked span { display: block; height: 100%; }
 .stack-2s { background: #38bdf8; }
-.stack-3s { background: #1d4ed8; }
+.stack-3s { background: #6ea8fe; }
 .stack-ft { background: #93c5fd; }
-.legend { font-size: 13px; color: #656d76; }
-.legend b { color: #1f2328; }
+.legend { font-size: 13px; color: #9aa7b4; }
+.legend b { color: #e8ecf1; }
 table.profile { font-size: 14px; width: auto; }
 table.profile th, table.profile td { padding: 4px 12px; }
 table.profile td:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
@@ -223,76 +243,77 @@ table.gamelog { font-size: 13px; }
 </head>
 <body>
 <h1>Nikola Vucevic</h1>
-<nav class="topnav"><a href="../index.html">Home</a><a href="../ratings.html">Ratings</a><a href="../players.html">Players</a><a href="../gm-board.html">GM board</a><a href="../team-needs.html">Team needs</a><a href="../distributions.html">Distributions</a><a href="../buck.html">BUCK</a><a href="../best-mvp.html">Best MVP</a><a href="../rpr-research.html">RPR research</a><a href="../how-to-read.html">How to read</a></nav>
+<nav class="topnav"><a href="../index.html">Home</a><a href="../ratings.html">Ratings</a><a href="../players.html">Players</a><a href="../live.html">Live</a><a href="../predictions.html">Predictions</a><a href="../distributions.html">Distributions</a><a href="../history.html">History</a><a href="../gm-board.html">GM board</a><a href="../team-needs.html">Team needs</a><a href="../buck.html">BUCK</a><a href="../how-to-read.html">How to read</a></nav>
 <p class="subtitle"><a href="../teams/orlando-magic.html">Orlando Magic</a>
-&middot; Data through November 27, 2026 (271 games)
+&middot; Data through December 20, 2026 (425 games)
 &middot; <a href="../index.html">&larr; NBA Ratings</a>
 &middot; <a href="../players.html">All players</a></p>
 <div class="profile-head"><img src="https://a.espncdn.com/i/headshots/nba/players/full/6478.png" alt="Nikola Vucevic headshot"><div><div class="bio">C &middot; #9 &middot; Age 36 &middot; 6'9" &middot; 260 lbs &middot; 16 yrs exp</div>
 <p><span class="badge tier">Rotation / depth</span> <span class="badge">rotation / depth</span></p>
-<p>Team Net rank #21 &middot; 14 GP, 0 GS, 11.4 MPG, 19.6% of team minutes</p></div></div>
+<p>Team Net rank #19 &middot; 24 GP, 1 GS, 14.1 MPG, 26.1% of team minutes</p></div></div>
 
-<p class="warn">Small sample: 14 games, 19.6% of team minutes. Ranks on this page are among every player who appeared this season, so a hot few games can rank high. The leaderboards on the main page use a 40% minutes floor for exactly this reason.</p>
+<p class="warn">Small sample: 24 games, 26.1% of team minutes. Ranks on this page are among every player who appeared this season, so a hot few games can rank high. The leaderboards on the main page use a 40% minutes floor for exactly this reason.</p>
 <h2>At a glance</h2>
-<div class="stat-grid"><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Our single-number rating for how much a player helps his team, where an average player scores about 0 and a star scores about +3 to +7.">RPR</span></div><div class="value">0.22</div><div class="rank">#155 of 482 in the NBA</div><div class="rank-bar"><span style="width:68%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Points scored per game.">PPG</span></div><div class="value">3.7</div><div class="rank">#344 of 482 in the NBA</div><div class="rank-bar"><span style="width:29%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Rebounds grabbed per game.">RPG</span></div><div class="value">3.2</div><div class="rank">#227 of 482 in the NBA</div><div class="rank-bar"><span style="width:53%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Assists per game.">APG</span></div><div class="value">1.2</div><div class="rank">#281 of 482 in the NBA</div><div class="rank-bar"><span style="width:42%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Points the player produces per 100 possessions he uses, with credit for assists.">ORtg (full)</span></div><div class="value">106.9</div><div class="rank">#178 of 476 in the NBA</div><div class="rank-bar"><span style="width:63%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Points scored per shooting attempt, counting twos, threes, and free throws together.">TS%</span></div><div class="value">52.8%</div><div class="rank">#315 of 475 in the NBA</div><div class="rank-bar"><span style="width:34%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Steals per game.">SPG</span></div><div class="value">0.1</div><div class="rank">#407 of 482 in the NBA</div><div class="rank-bar"><span style="width:16%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Blocks per game.">BPG</span></div><div class="value">0.4</div><div class="rank">#196 of 482 in the NBA</div><div class="rank-bar"><span style="width:60%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Extra points per game from threes and free throws above league average.">SHARP</span></div><div class="value">-</div><div class="rank">No value in this data</div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="RPR per $1M of average salary over the years left on the deal. 0 is an average player, positive is above average per dollar, negative is below average however cheap.">BUCK</span></div><div class="value">0.088</div><div class="rank">#56 of 407 in the NBA</div><div class="rank-bar"><span style="width:86%"></span></div></div></div>
+<div class="stat-grid"><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Our single-number rating for how much a player helps his team, where an average player scores about 0 and a star scores about +3 to +7.">RPR</span></div><div class="value">-0.20</div><div class="rank">#278 of 513 in the NBA</div><div class="rank-bar"><span style="width:46%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Points scored per game.">PPG</span></div><div class="value">4.2</div><div class="rank">#346 of 513 in the NBA</div><div class="rank-bar"><span style="width:33%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Rebounds grabbed per game.">RPG</span></div><div class="value">4.2</div><div class="rank">#159 of 513 in the NBA</div><div class="rank-bar"><span style="width:69%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Assists per game.">APG</span></div><div class="value">1.4</div><div class="rank">#271 of 513 in the NBA</div><div class="rank-bar"><span style="width:47%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Points the player produces per 100 possessions he uses, with credit for assists.">ORtg (full)</span></div><div class="value">96.4</div><div class="rank">#360 of 505 in the NBA</div><div class="rank-bar"><span style="width:29%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Points scored per shooting attempt, counting twos, threes, and free throws together.">TS%</span></div><div class="value">45.2%</div><div class="rank">#444 of 502 in the NBA</div><div class="rank-bar"><span style="width:12%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Steals per game.">SPG</span></div><div class="value">0.2</div><div class="rank">#430 of 513 in the NBA</div><div class="rank-bar"><span style="width:16%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Blocks per game.">BPG</span></div><div class="value">0.2</div><div class="rank">#260 of 513 in the NBA</div><div class="rank-bar"><span style="width:50%"></span></div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="Extra points per game from threes and free throws above league average.">SHARP</span></div><div class="value">-</div><div class="rank">No value in this data</div></div><div class="stat-card"><div class="label"><span class="tip" tabindex="0" data-tip="RPR per $1M of average salary over the years left on the deal. 0 is an average player, positive is above average per dollar, negative is below average however cheap.">BUCK</span></div><div class="value">-0.083</div><div class="rank">#303 of 413 in the NBA</div><div class="rank-bar"><span style="width:27%"></span></div></div></div>
 <p class="note">RPR is v1.2, our own single-number rating (average player about 0, star about +3 to +7), not KenPom's proprietary kPOY. ORtg (full) is the Oliver rating with assist credit. SHARP is extra points per game from threes and free throws above league average, not a percent. Ranks are among all players with a value for that stat; the bar shows the percentile (100% is best in the league).</p>
 
 <h2>Season line</h2>
 <table class="profile"><thead><tr><th></th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>PF</th></tr></thead><tbody>
-<tr><td>Totals</td><td>52</td><td>45</td><td>17</td><td>2</td><td>5</td><td>6</td><td>11</td></tr>
-<tr><td>Per game</td><td>3.7</td><td>3.2</td><td>1.2</td><td>0.1</td><td>0.4</td><td>0.4</td><td>0.8</td></tr>
-<tr><td>Per 36</td><td>11.7</td><td>10.1</td><td>3.8</td><td>0.5</td><td>1.1</td><td>1.3</td><td>2.5</td></tr>
+<tr><td>Totals</td><td>102</td><td>100</td><td>33</td><td>4</td><td>6</td><td>11</td><td>25</td></tr>
+<tr><td>Per game</td><td>4.2</td><td>4.2</td><td>1.4</td><td>0.2</td><td>0.2</td><td>0.5</td><td>1.0</td></tr>
+<tr><td>Per 36</td><td>10.9</td><td>10.7</td><td>3.5</td><td>0.4</td><td>0.6</td><td>1.2</td><td>2.7</td></tr>
 </tbody></table>
-<p class="note">20-47 FG, 8-27 3P, 4-5 FT. 160 minutes in 14 games.</p>
+<p class="note">39-107 FG, 12-50 3P, 12-13 FT. 338 minutes in 24 games.</p>
 
 <h2>Shooting</h2>
-<div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Share of all field goal attempts made.">FG%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:42.6%"></span><span class="shoot-league" style="left:45.9%"></span></span><span>42.6% (league 45.9%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Share of three point attempts made.">3P%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:29.6%"></span><span class="shoot-league" style="left:35.1%"></span></span><span>29.6% (league 35.1%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Share of free throw attempts made.">FT%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:80.0%"></span><span class="shoot-league" style="left:77.7%"></span></span><span>80.0% (league 77.7%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Field goal percentage adjusted so a three counts more than a two, since it is worth more points.">eFG%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:51.1%"></span><span class="shoot-league" style="left:53.5%"></span></span><span>51.1% (league 53.5%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Points scored per shooting attempt, counting twos, threes, and free throws together.">TS%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:52.8%"></span><span class="shoot-league" style="left:57.3%"></span></span><span>52.8% (league 57.3%)</span></div>
-<p class="note">Bars are the player's rate; the grey tick is the league average. 3P% shrunk toward league average (m = 750 attempts) is 34.9% vs raw 29.6%; TS% shrunk is 56.3% vs raw 52.8%. Small samples shrink hard toward league average.</p>
+<div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Share of all field goal attempts made.">FG%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:36.4%"></span><span class="shoot-league" style="left:46.1%"></span></span><span>36.4% (league 46.1%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Share of three point attempts made.">3P%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:24.0%"></span><span class="shoot-league" style="left:35.6%"></span></span><span>24.0% (league 35.6%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Share of free throw attempts made.">FT%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:92.3%"></span><span class="shoot-league" style="left:77.9%"></span></span><span>92.3% (league 77.9%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Field goal percentage adjusted so a three counts more than a two, since it is worth more points.">eFG%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:42.1%"></span><span class="shoot-league" style="left:53.7%"></span></span><span>42.1% (league 53.7%)</span></div><div class="shoot-row"><span><span class="tip" tabindex="0" data-tip="Points scored per shooting attempt, counting twos, threes, and free throws together.">TS%</span></span><span class="shoot-track"><span class="shoot-fill" style="width:45.2%"></span><span class="shoot-league" style="left:57.4%"></span></span><span>45.2% (league 57.4%)</span></div>
+<p class="note">Bars are the player's rate; the grey tick is the league average. 3P% shrunk toward league average (m = 750 attempts) is 34.8% vs raw 24.0%; TS% shrunk is 52.6% vs raw 45.2%. Small samples shrink hard toward league average.</p>
 <div class="comp-chart"><div class="comp-row"><span><span class="tip" tabindex="0" data-tip="Extra points per game from threes and free throws above league average.">SHARP</span></span><span class="comp-track"><span class="comp-center"></span></span><span class="comp-value">-</span></div></div>
 <p class="note">SHARP bar is centered at 0, league average, on a scale of plus or minus 2.5 points per game.</p>
 <p>SHARP <strong>-</strong>: No SHARP value: below the floor of 5 games and 20 minutes per game.</p>
 
 <h2>Where the points come from</h2>
-<div class="stacked"><span class="stack-2s" style="width:46.2%"></span><span class="stack-3s" style="width:46.2%"></span><span class="stack-ft" style="width:7.7%"></span></div>
-<p class="legend"><b>2s</b> 46.2% &middot; <b>3s</b> 46.2% &middot; <b>FTs</b> 7.7%</p>
+<div class="stacked"><span class="stack-2s" style="width:52.9%"></span><span class="stack-3s" style="width:35.3%"></span><span class="stack-ft" style="width:11.8%"></span></div>
+<p class="legend"><b>2s</b> 52.9% &middot; <b>3s</b> 35.3% &middot; <b>FTs</b> 11.8%</p>
 
 <h2>RPR breakdown</h2>
-<div class="comp-chart"><div class="comp-row"><span>Scoring</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill neg" style="width:0.8%"></span></span><span class="comp-value">-0.06</span></div><div class="comp-row"><span>Playmaking</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill pos" style="width:1.4%"></span></span><span class="comp-value">+0.11</span></div><div class="comp-row"><span>Defense</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill neg" style="width:1.5%"></span></span><span class="comp-value">-0.12</span></div><div class="comp-row"><span>Rebounding</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill pos" style="width:3.6%"></span></span><span class="comp-value">+0.28</span></div></div>
-<p>RPR v1.2 <strong>0.22</strong> = scoring -0.06 + playmaking 0.11 + defense -0.12 + rebounding 0.28. Value delivered so far (RPR &times; GP / 82): 0.04. RPR v1.3 was 0.11; v1.3 half-weights defense, shrinks the counting terms by minutes, and gives no RPR under 5 games or 50 total minutes.</p>
-<p class="note">ORtg simple 94.2 &rarr; shrunk 98.6 &rarr; opponent-adjusted 98.3 (OppAdj 0.31, league ORtg 99.9). Usage 15.1% of team possessions. Quadrant: low usage, efficient.</p>
+<div class="comp-chart"><div class="comp-row"><span>Scoring</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill neg" style="width:4.7%"></span></span><span class="comp-value">-0.37</span></div><div class="comp-row"><span>Playmaking</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill pos" style="width:1.3%"></span></span><span class="comp-value">+0.11</span></div><div class="comp-row"><span>Defense</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill neg" style="width:4.3%"></span></span><span class="comp-value">-0.34</span></div><div class="comp-row"><span>Rebounding</span><span class="comp-track"><span class="comp-center"></span><span class="comp-fill pos" style="width:5.1%"></span></span><span class="comp-value">+0.41</span></div></div>
+<p>RPR v1.2 <strong>-0.20</strong> = scoring -0.37 + playmaking 0.11 + defense -0.34 + rebounding 0.41. Value delivered so far (RPR &times; GP / 82): -0.06. RPR v1.3 was -0.14; v1.3 half-weights defense, shrinks the counting terms by minutes, and gives no RPR under 5 games or 50 total minutes.</p>
+<p class="note">ORtg simple 82.4 &rarr; shrunk 93.5 &rarr; opponent-adjusted 93.0 (OppAdj 0.45, league ORtg 100.3). Usage 16.0% of team possessions. Quadrant: low usage, inefficient.</p>
 
 <h2>Defense</h2>
 <table class="profile"><thead><tr><th></th><th>STL</th><th>BLK</th><th>STL+BLK</th><th>DREB</th><th>PF</th></tr></thead><tbody>
-<tr><td>Totals</td><td>2</td><td>5</td><td>7</td><td>32</td><td>11</td></tr>
-<tr><td>Per game</td><td>0.1</td><td>0.4</td><td>0.5</td><td>2.3</td><td>0.8</td></tr>
-<tr><td>Per 36</td><td>0.5</td><td>1.1</td><td>1.6</td><td>7.2</td><td>2.5</td></tr>
+<tr><td>Totals</td><td>4</td><td>6</td><td>10</td><td>65</td><td>25</td></tr>
+<tr><td>Per game</td><td>0.2</td><td>0.2</td><td>0.4</td><td>2.7</td><td>1.0</td></tr>
+<tr><td>Per 36</td><td>0.4</td><td>0.6</td><td>1.1</td><td>6.9</td><td>2.7</td></tr>
 </tbody></table>
-<p>STL 0.1 per game (#407 of 482 in the NBA) &middot; BLK 0.4 per game (#196 of 482) &middot; STL+BLK 0.5 per game (#346 of 482) &middot; DREB 2.3 per game (#230 of 482).</p>
-<div class="shoot-row"><span>STL /36</span><span class="shoot-track"><span class="shoot-fill" style="width:15.0%"></span><span class="shoot-league" style="left:40.9%"></span></span><span>0.5 (league 1.2)</span></div><div class="shoot-row"><span>BLK /36</span><span class="shoot-track"><span class="shoot-fill" style="width:22.5%"></span><span class="shoot-league" style="left:14.7%"></span></span><span>1.1 (league 0.7)</span></div><div class="shoot-row"><span>DREB /36</span><span class="shoot-track"><span class="shoot-fill" style="width:60.0%"></span><span class="shoot-league" style="left:39.6%"></span></span><span>7.2 (league 4.7)</span></div>
-<p class="note">Bars are the player's per-36 rate; the grey tick is the league per-36 average. RPR defense component -0.12: ((STL+BLK per 36) - league 2.0) &times; MPG / 36, so a league-average defender scores about 0 here and a plus defender scores positive. Defense is full-weighted in RPR v1.2.</p>
+<p>STL 0.2 per game (#430 of 513 in the NBA) &middot; BLK 0.2 per game (#260 of 513) &middot; STL+BLK 0.4 per game (#408 of 513) &middot; DREB 2.7 per game (#188 of 513).</p>
+<div class="shoot-row"><span>STL /36</span><span class="shoot-track"><span class="shoot-fill" style="width:14.2%"></span><span class="shoot-league" style="left:40.7%"></span></span><span>0.4 (league 1.2)</span></div><div class="shoot-row"><span>BLK /36</span><span class="shoot-track"><span class="shoot-fill" style="width:12.8%"></span><span class="shoot-league" style="left:14.5%"></span></span><span>0.6 (league 0.7)</span></div><div class="shoot-row"><span>DREB /36</span><span class="shoot-track"><span class="shoot-fill" style="width:57.7%"></span><span class="shoot-league" style="left:39.3%"></span></span><span>6.9 (league 4.7)</span></div>
+<p class="note">Bars are the player's per-36 rate; the grey tick is the league per-36 average. RPR defense component -0.34: ((STL+BLK per 36) - league 1.9) &times; MPG / 36, so a league-average defender scores about 0 here and a plus defender scores positive. Defense is full-weighted in RPR v1.2.</p>
 <p class="note">Box-score defense only. Steals, blocks, defensive boards and fouls are what the ESPN box scores carry; there is no DRtg, opponent shooting or tracking in this data, so none is shown or invented.</p>
 
 <h2>Contract and BUCK</h2>
-<p>BUCK <strong>+0.088</strong> (#56 of 407 in the NBA) &middot; BUCK now +0.088 &middot; BUCK total +0.015 (RPR_value 0.04). Salary $2.45M this season, - next season, $2.45M a year on average, $2.45M total remaining against $2.45M guaranteed (gap $0.00M), 0 years left after this one.</p><p class="note">BUCK is RPR per $1M of average salary over the remaining contract. Future salaries are taken as listed; options are not labelled in the source, so the average can move. A * means the 2027-28 salary is more than twice this season's. The average does not reward years of control, it only punishes pay rises. Full table: <a href="../buck.html">BUCK</a>.</p>
+<p>BUCK <strong>-0.083</strong> (#303 of 413 in the NBA) &middot; BUCK now -0.083 &middot; BUCK total -0.024 (RPR_value -0.06). Salary $2.45M this season, - next season, $2.45M a year on average, $2.45M total remaining against $2.45M guaranteed (gap $0.00M), 0 years left after this one.</p><p class="note">BUCK is RPR per $1M of average salary over the remaining contract. Future salaries are taken as listed; options are not labelled in the source, so the average can move. A * means the 2027-28 salary is more than twice this season's. The average does not reward years of control, it only punishes pay rises. Full table: <a href="../buck.html">BUCK</a>.</p>
 
 <h2>Playmaking and rebounding</h2>
-<p>AST/TO ratio 2.83 &middot; AST per 100 possessions used 30.8 &middot; REB per 36 10.1 (OREB 2.9, DREB 7.2). Full defensive line is in the Defense section above.</p>
-<p class="note">GM board: Rotation / depth, rotation / depth. playmaking (AST/TO &gt;= 2) Red flags: low minutes / availability risk (%Min 19.6)</p>
+<p>AST/TO ratio 3.00 &middot; AST per 100 possessions used 26.7 &middot; REB per 36 10.7 (OREB 3.7, DREB 6.9). Full defensive line is in the Defense section above.</p>
+<p class="note">GM board: Rotation / depth, rotation / depth. playmaking (AST/TO &gt;= 2) Red flags: low minutes / availability risk (%Min 26.1)</p>
 
 <h2>Consistency and trending</h2>
-<p>Points per game std dev 4.0 (CV 1.07) &middot; 0 games with 20+ points, 0 with 30+ &middot; Last 7 days: 5.0 PPG in 1 games, trend 1.3 PPG vs season (3.7 PPG).</p>
+<p>Points per game std dev 4.5 (CV 1.06) &middot; 0 games with 20+ points, 0 with 30+ &middot; Last 7 days: 6.5 PPG in 4 games, trend 2.2 PPG vs season (4.2 PPG).</p>
 
 <h2>Game log</h2>
-<div class="table-scroll"><table class="gamelog"><thead><tr><th>Date</th><th>Opponent</th><th>Venue</th><th>Result</th><th>Score</th><th>MIN</th><th>FG</th><th>PTS</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th></tr></thead><tbody><tr><td>11/22</td><td>Washington Wizards</td><td>A</td><td>L</td><td>96-116</td><td>17</td><td>2-6</td><td>5</td><td>3</td><td>3</td><td>0</td><td>2</td><td>0</td></tr><tr><td>11/20</td><td>Brooklyn Nets</td><td>A</td><td>W</td><td>113-111</td><td>23</td><td>5-5</td><td>15</td><td>8</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>11/13</td><td>Milwaukee Bucks</td><td>H</td><td>W</td><td>107-99</td><td>11</td><td>1-4</td><td>2</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/11</td><td>Utah Jazz</td><td>A</td><td>W</td><td>123-108</td><td>14</td><td>1-3</td><td>3</td><td>5</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/10</td><td>Sacramento Kings</td><td>A</td><td>W</td><td>107-100</td><td>18</td><td>2-5</td><td>5</td><td>4</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>11/07</td><td>Golden State Warriors</td><td>A</td><td>L</td><td>119-126</td><td>6</td><td>0-2</td><td>0</td><td>1</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/05</td><td>Phoenix Suns</td><td>A</td><td>L</td><td>104-117</td><td>4</td><td>0-1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/02</td><td>Washington Wizards</td><td>H</td><td>L</td><td>94-103</td><td>14</td><td>3-6</td><td>7</td><td>6</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>11/01</td><td>Boston Celtics</td><td>H</td><td>L</td><td>97-108</td><td>7</td><td>1-2</td><td>2</td><td>4</td><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>10/30</td><td>Toronto Raptors</td><td>A</td><td>W</td><td>121-114</td><td>6</td><td>1-1</td><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>10/28</td><td>Toronto Raptors</td><td>A</td><td>L</td><td>99-129</td><td>16</td><td>2-5</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>10/25</td><td>New York Knicks</td><td>A</td><td>W</td><td>111-102</td><td>15</td><td>2-6</td><td>5</td><td>3</td><td>3</td><td>1</td><td>0</td><td>2</td></tr><tr><td>10/23</td><td>Minnesota Timberwolves</td><td>H</td><td>L</td><td>93-115</td><td>4</td><td>0-1</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>10/21</td><td>Atlanta Hawks</td><td>H</td><td>L</td><td>125-132</td><td>5</td><td>0-0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="table-scroll"><table class="gamelog"><thead><tr><th>Date</th><th>Opponent</th><th>Venue</th><th>Result</th><th>Score</th><th>MIN</th><th>FG</th><th>PTS</th><th>REB</th><th>AST</th><th>TO</th><th>STL</th><th>BLK</th></tr></thead><tbody><tr><td>12/19</td><td>Atlanta Hawks</td><td>A</td><td>L</td><td>91-99</td><td>31</td><td>1-6</td><td>3</td><td>9</td><td>6</td><td>1</td><td>1</td><td>0</td></tr><tr><td>12/18</td><td>Brooklyn Nets</td><td>A</td><td>W</td><td>101-97</td><td>33</td><td>3-12</td><td>6</td><td>11</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>12/16</td><td>Cleveland Cavaliers</td><td>H</td><td>L</td><td>112-130</td><td>12</td><td>5-8</td><td>13</td><td>6</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>12/14</td><td>Philadelphia 76ers</td><td>H</td><td>W</td><td>133-101</td><td>13</td><td>1-4</td><td>4</td><td>5</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>12/12</td><td>Philadelphia 76ers</td><td>A</td><td>W</td><td>118-100</td><td>11</td><td>0-3</td><td>0</td><td>4</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>12/10</td><td>Chicago Bulls</td><td>H</td><td>L</td><td>101-106</td><td>10</td><td>0-2</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>12/06</td><td>Cleveland Cavaliers</td><td>A</td><td>W</td><td>118-105</td><td>8</td><td>0-3</td><td>0</td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>12/02</td><td>Dallas Mavericks</td><td>A</td><td>W</td><td>104-96</td><td>15</td><td>3-8</td><td>6</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>11/29</td><td>Detroit Pistons</td><td>A</td><td>W</td><td>108-101</td><td>19</td><td>1-4</td><td>3</td><td>5</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>11/28</td><td>Washington Wizards</td><td>A</td><td>W</td><td>116-91</td><td>26</td><td>5-10</td><td>15</td><td>9</td><td>2</td><td>1</td><td>1</td><td>0</td></tr><tr><td>11/22</td><td>Washington Wizards</td><td>A</td><td>L</td><td>96-116</td><td>17</td><td>2-6</td><td>5</td><td>3</td><td>3</td><td>0</td><td>2</td><td>0</td></tr><tr><td>11/20</td><td>Brooklyn Nets</td><td>A</td><td>W</td><td>113-111</td><td>23</td><td>5-5</td><td>15</td><td>8</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>11/13</td><td>Milwaukee Bucks</td><td>H</td><td>W</td><td>107-99</td><td>11</td><td>1-4</td><td>2</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/11</td><td>Utah Jazz</td><td>A</td><td>W</td><td>123-108</td><td>14</td><td>1-3</td><td>3</td><td>5</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/10</td><td>Sacramento Kings</td><td>A</td><td>W</td><td>107-100</td><td>18</td><td>2-5</td><td>5</td><td>4</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>11/07</td><td>Golden State Warriors</td><td>A</td><td>L</td><td>119-126</td><td>6</td><td>0-2</td><td>0</td><td>1</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/05</td><td>Phoenix Suns</td><td>A</td><td>L</td><td>104-117</td><td>4</td><td>0-1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>11/02</td><td>Washington Wizards</td><td>H</td><td>L</td><td>94-103</td><td>14</td><td>3-6</td><td>7</td><td>6</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>11/01</td><td>Boston Celtics</td><td>H</td><td>L</td><td>97-108</td><td>7</td><td>1-2</td><td>2</td><td>4</td><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>10/30</td><td>Toronto Raptors</td><td>A</td><td>W</td><td>121-114</td><td>6</td><td>1-1</td><td>3</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>10/28</td><td>Toronto Raptors</td><td>A</td><td>L</td><td>99-129</td><td>16</td><td>2-5</td><td>5</td><td>4</td><td>2</td><td>1</td><td>0</td><td>1</td></tr><tr><td>10/25</td><td>New York Knicks</td><td>A</td><td>W</td><td>111-102</td><td>15</td><td>2-6</td><td>5</td><td>3</td><td>3</td><td>1</td><td>0</td><td>2</td></tr><tr><td>10/23</td><td>Minnesota Timberwolves</td><td>H</td><td>L</td><td>93-115</td><td>4</td><td>0-1</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>10/21</td><td>Atlanta Hawks</td><td>H</td><td>L</td><td>125-132</td><td>5</td><td>0-0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
 <p class="note">Most recent first. FG is made-attempted.</p>
 
 <h2>Teammates on the Orlando Magic</h2>
-<ul><li><a href="franz-wagner-4566434-orlando-magic.html">Franz Wagner</a> (F, 24.2 PPG, RPR 0.08)</li><li><a href="desmond-bane-4066320-orlando-magic.html">Desmond Bane</a> (G, 18.7 PPG, RPR -0.48)</li><li><a href="wendell-carter-jr-4277847-orlando-magic.html">Wendell Carter Jr.</a> (C, 12.5 PPG, RPR 0.68)</li><li><a href="anthony-black-4712849-orlando-magic.html">Anthony Black</a> (G, 15.3 PPG, RPR -0.19)</li><li><a href="tristan-da-silva-4702382-orlando-magic.html">Tristan da Silva</a> (F, 14.2 PPG, RPR -1.16)</li><li><a href="jalen-suggs-4432165-orlando-magic.html">Jalen Suggs</a> (G, 8.7 PPG, RPR -1.23)</li><li><a href="jase-richardson-5239561-orlando-magic.html">Jase Richardson</a> (G, 5.2 PPG, RPR -0.66)</li><li><a href="jamal-cain-4278572-orlando-magic.html">Jamal Cain</a> (F, 4.9 PPG, RPR -1.26)</li><li><a href="goga-bitadze-4348700-orlando-magic.html">Goga Bitadze</a> (C, 4.6 PPG, RPR 0.56)</li><li><a href="jevon-carter-3133635-orlando-magic.html">Jevon Carter</a> (G, 4.6 PPG, RPR -0.17)</li><li><a href="alex-morales-4593034-orlando-magic.html">Alex Morales</a> (G, 1.7 PPG, RPR -0.40)</li><li><a href="paolo-banchero-4432573-orlando-magic.html">Paolo Banchero</a> (F, 24.5 PPG, RPR 1.13)</li><li><a href="colin-castleton-4397204-orlando-magic.html">Colin Castleton</a> (C, 2.2 PPG, RPR 0.20)</li></ul>
+<ul><li><a href="desmond-bane-4066320-orlando-magic.html">Desmond Bane</a> (G, 18.8 PPG, RPR -0.25)</li><li><a href="wendell-carter-jr-4277847-orlando-magic.html">Wendell Carter Jr.</a> (C, 11.9 PPG, RPR 0.54)</li><li><a href="franz-wagner-4566434-orlando-magic.html">Franz Wagner</a> (F, 24.7 PPG, RPR -0.01)</li><li><a href="tristan-da-silva-4702382-orlando-magic.html">Tristan da Silva</a> (F, 14.2 PPG, RPR -0.92)</li><li><a href="anthony-black-4712849-orlando-magic.html">Anthony Black</a> (G, 13.1 PPG, RPR -0.01)</li><li><a href="jalen-suggs-4432165-orlando-magic.html">Jalen Suggs</a> (G, 12.9 PPG, RPR -1.37)</li><li><a href="goga-bitadze-4348700-orlando-magic.html">Goga Bitadze</a> (C, 5.7 PPG, RPR 0.74)</li><li><a href="jevon-carter-3133635-orlando-magic.html">Jevon Carter</a> (G, 4.7 PPG, RPR 0.05)</li><li><a href="jase-richardson-5239561-orlando-magic.html">Jase Richardson</a> (G, 4.4 PPG, RPR -0.41)</li><li><a href="jamal-cain-4278572-orlando-magic.html">Jamal Cain</a> (F, 3.9 PPG, RPR -1.18)</li><li><a href="kevin-porter-jr-4397140-orlando-magic.html">Kevin Porter Jr.</a> (G, 10.6 PPG, RPR -0.76)</li><li><a href="alex-morales-4593034-orlando-magic.html">Alex Morales</a> (G, 1.3 PPG, RPR -0.37)</li><li><a href="paolo-banchero-4432573-orlando-magic.html">Paolo Banchero</a> (F, 24.5 PPG, RPR 1.08)</li><li><a href="colin-castleton-4397204-orlando-magic.html">Colin Castleton</a> (C, 2.0 PPG, RPR 0.08)</li></ul>
 
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
-<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through November 27, 2026
-(271 games). Built December 5, 2026.</p>
+<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through December 20, 2026
+(425 games). Built December 21, 2026.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 </body>
 </html>

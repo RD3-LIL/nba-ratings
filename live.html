@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live | NBA Ratings</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #e8ecf1;
+  background: #0b0e13; color-scheme: dark; line-height: 1.5; }
+/* Dec 21, 2026: RonPom dark theme ported over. Links green,
+   muted text grey, panels #11161d, borders #232b36. */
+a { color: #7ee787; }
+input, button, select { background: #11161d; color: #e8ecf1; }
+h1 { font-size: 2em; margin-bottom: 0; }
+h2 { border-bottom: 1px solid #232b36; padding-bottom: 6px; margin-top: 40px; }
+h3 { margin-top: 28px; }
+.subtitle { color: #9aa7b4; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #232b36; padding: 6px 10px; text-align: left; }
+th { background: #11161d; }
+/* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
+   so its height is fixed at about 44px and nothing slides under it. */
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #11161d;
+  border-bottom: 1px solid #232b36; padding: 6px 0; display: flex;
+  gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+nav.topnav::-webkit-scrollbar { display: none; }
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #7ee787;
+  text-decoration: none; font-weight: 600; font-size: 14px;
+  white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
+nav.topnav a:hover { background: #232b36; }
+nav.topnav a:active { background: #0f2a1a; border-color: #7ee787; }
+section, div[id] { scroll-margin-top: 60px; }
+table.ratings { font-size: 13px; }
+table.ratings th, table.ratings td { padding: 3px 8px; }
+/* Dec 5, 2026: the table header is not sticky at any width. It was
+   sticky at top: 40px, assuming a one-line nav about 40px tall, but
+   the nav wrapped to two rows at 960px, so the header slid under it
+   and covered the first row on desktop too (SHARP rank 1, Curry).
+   Phones had the same failure and already unstuck both. */
+table.ratings thead th { cursor: pointer;
+  user-select: none; }
+table.ratings thead th:hover { background: #232b36; }
+table.ratings thead th.sorted-asc::after { content: " \25B2"; }
+table.ratings thead th.sorted-desc::after { content: " \25BC"; }
+table.ratings tbody tr:nth-child(even) td { background: #11161d; }
+table.ratings tbody tr.team { cursor: pointer; }
+table.ratings tbody tr.team:hover td { background: #16202e; }
+table.ratings tbody tr.player { cursor: pointer; }
+table.ratings tbody tr.player:hover td { background: #16202e; }
+table.roster tbody tr.player { cursor: pointer; }
+table.roster tbody tr.player:hover td { background: #16202e; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.player-detail { font-size: 14px; line-height: 1.6; }
+.player-detail .pd-comp { font-variant-numeric: tabular-nums; }
+.player-detail .pd-note { color: #9aa7b4; font-size: 13px; }
+table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
+table.ratings td.net { font-weight: 700; }
+table.ratings td .sub-rank { display: block; font-size: 10px;
+  line-height: 1.1; color: #9aa7b4; font-weight: 400; }
+tr.detail td { background: #11161d; padding: 10px 14px; cursor: default; }
+.detail-box { margin-bottom: 8px; }
+table.gamelog { font-size: 13px; width: auto; margin: 0; }
+table.gamelog th, table.gamelog td { padding: 2px 10px; }
+table.gamelog td:nth-child(n+3) { text-align: right; }
+.detail-box h4 { margin: 14px 0 4px; }
+table.roster { font-size: 13px; width: auto; margin: 0; }
+table.roster th, table.roster td { padding: 2px 10px; }
+table.roster td:nth-child(n+3) { text-align: right; }
+a.team-link, a.team-page-link { color: #7ee787; text-decoration: none; }
+a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
+.conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
+button.conf-tab { padding: 3px 9px; font-size: 12px;
+  border: 1px solid #232b36; border-radius: 999px; background: #11161d;
+  cursor: pointer; }
+button.conf-tab.active { background: #e8ecf1; color: #0b0e13;
+  border-color: #e8ecf1; }
+input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
+  max-width: 320px; box-sizing: border-box;
+  border: 1px solid #232b36; border-radius: 6px; margin: 4px 0; }
+.leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.leaders table { font-size: 15px; }
+.leaders td:nth-child(n+3) { text-align: right; }
+@media (max-width: 700px) {
+  .leaders { grid-template-columns: 1fr; }
+}
+.note { color: #9aa7b4; font-size: 14px; }
+.skill-chart { max-width: 640px; margin: 8px 0 4px; }
+.skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
+  align-items: center; gap: 10px; margin: 8px 0; }
+.skill-label { font-size: 15px; }
+.skill-track { position: relative; display: block; height: 16px;
+  background: #232b36; border-radius: 999px; overflow: visible; }
+.skill-fill { display: block; height: 100%; border-radius: 999px; }
+.skill-fill.below { background: #f59e0b; }
+.skill-fill.above { background: #38bdf8; }
+.skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
+  width: 2px; background: #9aa7b4; }
+.skill-value { text-align: right; font-variant-numeric: tabular-nums;
+  font-weight: 600; }
+/* At-a-glance cards and diverging bars, same visual language as
+  the player profiles in build_player_pages.py: big value, rank
+  underneath with a rank bar, and diverging bars centered at
+  league average. Blue is above average, orange is below. */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.rank-bar span { display: block; height: 100%; background: #38bdf8; }
+.comp-chart { max-width: 640px; margin: 8px 0; }
+.comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
+  align-items: center; gap: 10px; margin: 8px 0; }
+.comp-row .comp-label { font-size: 15px; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #e8ecf1; }
+.comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.comp-fill.pos { background: #38bdf8; left: 50%; }
+.comp-fill.neg { background: #f59e0b; right: 50%; }
+.comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: #9aa7b4; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+.tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
+table.targets { font-size: 13px; }
+table.targets th, table.targets td { padding: 4px 10px; }
+table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
+table.targets td .sub { display: block; font-size: 11px; color: #9aa7b4; font-weight: 400; }
+.warn { background: #2a2113; border: 1px solid #e3b341; padding: 10px 14px;
+  border-radius: 6px; }
+.datestamp { color: #9aa7b4; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #e8ecf1; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #ffd479;
+  background: #2a2113; border: 1px solid #e3b341; border-radius: 999px;
+  padding: 2px 8px; vertical-align: middle; margin-left: 8px;
+  white-space: nowrap; }
+.hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #9aa7b4; margin: 16px 0 8px; }
+.hub-cards { display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px; margin: 0 0 8px; }
+a.hub-card { display: flex; flex-direction: column; min-height: 96px;
+  border: 1px solid #232b36; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #e8ecf1; background: #11161d;
+  box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
+a.hub-card:hover { background: #16202e; border-color: #7ee787; }
+a.hub-card:active { background: #0f2a1a; }
+a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
+  color: #7ee787; margin-bottom: 4px; }
+a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
+  color: #9aa7b4; }
+a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
+  font-size: 13px; font-weight: 700; color: #7ee787; }
+@media (min-width: 700px) {
+  .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  a.hub-card { min-height: 110px; }
+}
+.top5-head { display: flex; flex-wrap: wrap; gap: 4px 12px;
+  align-items: baseline; justify-content: space-between; }
+.top5-head a { font-size: 14px; font-weight: 600;
+  text-decoration: none; }
+.site-notes { margin-top: 28px; border-top: 1px solid #232b36;
+  padding-top: 4px; }
+.site-notes summary { cursor: pointer; font-weight: 700;
+  font-size: 15px; padding: 10px 0 4px; color: #e8ecf1; }
+.site-notes .subtitle { margin-top: 8px; }
+.detail-box { max-width: calc(100vw - 40px); }
+@media (max-width: 600px) {
+  .skill-row { grid-template-columns: 96px 1fr 36px; gap: 6px; }
+  .skill-label { font-size: 13px; }
+  .comp-row { grid-template-columns: 96px 1fr 40px; gap: 6px; }
+  .comp-row .comp-label { font-size: 13px; }
+  tr.detail td { overflow-wrap: anywhere; }
+}
+
+/* Predictions page (Phase 2, Dec 21, 2026), RonPom style. */
+table.preds { font-size: 14px; }
+table.preds td { font-variant-numeric: tabular-nums; }
+.pred-detail td { background: #11161d; padding: 12px 14px; }
+.matchup-head { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.matchup-summary { display: flex; gap: 16px; align-items: stretch;
+  background: #11161d; border: 1px solid #232b36; border-radius: 10px;
+  padding: 12px 14px; margin: 8px 0; }
+.line-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+.line-cell .line-label { font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: #9aa7b4; }
+.line-cell .line-value { font-size: 18px; font-weight: 700; }
+.line-cell .line-sub { font-size: 12px; color: #9aa7b4; }
+@media (max-width: 600px) { .line-grid { grid-template-columns: repeat(2, 1fr); } }
+.pts-good { color: #2fd673; } .pts-bad { color: #ff6b5e; } .pts-neutral { color: #9aa7b4; }
+footer { margin-top: 48px; color: #9aa7b4; font-size: 14px;
+  border-top: 1px solid #232b36; padding-top: 16px; }
+
+.live-controls { display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: center; margin: 14px 0; }
+.live-controls button { background: #11161d; color: #e8ecf1;
+  border: 1px solid #232b36; border-radius: 999px;
+  padding: 7px 14px; font-weight: 600; font-size: 14px;
+  cursor: pointer; }
+.live-controls button.active { background: #0f2a1a;
+  border-color: #7ee787; color: #7ee787; }
+.live-controls input { background: #11161d; color: #e8ecf1;
+  border: 1px solid #232b36; border-radius: 999px;
+  padding: 7px 14px; font-size: 14px; min-width: 180px; }
+.live-meta { color: #9aa7b4; font-size: 14px; margin: 6px 0; }
+.live-record { display: grid; gap: 12px; margin: 14px 0 4px;
+  grid-template-columns: 1fr 1fr; }
+.live-record-box { background: #11161d; border: 1px solid #232b36;
+  border-radius: 10px; padding: 12px 14px; text-align: center; }
+.live-record-label { color: #9aa7b4; font-size: 12px;
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; }
+.live-record-big { font-size: 30px; font-weight: 800;
+  margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.live-record-sub { color: #9aa7b4; font-size: 13px; }
+.live-record-projected { color: #e8ecf1; font-size: 13px;
+  font-weight: 700; margin-top: 6px;
+  font-variant-numeric: tabular-nums; }
+.live-error { border: 1px solid #e3b341; background: #2a2113;
+  color: #ffd479; border-radius: 8px; padding: 10px 12px;
+  margin: 10px 0; }
+.live-grid { display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.live-card { background: #11161d; border: 1px solid #232b36;
+  border-radius: 10px; padding: 12px 14px; }
+.live-card.pace-cover { border-color: #7ee787; }
+.live-card.pace-short { border-color: #f85149; }
+.pace-cover-text { color: #7ee787; font-weight: 700; }
+.pace-short-text { color: #ff7b72; font-weight: 700; }
+.live-status { display: flex; justify-content: space-between;
+  gap: 8px; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+  color: #9aa7b4; margin-bottom: 8px; }
+.live-status .now { color: #7ee787; }
+.live-team { display: flex; align-items: center; gap: 8px;
+  padding: 3px 0; }
+.live-team img { width: 24px; height: 24px; object-fit: contain; }
+.live-team .name { flex: 1; font-weight: 600; }
+.live-team .score { font-size: 20px; font-weight: 700;
+  font-variant-numeric: tabular-nums; }
+.live-team.winner .name, .live-team.winner .score { color: #7ee787; }
+.live-venue { color: #9aa7b4; font-size: 12px; margin-top: 6px; }
+.live-model { border-top: 1px solid #232b36; margin-top: 10px;
+  padding-top: 8px; font-size: 14px; }
+.live-model p { margin: 3px 0; }
+.live-model .label { color: #9aa7b4; }
+.live-cover { font-weight: 700; }
+.live-recalc { font-weight: 700; }
+.matchup-toggle { background: #11161d; color: #7ee787;
+  border: 1px solid #232b36; border-radius: 999px;
+  padding: 7px 14px; font-weight: 700; font-size: 14px;
+  cursor: pointer; margin-top: 10px; }
+.matchup-toggle-bottom { display: block; width: 100%;
+  padding: 11px 14px; margin-top: 12px; }
+.live-matchup-detail { border-top: 1px solid #232b36;
+  margin-top: 10px; padding-top: 8px; overflow-wrap: anywhere; }
+.live-detail-label { color: #9aa7b4; font-size: 12px;
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; margin: 0 0 6px; }
+.live-card { min-width: 0; scroll-margin-top: 64px; }
+.live-matchup-detail .matchup-detail { max-width: 100%; }
+.live-matchup-detail .line-grid { min-width: 0; }
+.live-matchup-detail .matchup-summary { padding: 10px; }
+.live-matchup-detail img { max-width: 100%; }
+@media (max-width: 600px) {
+  .live-record { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<h1>NBA Ratings</h1>
+<p class="datestamp">Data through December 20, 2026 (425 games)</p>
+<nav class="topnav"><a href="index.html">Home</a><a href="ratings.html">Ratings</a><a href="players.html">Players</a><a href="live.html">Live</a><a href="predictions.html">Predictions</a><a href="distributions.html">Distributions</a><a href="history.html">History</a><a href="gm-board.html">GM board</a><a href="team-needs.html">Team needs</a><a href="buck.html">BUCK</a><a href="how-to-read.html">How to read</a></nav><section id="live">
+<h2>Live scoreboard</h2>
+<p class="lede">Today's NBA games from ESPN, checked every 30
+seconds while this tab is visible, with our model spread and total
+next to the market line where we have a prediction. During a game
+the Live model line recalculates the spread and total from the
+current score plus the pregame expectation for the time left. Tap
+Matchup details on a card for the full pregame panel from
+Predictions.</p>
+<div class="live-record" id="live-record">
+<div class="live-record-box">
+<div class="live-record-label">Spread today</div>
+<div class="live-record-big">0-0</div>
+<div class="live-record-sub">no finals counted yet</div>
+<div class="live-record-projected">Projected: 0-0 · no live games counted</div>
+<div class="live-record-sub">both vs saved pregame line</div>
+</div>
+<div class="live-record-box">
+<div class="live-record-label">Over/under today</div>
+<div class="live-record-big">0-0</div>
+<div class="live-record-sub">no finals counted yet</div>
+<div class="live-record-projected">Projected: 0-0 · no live games counted</div>
+<div class="live-record-sub">both vs saved pregame line</div>
+</div>
+</div>
+<div class="live-controls">
+<button type="button" data-live-filter="all" class="active">All</button>
+<button type="button" data-live-filter="live">Live</button>
+<button type="button" data-live-filter="upcoming">Upcoming</button>
+<button type="button" data-live-filter="final">Final</button>
+<input id="live-search" type="search" placeholder="Team or network"
+ aria-label="Search team or network">
+</div>
+<p class="live-meta" id="live-counts">Loading games...</p>
+<p class="live-meta" id="live-updated"></p>
+<p class="live-meta">During a game, the card border follows
+the spread pace: a
+<span class="pace-cover-text">green border</span> means our
+spread pick is projected to cover the saved pregame line, and a
+<span class="pace-short-text">red border</span> means projected
+short. The Spread and Total lines on each card are labeled
+separately and each colored by its own pace, green on pace and
+red off pace. On final cards those two lines show the result the
+same way, green for a hit and red for a miss. The Projected line
+in each record box adds the live games at their current pace to
+the finals record.</p>
+<div class="live-error" id="live-error" style="display:none"></div>
+<div class="live-grid" id="live-grid"></div>
+<p class="note">Scores, clock, network, venue, and the current
+DraftKings line come from ESPN's public scoreboard. The market
+line on a card is labeled "DraftKings now" when ESPN carries it;
+if ESPN drops the line after tip, the card falls back to the line
+saved in our latest predictions snapshot and labels it "Saved
+line (ESPN pickcenter)". Pace lines and the record boxes always
+grade against that saved pregame line, not the moving live line.
+The Live model spread and total are simple clock pro-rate
+arithmetic: current score plus the pregame expectation for the
+fraction of the 48 minute game left (overtime pro-rated as 5
+minutes against 48), with no pace blending and no fouling or
+garbage-time adjustment, so late close games and blowouts will
+move it. It is points only, carries no probability, and is not a
+proven live betting edge. Postponed and canceled games show
+their status and get no pace lines. Pregame model numbers refresh
+from the predictions file on this site, so they move when a new
+snapshot lands, not with every score check. Matchup details
+loads the pregame panel from the current Predictions page when
+tapped.</p>
+</section>
+<script>var LIVE_EMBEDDED = {"games":[{"event_id":"401910159","date":"20261221","tipoff":"2026-12-22T00:00Z","home":"Charlotte Hornets","away":"Philadelphia 76ers","home_short":"Hornets","away_short":"76ers","neutral":false,"margin":-2.598,"total":217.44,"home_pts":107.42,"away_pts":110.02,"market_spread":1.5,"market_total":212.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910160","date":"20261221","tipoff":"2026-12-22T00:00Z","home":"Cleveland Cavaliers","away":"New York Knicks","home_short":"Cavaliers","away_short":"Knicks","neutral":false,"margin":-2.274,"total":224.38,"home_pts":111.05,"away_pts":113.33,"market_spread":-1.5,"market_total":218.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910161","date":"20261221","tipoff":"2026-12-22T00:00Z","home":"Orlando Magic","away":"Sacramento Kings","home_short":"Magic","away_short":"Kings","neutral":false,"margin":7.824,"total":219.19,"home_pts":113.51,"away_pts":105.68,"market_spread":-11.5,"market_total":216.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910162","date":"20261221","tipoff":"2026-12-22T00:30Z","home":"Brooklyn Nets","away":"Portland Trail Blazers","home_short":"Nets","away_short":"Trail Blazers","neutral":false,"margin":-6.561,"total":226.15,"home_pts":109.79,"away_pts":116.35,"market_spread":9.5,"market_total":220.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910163","date":"20261221","tipoff":"2026-12-22T00:30Z","home":"Miami Heat","away":"Chicago Bulls","home_short":"Heat","away_short":"Bulls","neutral":false,"margin":4.605,"total":235.96,"home_pts":120.28,"away_pts":115.68,"market_spread":-7.5,"market_total":235.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910164","date":"20261221","tipoff":"2026-12-22T01:00Z","home":"Minnesota Timberwolves","away":"Phoenix Suns","home_short":"Timberwolves","away_short":"Suns","neutral":false,"margin":5.571,"total":225.06,"home_pts":115.32,"away_pts":109.74,"market_spread":-8.5,"market_total":220.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910165","date":"20261221","tipoff":"2026-12-22T01:00Z","home":"New Orleans Pelicans","away":"Memphis Grizzlies","home_short":"Pelicans","away_short":"Grizzlies","neutral":false,"margin":-7.233,"total":229.38,"home_pts":111.07,"away_pts":118.31,"market_spread":4.5,"market_total":228.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910166","date":"20261221","tipoff":"2026-12-22T01:00Z","home":"San Antonio Spurs","away":"Milwaukee Bucks","home_short":"Spurs","away_short":"Bucks","neutral":false,"margin":14.508,"total":225.24,"home_pts":119.88,"away_pts":105.37,"market_spread":-11.5,"market_total":223.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910167","date":"20261221","tipoff":"2026-12-22T03:00Z","home":"Los Angeles Lakers","away":"Indiana Pacers","home_short":"Lakers","away_short":"Pacers","neutral":false,"margin":5.818,"total":229.56,"home_pts":117.69,"away_pts":111.87,"market_spread":-10.5,"market_total":230.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910168","date":"20261221","tipoff":"2026-12-22T03:30Z","home":"LA Clippers","away":"Denver Nuggets","home_short":"Clippers","away_short":"Nuggets","neutral":false,"margin":-3.538,"total":228.44,"home_pts":112.45,"away_pts":115.99,"market_spread":11.5,"market_total":232.5,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910169","date":"20261222","tipoff":"2026-12-23T00:00Z","home":"Washington Wizards","away":"Toronto Raptors","home_short":"Wizards","away_short":"Raptors","neutral":false,"margin":-2.753,"total":226.62,"home_pts":111.94,"away_pts":114.69,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910170","date":"20261222","tipoff":"2026-12-23T01:00Z","home":"Oklahoma City Thunder","away":"Detroit Pistons","home_short":"Thunder","away_short":"Pistons","neutral":false,"margin":-1.285,"total":219.56,"home_pts":109.14,"away_pts":110.42,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910171","date":"20261222","tipoff":"2026-12-23T03:30Z","home":"Golden State Warriors","away":"Dallas Mavericks","home_short":"Warriors","away_short":"Mavericks","neutral":false,"margin":-1.351,"total":225.37,"home_pts":112.01,"away_pts":113.36,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910172","date":"20261223","tipoff":"2026-12-24T00:00Z","home":"Atlanta Hawks","away":"Detroit Pistons","home_short":"Hawks","away_short":"Pistons","neutral":false,"margin":-1.356,"total":218.85,"home_pts":108.75,"away_pts":110.1,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910173","date":"20261223","tipoff":"2026-12-24T00:00Z","home":"Orlando Magic","away":"Charlotte Hornets","home_short":"Magic","away_short":"Hornets","neutral":false,"margin":3.069,"total":212.96,"home_pts":108.02,"away_pts":104.95,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910174","date":"20261223","tipoff":"2026-12-24T00:00Z","home":"Washington Wizards","away":"Cleveland Cavaliers","home_short":"Wizards","away_short":"Cavaliers","neutral":false,"margin":-1.921,"total":232.83,"home_pts":115.45,"away_pts":117.38,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910175","date":"20261223","tipoff":"2026-12-24T00:30Z","home":"Boston Celtics","away":"Portland Trail Blazers","home_short":"Celtics","away_short":"Trail Blazers","neutral":false,"margin":3.265,"total":218.83,"home_pts":111.05,"away_pts":107.78,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910176","date":"20261223","tipoff":"2026-12-24T00:30Z","home":"Brooklyn Nets","away":"San Antonio Spurs","home_short":"Nets","away_short":"Spurs","neutral":false,"margin":-10.043,"total":223.49,"home_pts":106.72,"away_pts":116.77,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910177","date":"20261223","tipoff":"2026-12-24T00:30Z","home":"Miami Heat","away":"Chicago Bulls","home_short":"Heat","away_short":"Bulls","neutral":false,"margin":4.605,"total":235.96,"home_pts":120.28,"away_pts":115.68,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910178","date":"20261223","tipoff":"2026-12-24T00:30Z","home":"New York Knicks","away":"Utah Jazz","home_short":"Knicks","away_short":"Jazz","neutral":false,"margin":5.97,"total":217.9,"home_pts":111.93,"away_pts":105.96,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910179","date":"20261223","tipoff":"2026-12-24T00:30Z","home":"Philadelphia 76ers","away":"Houston Rockets","home_short":"76ers","away_short":"Rockets","neutral":false,"margin":-5.552,"total":227.75,"home_pts":111.1,"away_pts":116.65,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910180","date":"20261223","tipoff":"2026-12-24T01:00Z","home":"Memphis Grizzlies","away":"Toronto Raptors","home_short":"Grizzlies","away_short":"Raptors","neutral":false,"margin":4.947,"total":225.34,"home_pts":115.14,"away_pts":110.19,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910181","date":"20261223","tipoff":"2026-12-24T01:00Z","home":"Milwaukee Bucks","away":"Minnesota Timberwolves","home_short":"Bucks","away_short":"Timberwolves","neutral":false,"margin":-11.48,"total":227.06,"home_pts":107.79,"away_pts":119.27,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910182","date":"20261223","tipoff":"2026-12-24T01:00Z","home":"New Orleans Pelicans","away":"Oklahoma City Thunder","home_short":"Pelicans","away_short":"Thunder","neutral":false,"margin":-4.645,"total":228.4,"home_pts":111.88,"away_pts":116.52,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910183","date":"20261223","tipoff":"2026-12-24T02:00Z","home":"Phoenix Suns","away":"Indiana Pacers","home_short":"Suns","away_short":"Pacers","neutral":false,"margin":1.242,"total":228.29,"home_pts":114.77,"away_pts":113.52,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910184","date":"20261223","tipoff":"2026-12-24T03:00Z","home":"Los Angeles Lakers","away":"Denver Nuggets","home_short":"Lakers","away_short":"Nuggets","neutral":false,"margin":5.523,"total":232.82,"home_pts":119.17,"away_pts":113.65,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910185","date":"20261223","tipoff":"2026-12-24T03:00Z","home":"Sacramento Kings","away":"Dallas Mavericks","home_short":"Kings","away_short":"Mavericks","neutral":false,"margin":-9.701,"total":224.21,"home_pts":107.25,"away_pts":116.95,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"},{"event_id":"401910186","date":"20261223","tipoff":"2026-12-24T03:30Z","home":"LA Clippers","away":"Golden State Warriors","home_short":"Clippers","away_short":"Warriors","neutral":false,"margin":-4.153,"total":224.19,"home_pts":110.02,"away_pts":114.17,"market_spread":null,"market_total":null,"snapshot_at":"2026-12-21T21:12:44.222637+00:00"}]};</script>
+<script>
+(function () {
+  "use strict";
+  var ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard";
+  var PREDICTIONS_URL = "data/predictions_2026_27.csv";
+  var REFRESH_MS = 30000;
+  var embedded = (typeof LIVE_EMBEDDED !== "undefined")
+    ? LIVE_EMBEDDED : {games: []};
+  var state = {filter: "all", search: "", events: [],
+               games: embedded.games || [], updated: null,
+               error: "", cycles: 0, expanded: {},
+               detailCache: {}, detailStatus: {},
+               cardGames: {}, predictionsDoc: null,
+               predictionsPromise: null};
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function chicagoDate(offsetDays) {
+    var d = new Date(Date.now() + (offsetDays || 0) * 86400000);
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Chicago", year: "numeric",
+      month: "2-digit", day: "2-digit"}).formatToParts(d);
+    var m = {};
+    parts.forEach(function (p) { m[p.type] = p.value; });
+    return {ymd: m.year + m.month + m.day};
+  }
+  function fmtTimeCT(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago", hour: "numeric",
+      minute: "2-digit"}).format(d) + " CT";
+  }
+  function parseCSV(text) {
+    var rows = [], row = [], field = "", quoted = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (quoted) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else quoted = false;
+        } else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        row = [];
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    if (!rows.length) return [];
+    var head = rows[0];
+    return rows.slice(1).map(function (r) {
+      var o = {};
+      head.forEach(function (h, j) { o[h] = r[j] || ""; });
+      return o;
+    });
+  }
+  function num(v) {
+    if (v == null || v === "") return null;
+    var n = parseFloat(v);
+    return isNaN(n) ? null : n;
+  }
+  function rowToGame(r) {
+    return {event_id: String(r.event_id || ""),
+      date: r.date || "", tipoff: r.tipoff || "",
+      home: r.home || "", away: r.away || "",
+      home_short: r.home_short || r.home || "",
+      away_short: r.away_short || r.away || "",
+      neutral: String(r.neutral_site).toLowerCase() === "true",
+      margin: num(r.margin), total: num(r.total),
+      home_pts: num(r.home_pts), away_pts: num(r.away_pts),
+      market_spread: num(r.market_spread),
+      market_total: num(r.market_total),
+      snapshot_at: r.snapshot_at || ""};
+  }
+  function mergeGames(lists) {
+    var best = {};
+    lists.forEach(function (games) {
+      games.forEach(function (g) {
+        var key = g.event_id
+          ? "id|" + g.event_id
+          : g.date + "|" + norm(g.home) + "|" + norm(g.away);
+        if (!best[key] ||
+            (g.snapshot_at || "") >= (best[key].snapshot_at || "")) {
+          best[key] = g;
+        }
+      });
+    });
+    return Object.keys(best).map(function (k) { return best[k]; });
+  }
+  function fetchPredictions() {
+    var bucket = Math.floor(Date.now() / 300000);
+    return fetch(PREDICTIONS_URL + "?v=" + bucket)
+      .then(function (r) {
+        if (!r.ok) throw new Error("csv " + r.status);
+        return r.text();
+      }).then(function (t) {
+        var games = parseCSV(t).map(rowToGame);
+        if (games.length) {
+          state.games = mergeGames([embedded.games || [], games]);
+        }
+      }).catch(function () {
+        // Keep the embedded or last good payload.
+      });
+  }
+  function matchGame(homeName, awayName, dateYmd, eventId) {
+    var hk = norm(homeName), ak = norm(awayName), best = null;
+    var id = String(eventId || "");
+    if (id) {
+      for (var i = 0; i < state.games.length; i++) {
+        var g = state.games[i];
+        if (String(g.event_id || "") === id) {
+          var swapped = norm(g.home) === ak &&
+            norm(g.away) === hk && hk !== ak;
+          return {game: g, swapped: swapped, byId: true};
+        }
+      }
+    }
+    state.games.forEach(function (g) {
+      var gh = norm(g.home), ga = norm(g.away), swapped;
+      if (gh === hk && ga === ak) swapped = false;
+      else if (gh === ak && ga === hk) swapped = true;
+      else return;
+      var score = (g.date === dateYmd ? 0 : 2) + (swapped ? 1 : 0);
+      if (!best || score < best.score) {
+        best = {game: g, swapped: swapped, score: score,
+                byId: false};
+      }
+    });
+    return best;
+  }
+  function plainSpread(homeShort, awayShort, margin) {
+    if (margin == null) return "";
+    if (Math.abs(margin) < 0.05) return "Pick'em";
+    return (margin > 0 ? homeShort : awayShort) + " by " +
+      Math.abs(margin).toFixed(1);
+  }
+  function plainLine(homeShort, awayShort, homeLine) {
+    if (homeLine == null) return "";
+    if (Math.abs(homeLine) < 0.05) return "Pick'em";
+    return (homeLine < 0 ? homeShort : awayShort) + " by " +
+      Math.abs(homeLine).toFixed(1);
+  }
+  function coverText(margin, homeLine, homeScore, awayScore, final) {
+    if (margin == null || homeLine == null) return "";
+    var homeBy = (homeScore - awayScore) + homeLine;
+    var pickBy = margin >= 0 ? homeBy : -homeBy;
+    if (Math.abs(pickBy) < 0.05) {
+      return final ? "Our pick finished exactly on the line"
+        : "Our pick is exactly on the line right now";
+    }
+    if (pickBy > 0) {
+      return final ? "Our pick covered by " + pickBy.toFixed(1)
+        : "Our pick is covering by " + pickBy.toFixed(1) +
+          " right now";
+    }
+    return final
+      ? "Our pick missed covering by " + Math.abs(pickBy).toFixed(1)
+      : "Our pick is " + Math.abs(pickBy).toFixed(1) +
+        " points short of covering right now";
+  }
+  function parseClockSeconds(clock) {
+    if (clock == null) return null;
+    var s = String(clock).trim();
+    if (!s) return null;
+    if (s.indexOf(":") !== -1) {
+      var parts = s.split(":");
+      if (parts.length !== 2) return null;
+      var minutes = parseInt(parts[0], 10);
+      var seconds = parseFloat(parts[1]);
+      if (isNaN(minutes) || isNaN(seconds) || minutes < 0 ||
+          seconds < 0 || seconds >= 60) return null;
+      return minutes * 60 + seconds;
+    }
+    var bare = parseFloat(s);
+    if (isNaN(bare) || bare < 0 || bare >= 60) return null;
+    return bare;
+  }
+  function fractionRemaining(period, clock, statusName) {
+    if (String(statusName || "").toUpperCase()
+          .indexOf("HALFTIME") !== -1) return 0.5;
+    var p = parseInt(period, 10);
+    var seconds = parseClockSeconds(clock);
+    if (isNaN(p) || seconds == null || p < 1) return null;
+    if (p <= 4) {
+      if (seconds > 720) return null;
+      return ((4 - p) * 720 + seconds) / 2880;
+    }
+    if (seconds > 300) return null;
+    return (seconds / 300) * (5 / 48);
+  }
+  function liveProjection(margin, total, homeScore, awayScore,
+                          period, clock, statusName, stateName) {
+    if (stateName !== "in") return null;
+    var frac = fractionRemaining(period, clock, statusName);
+    if (frac == null || (margin == null && total == null)) {
+      return null;
+    }
+    var projMargin = margin == null ? null
+      : (homeScore - awayScore) + margin * frac;
+    var projTotal = total == null ? null
+      : (homeScore + awayScore) + total * frac;
+    var projHome = null, projAway = null;
+    if (projMargin != null && projTotal != null) {
+      projHome = (projTotal + projMargin) / 2;
+      projAway = (projTotal - projMargin) / 2;
+    }
+    return {fractionRemaining: frac,
+            projectedMargin: projMargin,
+            projectedTotal: projTotal,
+            projectedHome: projHome,
+            projectedAway: projAway};
+  }
+  function projectedCoverCushion(projectedMargin, modelMargin,
+                                 savedHomeLine) {
+    if (projectedMargin == null || modelMargin == null ||
+        savedHomeLine == null || modelMargin === 0) return null;
+    var homeBy = projectedMargin + savedHomeLine;
+    return modelMargin > 0 ? homeBy : -homeBy;
+  }
+  function paceClass(cushion) {
+    if (cushion == null || Math.abs(cushion) < 0.05) return "";
+    return cushion > 0 ? "pace-cover" : "pace-short";
+  }
+  function projectedCoverText(projectedMargin, modelMargin,
+                              savedHomeLine) {
+    var pickBy = projectedCoverCushion(projectedMargin,
+                                       modelMargin,
+                                       savedHomeLine);
+    if (pickBy == null) {
+      return "Spread: no saved pregame line to judge against";
+    }
+    if (Math.abs(pickBy) < 0.05) {
+      return "Spread: projected to finish exactly on the " +
+        "pregame line";
+    }
+    if (pickBy > 0) {
+      return "Spread: projected to cover the pregame line by " +
+        pickBy.toFixed(1);
+    }
+    return "Spread: projected short of the pregame line by " +
+      Math.abs(pickBy).toFixed(1);
+  }
+  function totalPaceCushion(projectedTotal, modelTotal,
+                            savedMarketTotal) {
+    if (projectedTotal == null || modelTotal == null ||
+        savedMarketTotal == null ||
+        modelTotal === savedMarketTotal) return null;
+    var diff = projectedTotal - savedMarketTotal;
+    return modelTotal > savedMarketTotal ? diff : -diff;
+  }
+  function projectedTotalText(projectedTotal, modelTotal,
+                              savedMarketTotal) {
+    if (projectedTotal == null) return "";
+    if (modelTotal == null || savedMarketTotal == null) {
+      return "Total: no saved pregame total to judge against";
+    }
+    var diff = projectedTotal - savedMarketTotal;
+    var lean = modelTotal === savedMarketTotal ? "no lean"
+      : (modelTotal > savedMarketTotal ? "Over lean"
+                                       : "Under lean");
+    if (Math.abs(diff) < 0.05) {
+      return "Total: " + lean +
+        ", projected right on the pregame total";
+    }
+    return "Total: " + lean + ", projected " +
+      Math.abs(diff).toFixed(1) +
+      (diff > 0 ? " over" : " under") + " the pregame total";
+  }
+  function finalSpreadText(modelMargin, savedHomeLine,
+                           homeScore, awayScore) {
+    var cushion = projectedCoverCushion(homeScore - awayScore,
+                                        modelMargin,
+                                        savedHomeLine);
+    if (cushion == null) {
+      return "Spread: no saved pregame line to judge against";
+    }
+    if (Math.abs(cushion) < 0.05) return "Spread: push";
+    if (cushion > 0) {
+      return "Spread: covered by " + cushion.toFixed(1);
+    }
+    return "Spread: missed covering by " +
+      Math.abs(cushion).toFixed(1);
+  }
+  function finalTotalText(modelTotal, savedMarketTotal,
+                          homeScore, awayScore) {
+    if (modelTotal == null || savedMarketTotal == null) {
+      return "Total: no saved pregame total to judge against";
+    }
+    var diff = homeScore + awayScore - savedMarketTotal;
+    var lean = modelTotal === savedMarketTotal ? "no lean"
+      : (modelTotal > savedMarketTotal ? "Over lean"
+                                       : "Under lean");
+    if (Math.abs(diff) < 0.05) {
+      return "Total: " + lean +
+        ", push, finished right on the pregame total";
+    }
+    var side = diff > 0 ? "over" : "under";
+    if (lean === "no lean") {
+      return "Total: no lean, finished " +
+        Math.abs(diff).toFixed(1) + " " + side +
+        " the pregame total";
+    }
+    var hit = (diff > 0) === (lean === "Over lean");
+    return "Total: " + lean + (hit ? " hit" : " missed") +
+      ", finished " + Math.abs(diff).toFixed(1) + " " + side +
+      " the pregame total";
+  }
+  function scoreFinal(modelMargin, savedHomeLine, modelTotal,
+                      marketTotal, homeScore, awayScore) {
+    var cushion = projectedCoverCushion(homeScore - awayScore,
+                                        modelMargin,
+                                        savedHomeLine);
+    var spread = null;
+    if (cushion != null) {
+      spread = Math.abs(cushion) < 0.05 ? "P"
+        : (cushion > 0 ? "W" : "L");
+    }
+    var ou = null;
+    if (modelTotal != null && marketTotal != null &&
+        modelTotal !== marketTotal) {
+      var actual = homeScore + awayScore;
+      if (Math.abs(actual - marketTotal) < 0.05) ou = "P";
+      else {
+        ou = (actual > marketTotal) ===
+          (modelTotal > marketTotal) ? "W" : "L";
+      }
+    }
+    return {spread: spread, ou: ou};
+  }
+  function cushionResult(cushion) {
+    if (cushion == null) return null;
+    if (Math.abs(cushion) < 0.05) return "P";
+    return cushion > 0 ? "W" : "L";
+  }
+  function scoreLive(modelMargin, savedHomeLine, modelTotal,
+                     marketTotal, homeScore, awayScore, period,
+                     clock, statusName) {
+    var proj = liveProjection(modelMargin, modelTotal, homeScore,
+      awayScore, period, clock, statusName, "in");
+    if (!proj || proj.projectedMargin == null) {
+      return {spread: null, ou: null};
+    }
+    return {
+      spread: cushionResult(projectedCoverCushion(
+        proj.projectedMargin, modelMargin, savedHomeLine)),
+      ou: cushionResult(totalPaceCushion(
+        proj.projectedTotal, modelTotal, marketTotal))};
+  }
+  function isVoid(type) {
+    var text = String((type && type.name) || "") + " " +
+      String((type && type.detail) || "") + " " +
+      String((type && type.shortDetail) || "");
+    return /POSTPONED|CANCELED|CANCELLED/i.test(text);
+  }
+  function voidText(type) {
+    var text = String((type && type.name) || "") + " " +
+      String((type && type.detail) || "") + " " +
+      String((type && type.shortDetail) || "");
+    if (/CANCELED|CANCELLED/i.test(text)) return "Canceled";
+    return "Postponed";
+  }
+  function competitorsOf(ev) {
+    var comp = (ev.competitions || [])[0] || {};
+    var home = null, away = null;
+    (comp.competitors || []).forEach(function (c) {
+      if (c.homeAway === "home") home = c; else away = c;
+    });
+    return {comp: comp, home: home, away: away};
+  }
+  function dailyRecord(dateYmd) {
+    var out = {
+      spread: {w: 0, l: 0, p: 0,
+               projected: {w: 0, l: 0, p: 0, live: 0}},
+      ou: {w: 0, l: 0, p: 0,
+           projected: {w: 0, l: 0, p: 0, live: 0}}};
+    state.events.forEach(function (ev) {
+      var parts = competitorsOf(ev);
+      var comp = parts.comp, home = parts.home, away = parts.away;
+      var status = comp.status || {};
+      var type = status.type || {};
+      if (isVoid(type)) return;
+      if (type.state !== "post" && type.state !== "in") return;
+      if (!home || !away) return;
+      var m = matchGame(home.team.displayName,
+                        away.team.displayName, dateYmd, ev.id);
+      if (!m) return;
+      if (!m.byId && m.game.date !== dateYmd) return;
+      var g = m.game, s = m.swapped ? -1 : 1;
+      var margin = g.margin == null ? null : s * g.margin;
+      var savedLine = g.market_spread == null
+        ? null : s * g.market_spread;
+      var homeScore = parseInt(home.score, 10) || 0;
+      var awayScore = parseInt(away.score, 10) || 0;
+      var scored = type.state === "post"
+        ? scoreFinal(margin, savedLine, g.total, g.market_total,
+                     homeScore, awayScore)
+        : scoreLive(margin, savedLine, g.total, g.market_total,
+                    homeScore, awayScore, status.period,
+                    status.displayClock, type.name);
+      ["spread", "ou"].forEach(function (key) {
+        var r = scored[key];
+        if (r !== "W" && r !== "L" && r !== "P") return;
+        out[key].projected[r.toLowerCase()]++;
+        if (type.state === "post") {
+          out[key][r.toLowerCase()]++;
+        } else {
+          out[key].projected.live++;
+        }
+      });
+    });
+    return out;
+  }
+  function projectedRecordText(tally) {
+    var proj = tally.projected || tally;
+    var record = proj.w + "-" + proj.l +
+      (proj.p ? "-" + proj.p : "");
+    var text = "Projected: " + record;
+    var counted = proj.w + proj.l;
+    if (counted) {
+      text += " · " +
+        Math.round(1000 * proj.w / counted) / 10 + "%";
+    }
+    text += proj.live
+      ? " · " + proj.live + " live counted"
+      : " · no live games counted";
+    return text;
+  }
+  function recordBox(label, tally) {
+    var counted = tally.w + tally.l;
+    var big = counted
+      ? Math.round(1000 * tally.w / counted) / 10 + "%"
+      : "0-0";
+    var sub = counted
+      ? tally.w + "-" + tally.l + " · " + counted +
+        (counted === 1 ? " final" : " finals") + " counted"
+      : "no finals counted yet";
+    if (tally.p) {
+      sub += " · " + tally.p +
+        (tally.p === 1 ? " push" : " pushes");
+    }
+    return '<div class="live-record-box">' +
+      '<div class="live-record-label">' + label + "</div>" +
+      '<div class="live-record-big">' + big + "</div>" +
+      '<div class="live-record-sub">' + sub + "</div>" +
+      '<div class="live-record-projected">' +
+      projectedRecordText(tally) + "</div>" +
+      '<div class="live-record-sub">both vs saved ' +
+      "pregame line</div></div>";
+  }
+  function fmtTipRow(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return "";
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago", weekday: "short",
+      hour: "2-digit", minute: "2-digit"}).format(d)
+      .replace(",", "");
+  }
+  function findMatchupRow(rows, away, home, tipText) {
+    var awayKey = " " + norm(away) + " ";
+    var homeKey = " " + norm(home) + " ";
+    var candidates = [];
+    rows.forEach(function (r, i) {
+      var hay = " " + norm(r.search) + " ";
+      if (hay.indexOf(awayKey) !== -1 &&
+          hay.indexOf(homeKey) !== -1) candidates.push(i);
+    });
+    if (!candidates.length) return -1;
+    if (tipText) {
+      var tipKey = norm(tipText);
+      for (var j = 0; j < candidates.length; j++) {
+        if (norm(rows[candidates[j]].tip) === tipKey) {
+          return candidates[j];
+        }
+      }
+    }
+    return candidates.length === 1 ? candidates[0] : -1;
+  }
+  function detailHtmlFromRow(row) {
+    if (!row) return null;
+    var detailRow = row.nextElementSibling;
+    if (!detailRow || !detailRow.classList ||
+        !detailRow.classList.contains("pred-detail")) return null;
+    var detail = detailRow.querySelector(".matchup-detail");
+    if (detail) {
+      var clone = detail.cloneNode(true);
+      if (clone.querySelectorAll) {
+        clone.querySelectorAll("[id]").forEach(function (el) {
+          el.removeAttribute("id");
+        });
+      }
+      return clone.outerHTML;
+    }
+    // Fallback for a detail cell with no .matchup-detail wrapper:
+    // clone the cell, drop the summary line, unwrap <details>.
+    var td = detailRow.querySelector("td");
+    if (!td || !td.cloneNode) return null;
+    var cell = td.cloneNode(true);
+    var summary = cell.querySelector
+      ? cell.querySelector("summary") : null;
+    if (summary && summary.remove) summary.remove();
+    var inner = cell.querySelector
+      ? cell.querySelector("details") : null;
+    var html = inner ? inner.innerHTML : cell.innerHTML;
+    if (!html) return null;
+    return '<div class="matchup-detail">' + html + "</div>";
+  }
+  function extractMatchupDetail(doc, g) {
+    if (g.event_id) {
+      var byId = doc.querySelectorAll(
+        'tr.pred-row[data-event-id="' +
+        String(g.event_id).replace(/"/g, "") + '"]');
+      if (byId && byId.length) {
+        var hit = detailHtmlFromRow(byId[0]);
+        if (hit) return hit;
+      }
+    }
+    var rowEls = doc.querySelectorAll("tr.pred-row[data-search]");
+    var rows = [];
+    rowEls.forEach(function (row) {
+      var cells = row.querySelectorAll("td");
+      rows.push({search: row.getAttribute("data-search") || "",
+                 tip: cells.length ? cells[0].textContent : ""});
+    });
+    var idx = findMatchupRow(rows, g.away, g.home,
+                             fmtTipRow(g.tipoff));
+    if (idx < 0) return null;
+    return detailHtmlFromRow(rowEls[idx]);
+  }
+  function loadPredictionsDoc() {
+    if (state.predictionsDoc) {
+      return Promise.resolve(state.predictionsDoc);
+    }
+    if (state.predictionsPromise) return state.predictionsPromise;
+    var bucket = Math.floor(Date.now() / 300000);
+    state.predictionsPromise = fetch(
+      "predictions.html?v=" + bucket).then(function (r) {
+        if (!r.ok) throw new Error("predictions " + r.status);
+        return r.text();
+      }).then(function (text) {
+        state.predictionsDoc = new DOMParser()
+          .parseFromString(text, "text/html");
+        return state.predictionsDoc;
+      }).catch(function (err) {
+        state.predictionsPromise = null;
+        throw err;
+      });
+    return state.predictionsPromise;
+  }
+  function hideMatchupButton(gameId) {
+    return '<button type="button" class="matchup-toggle ' +
+      'matchup-toggle-bottom" data-matchup-toggle="' +
+      esc(gameId) + '" data-matchup-hide-bottom="1" ' +
+      'aria-expanded="true">Hide matchup details</button>';
+  }
+  function toggleMatchup(gameId) {
+    if (state.expanded[gameId]) {
+      delete state.expanded[gameId];
+      if (state.detailStatus[gameId] === "error") {
+        delete state.detailStatus[gameId];
+      }
+      return false;
+    }
+    state.expanded[gameId] = true;
+    var g = state.cardGames[gameId];
+    if (g) ensureDetail(gameId, g);
+    return true;
+  }
+  function ensureDetail(gameId, g) {
+    if (state.detailCache[gameId] ||
+        state.detailStatus[gameId] === "loading") return;
+    state.detailStatus[gameId] = "loading";
+    loadPredictionsDoc().then(function (doc) {
+      var html = extractMatchupDetail(doc, g);
+      if (html) {
+        state.detailCache[gameId] =
+          '<div class="live-matchup-detail">' +
+          '<p class="live-detail-label">Pregame matchup detail ' +
+          "from Predictions</p>" + html + "</div>";
+        delete state.detailStatus[gameId];
+      } else {
+        state.detailStatus[gameId] = "error";
+      }
+      render();
+    }).catch(function () {
+      state.detailStatus[gameId] = "error";
+      render();
+    });
+  }
+  function teamRow(comp, stateName, winner, hideScore) {
+    var team = comp.team || {};
+    var name = team.shortDisplayName || team.displayName || "";
+    var logo = (team.logo && team.logo.indexOf("https://") === 0)
+      ? '<img src="' + esc(team.logo) + '" alt="">' : "";
+    var score = (stateName === "pre" || hideScore)
+      ? "" : esc(comp.score || "0");
+    return '<div class="live-team' + (winner ? " winner" : "") +
+      '">' + logo + '<span class="name">' + esc(name) +
+      '</span><span class="score">' + score + "</span></div>";
+  }
+  function card(ev, dateYmd) {
+    var parts = competitorsOf(ev);
+    var comp = parts.comp, home = parts.home, away = parts.away;
+    var status = comp.status || {};
+    var type = status.type || {};
+    var voidGame = isVoid(type);
+    var stateName = voidGame ? "pre" : (type.state || "pre");
+    if (!home || !away) return "";
+    var homeScore = parseInt(home.score, 10) || 0;
+    var awayScore = parseInt(away.score, 10) || 0;
+    var networks = [];
+    (comp.broadcasts || []).forEach(function (b) {
+      (b.names || []).forEach(function (n) { networks.push(n); });
+    });
+    var statusText;
+    if (voidGame) statusText = voidText(type);
+    else if (stateName === "post") {
+      var detail = type.shortDetail || type.detail || "";
+      statusText = /^final/i.test(detail) ? detail : "Final";
+    } else if (stateName === "in") {
+      statusText = type.shortDetail || type.detail || "Live";
+    } else statusText = fmtTimeCT(ev.date);
+    var pace = "";
+    var m = matchGame(home.team.displayName,
+                      away.team.displayName, dateYmd, ev.id);
+    var gameId = String(ev.id ||
+      (norm(away.team.displayName) + " at " +
+       norm(home.team.displayName) + " " + dateYmd));
+    var modelHtml = "";
+    if (m) {
+      var g = m.game, s = m.swapped ? -1 : 1;
+      var homeShort = m.swapped ? g.away_short : g.home_short;
+      var awayShort = m.swapped ? g.home_short : g.away_short;
+      var margin = g.margin == null ? null : s * g.margin;
+      var homePts = m.swapped ? g.away_pts : g.home_pts;
+      var awayPts = m.swapped ? g.home_pts : g.away_pts;
+      var odds = (comp.odds || [])[0] || {};
+      var dkLine = num(odds.spread);
+      var dkTotal = num(odds.overUnder);
+      var provider = (odds.provider && odds.provider.name) || "";
+      var savedLine = g.market_spread == null
+        ? null : s * g.market_spread;
+      var line = dkLine != null ? dkLine : savedLine;
+      var marketTotal = dkTotal != null ? dkTotal : g.market_total;
+      var lineLabel = dkLine != null
+        ? (provider ? provider + " now" : "DraftKings now")
+        : "Saved line (ESPN pickcenter)";
+      var totalLabel = dkTotal != null
+        ? (provider ? provider + " now" : "DraftKings now")
+        : "saved, ESPN pickcenter";
+      var lines = [];
+      var modelLine = plainSpread(homeShort, awayShort, margin);
+      if (modelLine) {
+        var pred = (homePts != null && awayPts != null)
+          ? " · predicted " + Math.round(awayPts) + "-" +
+            Math.round(homePts)
+          : "";
+        lines.push('<p><span class="label">Model:</span> ' +
+          esc(modelLine) + esc(pred) + "</p>");
+      }
+      if (line != null) {
+        lines.push('<p><span class="label">' + esc(lineLabel) +
+          ":</span> " +
+          esc(plainLine(homeShort, awayShort, line)) + "</p>");
+      }
+      if (g.total != null) {
+        var tot = '<p><span class="label">Totals:</span> model ' +
+          g.total.toFixed(1);
+        if (marketTotal != null) {
+          tot += " vs market " + marketTotal.toFixed(1) +
+            " (" + esc(totalLabel) + ")";
+        }
+        lines.push(tot + "</p>");
+      }
+      if (stateName === "in" && !voidGame) {
+        var proj = liveProjection(margin, g.total, homeScore,
+          awayScore, status.period, status.displayClock,
+          type.name, stateName);
+        if (proj && proj.projectedMargin != null) {
+          var recalc = '<p class="live-recalc">' +
+            '<span class="label">Live model:</span> ' +
+            esc(plainSpread(homeShort, awayShort,
+                            proj.projectedMargin));
+          if (proj.projectedTotal != null) {
+            recalc += ", total " + proj.projectedTotal.toFixed(1);
+          }
+          if (proj.projectedHome != null) {
+            recalc += " · projected final " + esc(awayShort) +
+              " " + Math.round(proj.projectedAway) + ", " +
+              esc(homeShort) + " " +
+              Math.round(proj.projectedHome);
+          }
+          lines.push(recalc + "</p>");
+          pace = paceClass(projectedCoverCushion(
+            proj.projectedMargin, margin, savedLine));
+          var coverProj = projectedCoverText(
+            proj.projectedMargin, margin, savedLine);
+          var totalPace = paceClass(totalPaceCushion(
+            proj.projectedTotal, g.total, g.market_total));
+          var totalProj = projectedTotalText(
+            proj.projectedTotal, g.total, g.market_total);
+          if (coverProj) {
+            lines.push("<p>" + (pace
+              ? '<span class="' + pace + '-text">' +
+                esc(coverProj) + "</span>"
+              : esc(coverProj)) + "</p>");
+          }
+          if (totalProj) {
+            lines.push("<p>" + (totalPace
+              ? '<span class="' + totalPace + '-text">' +
+                esc(totalProj) + "</span>"
+              : esc(totalProj)) + "</p>");
+          }
+        }
+      }
+      if (stateName === "in" && !voidGame) {
+        var cover = coverText(margin, line, homeScore, awayScore,
+                              false);
+        if (cover) {
+          lines.push('<p class="live-cover">' + esc(cover) + "</p>");
+        }
+      }
+      if (stateName === "post" && !voidGame) {
+        var spreadCushion = projectedCoverCushion(
+          homeScore - awayScore, margin, savedLine);
+        var spreadPace = paceClass(spreadCushion);
+        var spreadFinal = finalSpreadText(
+          margin, savedLine, homeScore, awayScore);
+        lines.push('<p class="live-cover">' + (spreadPace
+          ? '<span class="' + spreadPace + '-text">' +
+            esc(spreadFinal) + "</span>"
+          : esc(spreadFinal)) + "</p>");
+        var totalCushion = totalPaceCushion(
+          homeScore + awayScore, g.total, g.market_total);
+        var finalTotalPace = paceClass(totalCushion);
+        var totalFinal = finalTotalText(
+          g.total, g.market_total, homeScore, awayScore);
+        lines.push('<p class="live-cover">' + (finalTotalPace
+          ? '<span class="' + finalTotalPace + '-text">' +
+            esc(totalFinal) + "</span>"
+          : esc(totalFinal)) + "</p>");
+      }
+      var cardGame = {};
+      Object.keys(g).forEach(function (k) { cardGame[k] = g[k]; });
+      if (!cardGame.event_id && ev.id) {
+        cardGame.event_id = String(ev.id);
+      }
+      state.cardGames[gameId] = cardGame;
+      var expanded = !!state.expanded[gameId];
+      var slot = "";
+      if (expanded) {
+        if (state.detailCache[gameId]) {
+          slot = state.detailCache[gameId] +
+            hideMatchupButton(gameId);
+        } else if (state.detailStatus[gameId] === "error") {
+          slot = '<div class="live-matchup-detail">' +
+            '<p class="live-meta">Could not load the matchup ' +
+            'detail here. <a href="predictions.html">Open ' +
+            "Predictions</a></p></div>";
+        } else {
+          slot = '<div class="live-matchup-detail">' +
+            '<p class="live-meta">Loading matchup detail...</p>' +
+            "</div>";
+        }
+      }
+      lines.push('<button type="button" class="matchup-toggle" ' +
+        'data-matchup-toggle="' + esc(gameId) +
+        '" aria-expanded="' + (expanded ? "true" : "false") +
+        '">' + (expanded ? "Hide matchup details"
+                         : "Matchup details") + "</button>" + slot);
+      if (lines.length) {
+        modelHtml = '<div class="live-model">' +
+          lines.join("") + "</div>";
+      }
+    } else {
+      modelHtml = '<div class="live-model"><p class="label">' +
+        "No saved model prediction for this game yet.</p></div>";
+    }
+    var venue = (comp.venue || {}).fullName || "";
+    var neutral = comp.neutralSite ? " · neutral site" : "";
+    var awayWinner = stateName === "post" && !voidGame &&
+      awayScore > homeScore;
+    var homeWinner = stateName === "post" && !voidGame &&
+      homeScore > awayScore;
+    return '<article class="live-card' +
+      (stateName === "in" ? " is-live" : "") +
+      (pace ? " " + pace : "") + '">' +
+      '<div class="live-status"><span class="' +
+      (stateName === "in" ? "now" : "") + '">' +
+      esc(statusText) + "</span><span>" +
+      esc(networks.join(", ")) + "</span></div>" +
+      teamRow(away, stateName, awayWinner, voidGame) +
+      teamRow(home, stateName, homeWinner, voidGame) +
+      (venue ? '<div class="live-venue">' + esc(venue) +
+        esc(neutral) + "</div>" : "") +
+      modelHtml + "</article>";
+  }
+  function stateOf(ev) {
+    var comp = (ev.competitions || [])[0] || {};
+    var type = (comp.status || {}).type || {};
+    if (isVoid(type)) return "pre";
+    return type.state || "pre";
+  }
+  function render() {
+    var dateYmd = chicagoDate(0).ymd;
+    var order = {in: 0, pre: 1, post: 2};
+    var counts = {in: 0, pre: 0, post: 0};
+    state.events.forEach(function (ev) { counts[stateOf(ev)]++; });
+    var q = norm(state.search);
+    var shown = state.events.filter(function (ev) {
+      var st = stateOf(ev);
+      if (state.filter === "live" && st !== "in") return false;
+      if (state.filter === "upcoming" && st !== "pre") return false;
+      if (state.filter === "final" && st !== "post") return false;
+      if (q) {
+        var parts = competitorsOf(ev);
+        var hay = norm(ev.name || "");
+        [parts.home, parts.away].forEach(function (c) {
+          if (c && c.team) {
+            hay += " " + norm(c.team.displayName) + " " +
+              norm(c.team.shortDisplayName);
+          }
+        });
+        (parts.comp.broadcasts || []).forEach(function (b) {
+          hay += " " + norm((b.names || []).join(" "));
+        });
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    }).sort(function (a, b) {
+      var d = order[stateOf(a)] - order[stateOf(b)];
+      if (d) return d;
+      return String(a.date) < String(b.date) ? -1 : 1;
+    });
+    var record = dailyRecord(dateYmd);
+    document.getElementById("live-record").innerHTML =
+      recordBox("Spread today", record.spread) +
+      recordBox("Over/under today", record.ou);
+    document.getElementById("live-counts").textContent =
+      counts.in + " live · " + counts.pre + " upcoming · " +
+      counts.post + " final · " + state.events.length + " games";
+    var stamp = document.getElementById("live-updated");
+    if (state.updated) {
+      stamp.textContent = "Scores updated " +
+        fmtTimeCT(state.updated.toISOString()) +
+        ". Checks every 30 seconds while this tab is visible.";
+    }
+    var err = document.getElementById("live-error");
+    if (state.error) {
+      err.textContent = state.error;
+      err.style.display = "block";
+    } else err.style.display = "none";
+    document.getElementById("live-grid").innerHTML = shown.length
+      ? shown.map(function (ev) { return card(ev, dateYmd); }).join("")
+      : '<p class="live-meta">No games match.</p>';
+  }
+  function refresh() {
+    if (typeof document !== "undefined" && document.hidden) return;
+    state.cycles++;
+    var jobs = [];
+    if (state.cycles === 1 || state.cycles % 10 === 0) {
+      jobs.push(fetchPredictions());
+    }
+    var url = ESPN + "?dates=" + chicagoDate(0).ymd +
+      "&limit=50";
+    jobs.push(fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("espn " + r.status);
+      return r.json();
+    }).then(function (d) {
+      state.events = d.events || [];
+      state.updated = new Date();
+      state.error = "";
+    }).catch(function () {
+      state.error = state.events.length
+        ? "Could not refresh scores from ESPN. Showing the last " +
+          "scores that loaded."
+        : "Could not load scores from ESPN right now. " +
+          "This page will keep trying every 30 seconds.";
+    }));
+    Promise.all(jobs).then(render);
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {state: state, card: card,
+      matchGame: matchGame, mergeGames: mergeGames,
+      parseCSV: parseCSV, rowToGame: rowToGame,
+      isVoid: isVoid, voidText: voidText,
+      liveProjection: liveProjection,
+      fractionRemaining: fractionRemaining,
+      parseClockSeconds: parseClockSeconds,
+      plainSpread: plainSpread, plainLine: plainLine,
+      coverText: coverText,
+      projectedCoverText: projectedCoverText,
+      projectedCoverCushion: projectedCoverCushion,
+      paceClass: paceClass,
+      scoreFinal: scoreFinal,
+      scoreLive: scoreLive,
+      dailyRecord: dailyRecord,
+      recordBox: recordBox,
+      projectedRecordText: projectedRecordText,
+      projectedTotalText: projectedTotalText,
+      totalPaceCushion: totalPaceCushion,
+      finalSpreadText: finalSpreadText,
+      finalTotalText: finalTotalText,
+      findMatchupRow: findMatchupRow,
+      hideMatchupButton: hideMatchupButton,
+      toggleMatchup: toggleMatchup,
+      extractMatchupDetail: extractMatchupDetail,
+      fmtTipRow: fmtTipRow};
+  }
+  if (typeof document === "undefined") return;
+  document.getElementById("live-grid").addEventListener(
+    "click", function (e) {
+      var btn = e.target.closest
+        ? e.target.closest("[data-matchup-toggle]") : null;
+      if (!btn) return;
+      var gameId = btn.getAttribute("data-matchup-toggle");
+      var fromBottom = btn.hasAttribute(
+        "data-matchup-hide-bottom");
+      var nowExpanded = toggleMatchup(gameId);
+      render();
+      if (fromBottom && !nowExpanded) {
+        var tops = document.querySelectorAll(
+          "[data-matchup-toggle]");
+        for (var i = 0; i < tops.length; i++) {
+          if (tops[i].getAttribute("data-matchup-toggle") ===
+                gameId &&
+              !tops[i].hasAttribute(
+                "data-matchup-hide-bottom")) {
+            var cardEl = tops[i].closest
+              ? tops[i].closest(".live-card") : null;
+            (cardEl || tops[i]).scrollIntoView(
+              {behavior: "smooth", block: "start"});
+            break;
+          }
+        }
+      }
+    });
+  document.querySelectorAll("[data-live-filter]").forEach(
+    function (btn) {
+      btn.addEventListener("click", function () {
+        state.filter = btn.getAttribute("data-live-filter");
+        document.querySelectorAll("[data-live-filter]").forEach(
+          function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+        render();
+      });
+    });
+  document.getElementById("live-search").addEventListener(
+    "input", function (e) {
+      state.search = e.target.value;
+      render();
+    });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) refresh();
+  });
+  refresh();
+  setInterval(refresh, REFRESH_MS);
+})();
+</script>
+<footer>
+<p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
+<a href="https://github.com/RD3-LIL/nba-ratings">RD3-LIL/nba-ratings on GitHub</a>. Data through December 20, 2026 (425 games). Built December 21, 2026. More:
+<a href="best-mvp.html">Best MVP</a> &middot;
+<a href="rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
+</footer>
+</body>
+</html>
