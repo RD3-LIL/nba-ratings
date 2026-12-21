@@ -635,8 +635,8 @@ def build_page(rows, bt, hc, hc_n, fetch_errors, through, n_games):
                     "grab for this game yet, so the market line "
                     "above is the ESPN pickcenter fallback, "
                     "labeled as such. Book lines, splits, and "
-                    "signals appear once the collector is "
-                    "running in Phase 5.</p>")
+                    "signals appear after the next scheduled "
+                    "betting grab lands.</p>")
             def bullets(items, cls, label):
                 if not items:
                     return ""

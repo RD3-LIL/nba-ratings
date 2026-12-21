@@ -106,8 +106,13 @@ def propline_event(flipped=False):
               "away_team": "San Antonio Spurs",
               "commence_time": "2026-12-23T01:00:00Z",
               "books": {"pinnacle": {"spread_home": 1.5,
-                                     "spread_home_price": -110,
-                                     "total": 224.5, "ml_home": 105}}}
+                                     "spread_home_price": -115,
+                                     "spread_away_price": -105,
+                                     "total": 224.5,
+                                     "total_over_price": -110,
+                                     "total_under_price": -110,
+                                     "ml_home": 105,
+                                     "ml_away": -125}}}
     return ev
 
 
@@ -176,8 +181,18 @@ def test_slim():
     check(pin["total"] == 224.5,
           "slim picks game total over team total and alternate")
     check(pin["ml_home"] == -125, "slim keeps home moneyline")
-    check(set(pin) == {"spread_home", "spread_home_price", "total",
-                       "ml_home"}, "slim book shape is exact")
+    check(set(pin) == {"spread_home", "spread_home_price",
+                       "spread_away_price", "total",
+                       "total_over_price", "total_under_price",
+                       "ml_home", "ml_away"},
+          "slim book shape is exact, both sides kept")
+    check(pin["spread_away_price"] == -110
+          and pin["ml_away"] == 105
+          and pin["total_over_price"] == -110
+          and pin["total_under_price"] == -110,
+          "slim keeps away and under prices for history")
+    check(slim[0]["event_id"] is None,
+          "slim event_id is null when payload has no id")
 
 
 def test_aliases_and_empty():
@@ -199,8 +214,9 @@ def test_aliases_and_empty():
         bet = bt.betting_for(ROW, Path(td) / "missing")
         check(bet["has_any"] is False and bet["playbook"] is None,
               "missing history dir is graceful")
-        check("Phase 5" in bt.status_html(Path(td) / "missing"),
-              "status names Phase 5 secrets step when empty")
+        check("next scheduled betting grab" in
+              bt.status_html(Path(td) / "missing"),
+              "status names next grab when empty, no phase jargon")
 
 
 def test_betting_and_signals():
@@ -281,9 +297,9 @@ def test_flipped():
         pin = bet["propline"]["books"]["pinnacle"]
         check(pin["spread_home"] == -1.5,
               "flipped propline spread sign flips")
-        check(pin["spread_home_price"] is None
-              and pin["ml_home"] is None,
-              "flipped propline prices honestly unknown")
+        check(pin["spread_home_price"] == -105
+              and pin["ml_home"] == -125,
+              "flipped propline prices swap from stored away side")
         sigs = {s["key"]: s for s in bt.signals_for(ROW, bet)}
         check(sigs["sharp_spread"]["agrees"] is True,
               "signals still fire after flip normalization")

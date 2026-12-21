@@ -304,10 +304,15 @@ def _normalize_event(ev, kind, row, flipped):
         if flipped:
             if _f(b.get("spread_home")) is not None:
                 b["spread_home"] = -float(b["spread_home"])
-            # The slim extract stores only the home price and home
-            # moneyline, so flipped prices are honestly unknown.
-            b["spread_home_price"] = None
-            b["ml_home"] = None
+            # Both sides' prices are stored (Dec 21, 2026), so a
+            # flipped orientation swaps them. Grabs saved before
+            # that have no away prices; .get keeps those honestly
+            # unknown (None) instead of inventing a price.
+            b["spread_home_price"], b["spread_away_price"] = (
+                b.get("spread_away_price"),
+                b.get("spread_home_price"))
+            b["ml_home"], b["ml_away"] = (
+                b.get("ml_away"), b.get("ml_home"))
         books[key] = b
     return {"home_team": row.get("home"), "away_team": row.get("away"),
             "commence_time": ev.get("commence_time"), "books": books}
@@ -731,9 +736,8 @@ def status_html(history_dir=None):
     play = load_grabs(base, "playbook_splits")
     if not prop and not play:
         return ('<div class="bet-panel bet-muted">No betting grabs '
-                'on disk yet. Book lines, splits, and signals will '
-                'appear after Phase 5 adds the provider keys as '
-                'GitHub secrets and the collector starts running. '
+                'on disk yet. Book lines, splits, and signals appear '
+                'after the next scheduled betting grab lands. '
                 'Until then the market line above is ESPN only.'
                 '</div>')
     def part(label, grabs):

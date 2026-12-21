@@ -4,16 +4,22 @@
 Providers (free only, no card):
   - PropLine: GET basketball_nba odds, h2h/spreads/totals. The raw
     response is large, so it is NEVER saved raw. Only the slim
-    extract is written: a list of {home_team, away_team,
+    extract is written: a list of {event_id, home_team, away_team,
     commence_time, books: {pinnacle|draftkings|fanduel|betmgm:
-    {spread_home, spread_home_price, total, ml_home}}}, main
-    markets only, game total only.
+    {spread_home, spread_home_price, spread_away_price, total,
+    total_over_price, total_under_price, ml_home, ml_away}}}, main
+    markets only, game total only. Both sides' prices are kept
+    (Dec 21, 2026 storage audit): the away price cannot be rebuilt
+    from the home price later, and a flipped provider orientation
+    needs it to normalize honestly. event_id is the provider id
+    when the payload carries one, else null; the join to our games
+    is still team names plus commence_time.
   - Playbook splits: GET splits for league NBA, bet percent and
     money percent for spread/moneyline/total plus the line. The
     raw response is small, so it is saved as received.
 
 Keys come only from environment variables PLAYBOOK_API_KEY and
-PROPLINE_API_KEY (GitHub secrets in Phase 5). Keys are never
+PROPLINE_API_KEY (GitHub secrets since Dec 21, 2026). Keys are never
 hardcoded, never printed, and never appear in logs or errors:
 request URLs are not logged and error bodies are not echoed.
 
@@ -40,7 +46,7 @@ instead of overwriting.
 
 No-key behavior: with neither key set, each provider prints a
 clear skipped message and the script exits 0 cleanly, so local
-runs and page builds never break. With --strict (the Phase 5
+runs and page builds never break. With --strict (the betting
 workflow always passes it), it exits 1 when no attempted
 provider succeeded, so a missing secret or a hard limit shows
 up as a red run instead of a silent no-op. An unchanged grab
@@ -49,7 +55,7 @@ failing while the other succeeds still exits 0 under --strict:
 the grab that landed is real, and the log names the failure.
 
 Budget guard: --propline-only skips Playbook entirely (no
-request spent). The Phase 5 betting workflow runs 5 grabs a
+request spent). The betting workflow runs 5 grabs a
 day but passes --propline-only on 2 of them, so NBA splits
 stay at 3 grabs/day, 90/month, inside the combined budget
 above. Which grabs include splits is decided by the workflow
@@ -143,7 +149,8 @@ def slim_propline(data):
     for ev in data if isinstance(data, list) else []:
         if not isinstance(ev, dict):
             continue
-        row = {"home_team": ev.get("home_team"),
+        row = {"event_id": ev.get("id"),
+               "home_team": ev.get("home_team"),
                "away_team": ev.get("away_team"),
                "commence_time": ev.get("commence_time"),
                "books": {}}
@@ -151,9 +158,14 @@ def slim_propline(data):
             if not isinstance(b, dict) or b.get("key") not in WANT_BOOKS:
                 continue
             book = {"spread_home": None, "spread_home_price": None,
-                    "total": None, "ml_home": None}
+                    "spread_away_price": None, "total": None,
+                    "total_over_price": None,
+                    "total_under_price": None,
+                    "ml_home": None, "ml_away": None}
             seen = set()
             best_total = None
+            best_over_price = None
+            best_under_price = None
             for m in b.get("markets", []) or []:
                 if not isinstance(m, dict):
                     continue
@@ -166,21 +178,33 @@ def slim_propline(data):
                         if _is_home_outcome(o, ev.get("home_team")):
                             book["spread_home"] = o.get("point")
                             book["spread_home_price"] = o.get("price")
+                        else:
+                            book["spread_away_price"] = o.get("price")
                 elif key == "h2h" and key not in seen:
                     seen.add(key)
                     for o in m.get("outcomes", []) or []:
                         if _is_home_outcome(o, ev.get("home_team")):
                             book["ml_home"] = o.get("price")
+                        else:
+                            book["ml_away"] = o.get("price")
                 elif key == "totals":
+                    over = under = None
                     for o in m.get("outcomes", []) or []:
-                        if o.get("name") != "Over":
-                            continue
-                        point = o.get("point")
-                        if point is None or point <= 100:
-                            continue
-                        if best_total is None or point > best_total:
-                            best_total = point
+                        if o.get("name") == "Over":
+                            over = o
+                        elif o.get("name") == "Under":
+                            under = o
+                    point = over.get("point") if over else None
+                    if point is None or point <= 100:
+                        continue
+                    if best_total is None or point > best_total:
+                        best_total = point
+                        best_over_price = over.get("price")
+                        best_under_price = (under.get("price")
+                                            if under else None)
             book["total"] = best_total
+            book["total_over_price"] = best_over_price
+            book["total_under_price"] = best_under_price
             row["books"][b["key"]] = book
         out.append(row)
     return out
@@ -258,7 +282,7 @@ def main(argv=None, history=HISTORY, environ=None, fetch_fn=fetch):
     parser.add_argument(
         "--strict", action="store_true",
         help="exit 1 if no attempted provider succeeded "
-             "(Phase 5 workflow always passes this)")
+             "(betting workflow always passes this)")
     parser.add_argument(
         "--propline-only", action="store_true",
         help="skip Playbook splits entirely, spend no Playbook "
