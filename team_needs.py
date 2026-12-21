@@ -35,6 +35,14 @@ lineup-balance / archetype-interaction work):
    without naming anyone. Reported as three numbers:
    QualityGain, FitGain, TradeScore. A single merged number
    would hide whether a target is better, or just a better fit.
+   TradeScore = QualityGain + 2 * FitGain - AvailabilityDiscount
+   (v1.3, Nov 23, 2026): fit counts double, because the
+   team-specific part was being drowned by generic quality.
+   The team pages lead with top_distinct, not top_overall, for
+   the same reason: the best available role players top many
+   teams' lists, and the distinct list is the one that is
+   actually team-specific. top_overall is still shown, labelled
+   honestly as the best available role players.
 4. REALISM / AVAILABILITY FILTER. The model must not suggest
    trading for a star. Only players in tiers Rotation / depth,
    Elite role player, Undervalued / buy-low, and at most
@@ -45,7 +53,7 @@ lineup-balance / archetype-interaction work):
    Elite role player on ORtg_full 97.5, and James Harden in
    Rotation / depth on RPR -0.16). Franchise cornerstone and All-Star
    level players are never suggested, and neither are
-   Overvalued / avoid players. On top of the tier rule, a
+   Inefficient high usage players. On top of the tier rule, a
    target must look like a role player on his own team, not a
    featured option: under 55% of team minutes (not a full-time
    starter), under 26% usage, and under 20 points per game.
@@ -121,7 +129,8 @@ not fitted; v2 should fit them against post-trade Adj Net):
       be. RPR v1.2 is centered at 0, league average.
     AvailabilityDiscount = 0.10 * (QualityGain + FitGain)
       if GP < 10, plus another 0.10 if %Min < 40
-    TradeScore = QualityGain + FitGain - AvailabilityDiscount
+    TradeScore = QualityGain + FIT_WEIGHT * FitGain
+                   - AvailabilityDiscount, FIT_WEIGHT = 2.0 in v1.3
     (The usage penalty that used to sit in TradeScore was
     removed in v1.1: it was 0.0 for every target on the Nov 20
     run, so it was decoration, not a cost. See score_target.)
@@ -175,6 +184,18 @@ DATA = HERE / "data"
 SEASON = "2026-27"
 
 TARGET_LEVEL = 60.0        # percentile a team wants to reach per skill
+FIT_WEIGHT = 2.0           # v1.3 (Nov 23, 2026): FitGain counts double
+                           # in TradeScore. QualityGain alone made the
+                           # list a global ranking: Brook Lopez topped
+                           # 15 teams and Paul Reed 15, with only 2
+                           # distinct #1s league-wide. Doubling fit
+                           # gives 3 distinct #1s (Alex Caruso joins)
+                           # on the Nov 22 run; tripling it adds only
+                           # one more, so 2.0 is the chosen weight.
+                           # Hand-set, not fitted: v2 should fit it
+                           # against post-trade Adj Net. Fit is the
+                           # team-specific part; a generic quality
+                           # ranking already exists on the GM board.
 ROTATION_N = 9             # top N players by minutes define the profile
 MIN_MINUTES_PCT = 150      # minutes gate for percentile ranks
 MIN_GP_TARGET = 8          # a 2-4 game hot streak is not a target
@@ -203,8 +224,8 @@ STAR_RPR_MIN = 1.5         # a "star" under RPR 1.5 is a role player
                            # distribution (1.25 to 1.63).
 
 # Tiers that would typically be available in a trade. Franchise
-# cornerstone and All-Star level are never suggested; Overvalued /
-# avoid is never suggested either (a bad contract is not a target).
+# cornerstone and All-Star level are never suggested; Inefficient high usage
+# is never suggested either (it tests efficiency, not contract value).
 ELIGIBLE_TIERS = {"Rotation / depth", "Elite role player",
                   "Undervalued / buy-low", "High-value starter"}
 
@@ -369,8 +390,8 @@ def load_inputs():
     games = json.loads((DATA / "games_2026_27.json").read_text())
     # Tier keyed by (athlete_id, team): a player who changed teams
     # mid-season has one profile per team with a different tier
-    # (Carson Cooper: Rotation / depth on the Lakers, Overvalued /
-    # avoid on Memphis). Keying by athlete_id alone lets one
+    # (Carson Cooper: Rotation / depth on the Lakers, Inefficient
+    # high usage on Memphis). Keying by athlete_id alone lets one
     # profile overwrite the other.
     tier_by_id = {(b["athlete_id"], b["team"]): b["tier"]
                   for b in board_doc["players"]}
@@ -761,12 +782,12 @@ def score_target(target, target_pct, target_tier, team, profile,
     # Discount is on the positive gain only: QualityGain can now
     # be negative (target below the rotation average), and a
     # discount on a negative sum would be a bonus.
-    _gain_sum = max(quality_gain + fit_gain, 0.0)
+    _gain_sum = max(quality_gain + FIT_WEIGHT * fit_gain, 0.0)
     if target["totals"]["gp"] < 10:
         avail += 0.10 * _gain_sum
     if ((target.get("ratings") or {}).get("min_pct") or 0) < 40:
         avail += 0.10 * _gain_sum
-    trade_score = quality_gain + fit_gain - avail
+    trade_score = quality_gain + FIT_WEIGHT * fit_gain - avail
     if trade_score <= 0:
         return None
     # Salary context, display only. Target salary comes from
@@ -785,6 +806,7 @@ def score_target(target, target_pct, target_tier, team, profile,
         "athlete_id": target["athlete_id"],
         "name": target["name"], "team": target["team"],
         "position": target["position"], "tier": target_tier,
+        "age": target.get("age"),
         "gp": target["totals"]["gp"],
         "min_pct": (round((target.get("ratings") or {}).get("min_pct"), 1)
                     if (target.get("ratings") or {}).get("min_pct")
@@ -949,26 +971,37 @@ def main(argv=None):
         "salary_fetch_date": salaries["fetch_date"],
         "salary_matched": salaries["matched"],
         "cap_lines": salaries["cap_lines"],
-        "method": ("Team needs v1.2, box-score only. Four Factors "
+        "method": ("Team needs v1.3, box-score only. Four Factors "
                    "(Oliver) + minutes-weighted rotation skill "
                    "profile, star-anchored need weights, concave "
                    "FitGain vs the team's current skill level, "
                    "QualityGain vs the team's rotation-average RPR. "
-                   "No displaced player: removed Nov 21, 2026 at "
-                   "Ron's request. "
-                   "RPR here is RPR v1.2 (Nov 20, 2026): ORtg "
+                   "TradeScore = QualityGain + 2 * FitGain - "
+                   "AvailabilityDiscount (v1.3: fit counts double, "
+                   "so the list is team-specific, not a global "
+                   "quality ranking; the weight is hand-set, not "
+                   "fitted). No displaced player: removed Nov 21, "
+                   "2026 at Ron's request. "
+                   "RPR here is RPR v1.2 (headline since 28 Nov 2026): ORtg "
                    "shrunk toward the league average (K = 200 "
-                   "possessions used) and opponent-adjusted, with "
-                   "the counting terms centered on the league-"
-                   "average per-36 rates; "
-                   "rpr_v1 and rpr_v1_1 are the old values. "
+                   "possessions used) and opponent-adjusted "
+                   "(OppAdj K = 150 in November), with the counting "
+                   "terms centered on the league-average per-36 "
+                   "rates, defense full-weighted, no minutes shrink "
+                   "and no minutes floor; "
+                   "rpr_v13, rpr_v1 and rpr_v1_1 are the parallel/old values. "
                    "Bench scoring is percentile-ranked bench-only "
                    "and the team bench skill is bench-only; "
                    "perimeter defence is STL plus half-weight BLK "
                    "per 36. The usage penalty was removed in v1.1 "
                    "(it never bound). Each team also gets a "
                    "top_distinct list: its best targets who do not "
-                   "top many other teams' lists. "
+                   "top many other teams' lists, shown first on "
+                   "the team pages; top_overall is the best "
+                   "available role players, labelled as such. "
+                   "Target age (ESPN roster pull) is shown with "
+                   "each target; age is display only, it does not "
+                   "change the score. "
                    "Availability filter: only Rotation / depth, "
                    "Elite role player, Undervalued / buy-low and "
                    "High-value starter tiers; top-3 RPR players on "
@@ -989,7 +1022,8 @@ def main(argv=None):
     (DATA / "team_needs_2026_27.json").write_text(json.dumps(payload))
     # Flat CSV: one row per suggested target.
     fields = ["team", "team_net", "star", "top_need", "target",
-              "target_team", "target_tier", "fills_need",
+              "target_team", "target_tier", "target_age",
+              "fills_need",
               "target_rpr",
               "quality_gain", "fit_gain", "usage_penalty",
               "availability_discount", "trade_score",
@@ -1007,7 +1041,9 @@ def main(argv=None):
                     "star": star_display_name(prof),
                     "top_need": prof["ranked_needs"][0],
                     "target": s["name"], "target_team": s["team"],
-                    "target_tier": s["tier"], "fills_need": s["fills_need"],
+                    "target_tier": s["tier"],
+                    "target_age": s.get("age", "") or "",
+                    "fills_need": s["fills_need"],
                     "target_rpr": s["rpr"],
                     "quality_gain": s["quality_gain"],
                     "fit_gain": s["fit_gain"],

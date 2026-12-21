@@ -113,7 +113,14 @@ def main():
                 for t, p in needs_teams.items()
                 for k, v in p["targets"].get("unfilled_needs", {}).items()]
     scores = [s["trade_score"] for s in all_top]
+    # distinct_top1_players counts distinct #1s in top_overall,
+    # the list the audit checked: it was 3 while top_overall
+    # itself had only 2 distinct #1s, because this counter was
+    # counting top_distinct instead. Keep both, labelled.
     distinct_top1 = Counter(
+        s["name"] for p in needs_teams.values()
+        for s in p["targets"].get("top_overall", [])[:1])
+    distinct_top1_distinct_list = Counter(
         s["name"] for p in needs_teams.values()
         for s in p["targets"].get("top_distinct", [])[:1])
 
@@ -156,6 +163,8 @@ def main():
             "trade_score_min": round(min(scores), 3) if scores else None,
             "trade_score_max": round(max(scores), 3) if scores else None,
             "distinct_top1_players": len(distinct_top1),
+            "distinct_top1_distinct_list_players": len(
+                distinct_top1_distinct_list),
         },
         "validation": validation,
     }
@@ -163,9 +172,15 @@ def main():
         json.dumps(summary, indent=1) + "\n")
 
     tn = summary["team_needs"]
-    dist = validation["distribution"]["v1.2"]
+    # version comes from validation.json (v1.2 since 28 Nov 2026);
+    # fall back to v1.2 when the key is missing, so this script
+    # does not crash mid-transition.
+    _ver = validation.get("version", "v1.2")
+    dist = validation["distribution"].get(_ver) or validation["distribution"]["v1.2"]
     sh = validation["split_half_r"]
     ta = validation["team_aggregation_r"]
+    _sh13 = sh.get("v1.3")
+    _ta13 = ta.get("v1.3")
     lines = [
         "## Current run (generated, do not hand-edit)",
         "",
@@ -174,9 +189,8 @@ def main():
         "elsewhere in this README, this section is right and the "
         "other one is stale.",
         "",
-        f"Data through {last_date} ({n_games} games, Oct 20 to "
-        f"Nov 20, 2026 fetched; Nov 20 games had not been played yet "
-        f"when fetched, so the data effectively ends Nov 19), "
+        f"Data through {last_date} ({n_games} games, {first_date} "
+        f"to {last_date}), "
         f"{len(teams)} teams, {len(players)} player profiles, "
         f"{summary['failed_fetches']} failed fetches. League OffEff "
         f"{summary['league_off_eff']}, tempo {summary['league_tempo']}. "
@@ -189,7 +203,7 @@ def main():
         "Bottom: " + ", ".join(
             f"{t['team']} {t['net']:+.1f}" for t in bottom_teams) + ".",
         "",
-        "Top players by RPR v1.2 (min 2 games, 40% of team minutes): "
+        f"Top players by RPR {_ver} (min 2 games, 40% of team minutes): "
         + ", ".join(
             f"{p['name']} ({p['team']}) {p['rpr']:.2f}"
             for p in top_players) + ".",
@@ -199,26 +213,35 @@ def main():
             f"{p['name']} ({p['team']}) {p['buck']:.3f}"
             for p in top_buck) + "." if top_buck else "no BUCK data."),
         "",
-        f"RPR v1.2 distribution (n = {dist['n']}): median "
+        f"RPR {_ver} distribution (n = {dist['n']}): median "
         f"{dist['median']:.2f}, mean {dist['mean']:.2f}, "
         f"{dist['neg_share'] * 100:.0f}% negative, range "
         f"{dist['min']:.2f} to {dist['max']:.2f}. Split-half r "
         f"(n = {validation['n_split_half']}): v1 {sh['v1']:.3f}, "
-        f"v1.1 {sh['v1.1']:.3f}, v1.2 {sh['v1.2']:.3f}. Team "
-        f"aggregation r: v1 {ta['v1']:.3f}, v1.1 {ta['v1.1']:.3f}, "
-        f"v1.2 {ta['v1.2']:.3f}.",
+        f"v1.1 {sh['v1.1']:.3f}, v1.2 {sh['v1.2']:.3f}"
+        + (f", v1.3 {_sh13:.3f} (n = "
+           f"{validation.get('n_split_half_v13', '?')})" if _sh13 is not None else "")
+        + f". Team aggregation r: v1 {ta['v1']:.3f}, v1.1 "
+        f"{ta['v1.1']:.3f}, v1.2 {ta['v1.2']:.3f}"
+        + (f", v1.3 {_ta13:.3f}" if _ta13 is not None else "")
+        + f". Tradeoff: v1.2 split-half {sh['v1.2']:.3f} was below "
+        f"v1.1's {sh['v1.1']:.3f} while team aggregation was "
+        f"{ta['v1.2']:.3f} vs {ta['v1.1']:.3f}; v1.2 was more honest "
+        f"at team level and less stable player to player, and "
+        f"v1.3, kept in parallel, is judged on both numbers above, not called an "
+        f"improvement on one alone.",
         "",
     ]
     if best_rookie:
         lines.append(
-            f"Best rookie by RPR v1.2: {best_rookie['name']} "
+            f"Best rookie by RPR {_ver}: {best_rookie['name']} "
             f"({best_rookie['team']}), RPR {best_rookie['rpr']:.2f}, "
             f"{best_rookie['ppg']:.1f} PPG in {best_rookie['gp']} games. "
             f"{rosters.get('rookie_count')} rookies on rosters, "
             f"{len(rookies)} rookie profiles have played.")
         lines.append("")
     lines.append(
-        "GM board tiers (RPR v1.2, " + str(len(gm["players"]))
+        f"GM board tiers (RPR {_ver}, " + str(len(gm["players"]))
         + " players): " + ", ".join(
             f"{k} {v}" for k, v in sorted(
                 tier_counts.items(),

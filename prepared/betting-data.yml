@@ -1,0 +1,177 @@
+# Betting data collection for NBA Ratings (NBA RonPom clone).
+#
+# Prepared Dec 21, 2026, Phase 5. NOT live yet: repo is private
+# and Ron builds locally first. When Ron flips public, he pastes
+# this whole file by hand in the GitHub web UI at path
+# .github/workflows/betting-data.yml (connector returns 403 for
+# .github/ paths) and adds the two secrets himself. Full hand
+# steps: prepared/CRON_SETUP.md.
+#
+# What it does, 5 grabs a day (6:00 AM, noon, 3:00 PM, 5:30 PM,
+# 7:30 PM America/Chicago, triggered by cron-job.org):
+# - PropLine basketball_nba: 1 call per grab, Pinnacle +
+#   DraftKings/FanDuel/BetMGM main spread/total/ML only. Raw
+#   response is large and NEVER saved; only the slim extract is.
+# - Playbook league=NBA splits: bet percent + money percent,
+#   saved as received. BUDGET GUARD: Playbook free is 500
+#   requests/month and RonPom college already uses about
+#   150/month, so NBA splits run on only 3 of the 5 grabs
+#   (6:00 AM, noon, 5:30 PM: morning baseline, lines out,
+#   closest to most tips) = 90/month, combined about 300/500.
+#   The 3:00 PM and 7:30 PM grabs are PropLine-only: cron
+#   passes include_splits=false and the collector runs with
+#   --propline-only, spending no Playbook request at all.
+# - Grabs are timestamped files under data/betting-history/,
+#   append-only, never overwritten; an unchanged grab writes
+#   nothing. Committed first, on their own.
+# - Then Predictions refreshes (predict.py + predict.py --check
+#   gate) so new book lines, splits and signals reach the page
+#   at grab time, not only at the 6:30 AM daily build. That
+#   refresh commits separately and only when substance changed,
+#   so a page bug never blocks a grab from landing.
+#
+# Strict mode decision: collector always runs --strict. If no
+# attempted provider succeeds (missing secret, 401, 429), the
+# run goes red instead of silently saving nothing, the RonPom
+# silent-failure lesson. One provider succeeding still passes;
+# the log names the one that failed. No retry loops, no
+# upgrades, limits reset on their own. PropLine free is
+# 1,000/day; NBA uses 5/day.
+#
+# Secrets (Ron adds both himself, same values as RonPom, Muse
+# cannot copy secrets between repos): PLAYBOOK_API_KEY and
+# PROPLINE_API_KEY. Keys are never in the repo or logs; the
+# collector reads them only from the environment.
+name: Betting data collection
+
+on:
+  # cron-job.org is the sole scheduler, no GitHub schedule block.
+  # include_splits is a string because the dispatch API and the
+  # cron body pass it as text: "true" grabs splits, anything
+  # else is PropLine-only. Manual Actions runs default to true.
+  workflow_dispatch:
+    inputs:
+      include_splits:
+        description: "Grab Playbook splits too (true) or PropLine only (false)"
+        required: false
+        default: "true"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with Daily update and Market lines so pushes to main
+  # queue instead of racing. Queued runs wait, never cancel.
+  group: nba-push
+  cancel-in-progress: false
+
+jobs:
+  collect-betting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore pipeline state
+        id: state-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw
+            data/parsed
+            data/fetch_state.json
+          key: nba-state-v1-${{ github.run_id }}
+          restore-keys: |
+            nba-state-v1-
+
+      - name: Collect PropLine books and Playbook splits
+        env:
+          PLAYBOOK_API_KEY: ${{ secrets.PLAYBOOK_API_KEY }}
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.include_splits }}" = "true" ]; then
+            echo "grab with splits (Playbook budget: 3 of 5 grabs a day)"
+            python3 collect_betting.py --strict
+          else
+            echo "PropLine-only grab (budget guard, no Playbook request)"
+            python3 collect_betting.py --strict --propline-only
+          fi
+
+      - name: Commit new betting grabs if any
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in data/betting-history/propline data/betting-history/playbook_splits; do
+            if [ -d "$d" ]; then git add -- "$d"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "no new betting files, nothing pushed"
+            exit 0
+          fi
+          echo "staged grabs:"
+          git diff --cached --name-only
+          git commit -m "Betting data $(date -u +%Y-%m-%dT%H%MZ)"
+          attempt=1
+          while [ $attempt -le 3 ]; do
+            if git push origin main; then
+              echo "pushed betting grabs"
+              break
+            fi
+            if [ $attempt -eq 3 ]; then
+              echo "git push failed after 3 attempts"
+              exit 1
+            fi
+            echo "push attempt $attempt failed, pulling with rebase and retrying"
+            git pull --rebase --autostash origin main || exit 1
+            sleep 10
+            attempt=$((attempt + 1))
+          done
+
+      - name: Refresh Predictions page with new lines
+        run: |
+          set -euo pipefail
+          export TZ=America/Chicago
+          if [ ! -f data/games_2026_27.json ] || [ ! -f data/teams_2026_27.json ]; then
+            echo "WARNING: ratings data missing from checkout, skipping Predictions refresh; daily build will catch up"
+            exit 0
+          fi
+          python3 predict.py --days 3
+          # Validator gate before anything from this step commits.
+          python3 predict.py --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/predictions_2026_27.csv data/predictions_backtest.json predictions.html
+          # Substance check: staged changes ignoring the Built
+          # timestamp line, which moves on every build. Only a
+          # timestamp change means no commit.
+          SUBSTANCE=$(git diff --cached -U0 | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | grep -vi "built " || true)
+          if [ -z "$SUBSTANCE" ]; then
+            echo "no substantive Predictions change, nothing pushed"
+            git reset -q
+            exit 0
+          fi
+          git commit -m "Predictions refresh $(date -u +%Y-%m-%dT%H%MZ)"
+          attempt=1
+          while [ $attempt -le 3 ]; do
+            if git push origin main; then
+              echo "pushed Predictions refresh"
+              break
+            fi
+            if [ $attempt -eq 3 ]; then
+              echo "git push failed after 3 attempts"
+              exit 1
+            fi
+            echo "push attempt $attempt failed, pulling with rebase and retrying"
+            git pull --rebase --autostash origin main || exit 1
+            sleep 10
+            attempt=$((attempt + 1))
+          done

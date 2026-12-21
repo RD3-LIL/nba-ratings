@@ -321,12 +321,13 @@ def nav_html():
     links = [("index.html", "Home"),
              ("ratings.html", "Ratings"),
              ("players.html", "Players"),
+             ("live.html", "Live"),
+             ("predictions.html", "Predictions"),
+             ("distributions.html", "Distributions"),
+             ("history.html", "History"),
              ("gm-board.html", "GM board"),
              ("team-needs.html", "Team needs"),
-             ("distributions.html", "Distributions"),
              ("buck.html", "BUCK"),
-             ("best-mvp.html", "Best MVP"),
-             ("rpr-research.html", "RPR research"),
              ("how-to-read.html", "How to read")]
     return ('<nav class="topnav">' + "".join(
         f'<a href="{href}">{label}</a>' for href, label in links)
@@ -455,7 +456,8 @@ table.sortable td:nth-child(n+4) {{ text-align: right; font-variant-numeric: tab
 <input class="filter" type="search" placeholder="Filter players..." id="q">
 {_table(qualified, "All qualified players by BUCK", "buck_rank_qualified", table_id="all")}
 <p class="note">Ranks are competition ranks (1, 2, 2, 4) among qualified players. Players with no matched salary are excluded, never guessed. A player traded mid-season has one BUCK row per team stint, on the same contract, so Nique Clifford appears twice. Salaries: Basketball-Reference contracts page, fetched {sal_doc.get("fetch_date")}. RPR: v1.2, see the <a href="rpr-research.html">RPR research</a> page. The average salary does not reward years of control, it only punishes pay rises: at the same average price, a locked-in deal and an expiring deal get the same BUCK, and the tie-break by years left almost never fires. That is a limit of this version, not a feature.</p>
-<footer><p>Data: ESPN public scoreboard and box scores, Basketball-Reference contracts. Code and full CSVs: <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>.</p></footer>
+<footer><p>Data: ESPN public scoreboard and box scores, Basketball-Reference contracts. Code and full CSVs: <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>.</p><p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
+</footer>
 <script>
 document.getElementById("q").addEventListener("input", function (e) {{
   var q = e.target.value.trim().toLowerCase();

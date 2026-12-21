@@ -115,12 +115,13 @@ def nav_html():
     links = [("index.html", "Home"),
              ("ratings.html", "Ratings"),
              ("players.html", "Players"),
+             ("live.html", "Live"),
+             ("predictions.html", "Predictions"),
+             ("distributions.html", "Distributions"),
+             ("history.html", "History"),
              ("gm-board.html", "GM board"),
              ("team-needs.html", "Team needs"),
-             ("distributions.html", "Distributions"),
              ("buck.html", "BUCK"),
-             ("best-mvp.html", "Best MVP"),
-             ("rpr-research.html", "RPR research"),
              ("how-to-read.html", "How to read")]
     return ('<nav class="topnav">' + "".join(
         f'<a href="{href}">{label}</a>' for href, label in links)
@@ -203,29 +204,29 @@ HTML = """<!DOCTYPE html>
 <style>
 __SITE_CSS__
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-.chips button { padding: 6px 12px; border: 1px solid #d0d7de; border-radius: 999px; background: #fff; font-size: 14px; cursor: pointer; }
-.chips button.on { background: #0969da; color: #fff; border-color: #0969da; }
+.chips button { padding: 6px 12px; border: 1px solid #232b36; border-radius: 999px; background: #11161d; font-size: 14px; cursor: pointer; }
+.chips button.on { background: #7ee787; color: #0b0e13; border-color: #7ee787; }
 .searchrow { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
-.searchrow input { flex: 1; min-width: 220px; padding: 8px 10px; font-size: 15px; border: 1px solid #d0d7de; border-radius: 6px; }
-.searchrow button { padding: 8px 14px; font-size: 14px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; }
-#suggest { border: 1px solid #d0d7de; border-radius: 6px; margin: -6px 0 12px; display: none; }
-#suggest div { padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #eaeef2; }
+.searchrow input { flex: 1; min-width: 220px; padding: 8px 10px; font-size: 15px; border: 1px solid #232b36; border-radius: 6px; }
+.searchrow button { padding: 8px 14px; font-size: 14px; border: 1px solid #232b36; border-radius: 6px; background: #11161d; cursor: pointer; }
+#suggest { border: 1px solid #232b36; border-radius: 6px; margin: -6px 0 12px; display: none; }
+#suggest div { padding: 8px 10px; cursor: pointer; border-bottom: 1px solid #232b36; }
 #suggest div:last-child { border-bottom: none; }
-#suggest div:hover { background: #f6f8fa; }
+#suggest div:hover { background: #11161d; }
 #chart { width: 100%; height: auto; }
 #chart rect.bar { fill: #38bdf8; }
-#chart rect.bar.hot { fill: #1d4ed8; }
-#chart path.kde { fill: none; stroke: #1d4ed8; stroke-width: 2.5; }
-#chart line.mean { stroke: #656d76; stroke-dasharray: 5 4; stroke-width: 1.5; }
+#chart rect.bar.hot { fill: #6ea8fe; }
+#chart path.kde { fill: none; stroke: #6ea8fe; stroke-width: 2.5; }
+#chart line.mean { stroke: #9aa7b4; stroke-dasharray: 5 4; stroke-width: 1.5; }
 #chart line.marker { stroke: #f59e0b; stroke-width: 2.5; }
-#chart text { font-size: 12px; fill: #656d76; }
-#chart text.axislabel { font-size: 13px; fill: #1f2328; font-weight: 600; }
-#binpanel { border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; margin: 12px 0; }
+#chart text { font-size: 12px; fill: #9aa7b4; }
+#chart text.axislabel { font-size: 13px; fill: #e8ecf1; font-weight: 600; }
+#binpanel { border: 1px solid #232b36; border-radius: 8px; padding: 12px; margin: 12px 0; }
 #binpanel h3 { margin: 0 0 8px; font-size: 16px; }
 #binpanel ul { margin: 8px 0 0; padding-left: 20px; }
 #binpanel li { margin: 2px 0; }
 #markerinfo { font-weight: 600; margin: 8px 0; }
-.summary { color: #656d76; font-size: 14px; }
+.summary { color: #9aa7b4; font-size: 14px; }
 .top5 li { margin: 2px 0; }
 </style>
 </head>
@@ -250,6 +251,7 @@ __NAV_HTML__
 <h2>Top 5</h2>
 <ol class="top5" id="top5"></ol>
 <p class="note">__FOOTER__</p>
+<footer><p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p></footer>
 <script>
 const PLAYERS = __DATA_JSON__;
 const STATS = __STATS_JSON__;
@@ -417,7 +419,7 @@ function drawMarker() {
   const dot = el("circle", { "class": "markerdot", cx: kx, cy: MT + 8, r: 5, fill: "#f59e0b" });
   svg.appendChild(dot);
   const nearRight = kx > ML + PW - 220;
-  const lab = el("text", { "class": "markerlab", x: nearRight ? kx - 8 : kx + 8, y: MT + 26, fill: "#92400e", "text-anchor": nearRight ? "end" : "start" });
+  const lab = el("text", { "class": "markerlab", x: nearRight ? kx - 8 : kx + 8, y: MT + 26, fill: "#ffd479", "text-anchor": nearRight ? "end" : "start" });
   lab.textContent = name;
   svg.appendChild(lab);
 }

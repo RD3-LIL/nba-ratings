@@ -26,7 +26,8 @@ and adds per player:
     component breakdown (scoring, playmaking, defense, rebounding
     terms, which sum to RPR v1.2; the scoring term uses ORtg_adj
     and the counting terms are centered on the league per-36
-    rates, see player_profiles.py) so each RPR can be explained.
+    rates, defense half-weighted, counting terms shrunk by
+    minutes, see player_profiles.py) so each RPR can be explained.
   - Per-36 for all counting stats.
   - Consistency from game logs (never invented): std dev of points
     per game, games with 20+ / 30+ points.
@@ -259,7 +260,10 @@ def build_game_logs(game_map):
     return logs
 
 
-def quadrant(poss_pct, ortg, league_ortg=100.25):
+def quadrant(poss_pct, ortg, league_ortg=100.18):
+    # Default is the Nov 22, 2026 computed league ORtg, fallback
+    # only: profiles always carry ratings.league_ortg, computed
+    # from the season. Never quote 100.25; that was Nov 20.
     """Volume vs efficiency quadrant (%Poss vs ORtg_full).
 
     "Efficient" means ORtg at or above the league average for
@@ -353,7 +357,9 @@ def evaluate(profiles, game_map):
         # back to recomputing them from the stored centers so an
         # older profile file still yields a correct breakdown.
         # The scoring term uses ORtg_adj (shrunk, opponent-
-        # adjusted), not the raw simplified ORtg.
+        # adjusted), not the raw simplified ORtg. The fallback
+        # mirrors v1.2 exactly: defense full-weighted, no minutes
+        # shrink, no minutes floor.
         _comp = ratings.get("rpr_components_v12")
         if _comp is not None:
             scoring = _comp.get("scoring")
@@ -364,17 +370,24 @@ def evaluate(profiles, game_map):
             _centers = ratings.get("rpr_centers_per36") or {}
             _scale = (pg["min"] / 36.0) if pg["min"] else 0.0
             ortg_adj = ratings.get("ortg_adj")
-            _league_ortg = ratings.get("league_ortg", 100.25)
-            scoring = (((ortg_adj if ortg_adj is not None else ortg_simple)
+            _league_ortg = ratings.get("league_ortg")
+            if _league_ortg is None:
+                _league_ortg = 100.18
+            scoring = (((ortg_adj if ortg_adj is not None
+                         else ortg_simple)
                         - _league_ortg) * poss_pg / 100
-                       if (ortg_adj is not None or ortg_simple is not None)
+                       if (ortg_adj is not None
+                           or ortg_simple is not None)
                        else None)
             playmaking = (0.5 * (p36["ast"] - p36["to"])
-                          - _centers.get("play_per36", 0.0)) * _scale
-            defense = ((p36["stl"] + p36["blk"])
-                       - _centers.get("defense_per36", 0.0)) * _scale
+                          - _centers.get("play_per36", 0.0)) \
+                * _scale
+            defense = (((p36["stl"] + p36["blk"])
+                        - _centers.get("defense_per36", 0.0))) \
+                * _scale
             rebounding = (0.25 * p36["reb"]
-                          - _centers.get("rebounding_per36", 0.0)) * _scale
+                          - _centers.get("rebounding_per36", 0.0)) \
+                * _scale
         # Shooting points breakdown
         pts_2s = 2 * (tot["fgm"] - tot["fg3m"])
         pts_3s = 3 * tot["fg3m"]
@@ -423,7 +436,7 @@ def evaluate(profiles, game_map):
                 "pf_per36": p36["pf"],
             },
             "quadrant": quadrant(poss_pct, ortg_full if ortg_full is not None else ortg_simple,
-                               ratings.get("league_ortg", 100.25)),
+                               ratings.get("league_ortg") or 100.18),
             "rpr_components": {
                 "scoring": scoring, "playmaking": playmaking,
                 "defense": defense, "rebounding": rebounding,
@@ -463,7 +476,7 @@ def write_csv(profiles, out_path):
     fields = ["athlete_id", "name", "team", "position", "gp", "min_pct",
               "mpg", "pts_pg", "reb_pg", "ast_pg", "stl_blk_pg",
               "ortg_simple", "ortg_full", "ortg_diff", "poss_pct", "rpr",
-              "rpr_v1", "rpr_v1_1", "rpr_value",
+              "rpr_v1", "rpr_v1_1", "rpr_v12", "rpr_v13", "rpr_value",
               "is_rookie", "experience_years",
               "rpr_scoring", "rpr_playmaking", "rpr_defense",
               "rpr_rebounding", "quadrant", "ts_pct", "efg_pct",
@@ -495,6 +508,8 @@ def write_csv(profiles, out_path):
                 "poss_pct": f(r.get("poss_pct")), "rpr": f(r.get("rpr")),
                 "rpr_v1": f(r.get("rpr_v1")),
                 "rpr_v1_1": f(r.get("rpr_v1_1")),
+                "rpr_v12": f(r.get("rpr_v12")),
+                "rpr_v13": f(r.get("rpr_v13")),
                 "rpr_value": f(r.get("rpr_value")),
                 "is_rookie": 1 if p.get("is_rookie") else 0,
                 "experience_years": (
@@ -556,14 +571,18 @@ def main():
                          "box-score only; no play-by-play, no opponent "
                          "adjustment on ortg_full itself. "
                          "ortg_simple is the base simplified ORtg. "
-                         "ratings.rpr is RPR v1.2 (Nov 20, 2026): "
+                         "ratings.rpr is RPR v1.2 (headline since "
+                         "28 Nov 2026): "
                          "ORtg shrunk toward the league average "
                          "(K = 200 possessions used) and opponent-"
-                         "adjusted, with the counting terms centered "
-                         "on the league-average per-36 rates, so an "
-                         "average player scores about 0; the old "
-                         "values are kept as rpr_v1 and rpr_v1_1, "
-                         "value delivered as rpr_value = RPR "
+                         "adjusted (OppAdj K = 150 in November), with "
+                         "the counting terms centered on the "
+                         "league-average per-36 rates, defense "
+                         "full-weighted, no minutes shrink and no "
+                         "minutes floor, so an average player scores "
+                         "about 0; the parallel v1.3 values are kept "
+                         "as rpr_v13, with the old values rpr_v1 and "
+                         "rpr_v1_1, value delivered as rpr_value = RPR "
                          "v1.2 * GP / 82). The RPR component breakdown "
                          "sums to RPR v1.2. "
                          "Trending window is the last 7 days of games "

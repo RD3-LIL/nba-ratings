@@ -1088,10 +1088,13 @@ def vs_average_html(needs, row):
         return ""
     team = row["team"]
     cards = [
-        _glance_card("AdjO", row["adj_o"], RANKS.get("adj_o", {}).get(team)),
-        _glance_card("AdjD", row["adj_d"], RANKS.get("adj_d", {}).get(team)),
+        _glance_card("AdjO", row["adj_o"],
+                     RANKS.get("adj_o", {}).get(team)),
+        _glance_card("AdjD", row["adj_d"],
+                     RANKS.get("adj_d", {}).get(team)),
         _glance_card("Net", row["net"], row["rank"]),
-        _glance_card("AdjT", row["adj_t"], RANKS.get("adj_t", {}).get(team)),
+        _glance_card("AdjT", row["adj_t"],
+                     RANKS.get("adj_t", {}).get(team)),
     ]
     parts = ["<h4>At a glance</h4>",
              '<div class="stat-grid">' + "".join(cards) + "</div>",
@@ -1473,7 +1476,9 @@ def team_page_html(team, row, slug_by_team):
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
 <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {{THROUGH}}.
-Built {{BUILT}}.</p>
+Built {{BUILT}}. More: <a href="../best-mvp.html">Best MVP</a> &middot;
+<a href="../rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 <script>var PLAYER_DETAIL = {_detail_json};</script>
 <script>{{TEAM_JS}}</script>
@@ -1520,27 +1525,31 @@ def build_team_pages(rows_by_team, slug_by_team):
 
 CSS = """
 body { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #1f2328;
-  line-height: 1.5; }
+  max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; color: #e8ecf1;
+  background: #0b0e13; color-scheme: dark; line-height: 1.5; }
+/* Dec 21, 2026: RonPom dark theme ported over. Links green,
+   muted text grey, panels #11161d, borders #232b36. */
+a { color: #7ee787; }
+input, button, select { background: #11161d; color: #e8ecf1; }
 h1 { font-size: 2em; margin-bottom: 0; }
-h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; margin-top: 40px; }
+h2 { border-bottom: 1px solid #232b36; padding-bottom: 6px; margin-top: 40px; }
 h3 { margin-top: 28px; }
-.subtitle { color: #656d76; margin-top: 4px; }
+.subtitle { color: #9aa7b4; margin-top: 4px; }
 table { border-collapse: collapse; width: 100%; margin: 12px 0; }
-th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; }
-th { background: #f6f8fa; }
+th, td { border: 1px solid #232b36; padding: 6px 10px; text-align: left; }
+th { background: #11161d; }
 /* Dec 5, 2026: one-row sticky nav, like RonPom. It never wraps,
    so its height is fixed at about 44px and nothing slides under it. */
-nav.topnav { position: sticky; top: 0; z-index: 20; background: #fff;
-  border-bottom: 1px solid #d0d7de; padding: 6px 0; display: flex;
+nav.topnav { position: sticky; top: 0; z-index: 20; background: #11161d;
+  border-bottom: 1px solid #232b36; padding: 6px 0; display: flex;
   gap: 6px; flex-wrap: nowrap; overflow-x: auto;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 nav.topnav::-webkit-scrollbar { display: none; }
-nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #0969da;
+nav.topnav a { padding: 7px 12px; border-radius: 999px; color: #7ee787;
   text-decoration: none; font-weight: 600; font-size: 14px;
   white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
-nav.topnav a:hover { background: #eaeef2; }
-nav.topnav a:active { background: #dbeafe; border-color: #0969da; }
+nav.topnav a:hover { background: #232b36; }
+nav.topnav a:active { background: #0f2a1a; border-color: #7ee787; }
 section, div[id] { scroll-margin-top: 60px; }
 table.ratings { font-size: 13px; }
 table.ratings th, table.ratings td { padding: 3px 8px; }
@@ -1551,25 +1560,25 @@ table.ratings th, table.ratings td { padding: 3px 8px; }
    Phones had the same failure and already unstuck both. */
 table.ratings thead th { cursor: pointer;
   user-select: none; }
-table.ratings thead th:hover { background: #eaeef2; }
+table.ratings thead th:hover { background: #232b36; }
 table.ratings thead th.sorted-asc::after { content: " \\25B2"; }
 table.ratings thead th.sorted-desc::after { content: " \\25BC"; }
-table.ratings tbody tr:nth-child(even) td { background: #f6f8fa; }
+table.ratings tbody tr:nth-child(even) td { background: #11161d; }
 table.ratings tbody tr.team { cursor: pointer; }
-table.ratings tbody tr.team:hover td { background: #eef4ff; }
+table.ratings tbody tr.team:hover td { background: #16202e; }
 table.ratings tbody tr.player { cursor: pointer; }
-table.ratings tbody tr.player:hover td { background: #eef4ff; }
+table.ratings tbody tr.player:hover td { background: #16202e; }
 table.roster tbody tr.player { cursor: pointer; }
-table.roster tbody tr.player:hover td { background: #eef4ff; }
+table.roster tbody tr.player:hover td { background: #16202e; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .player-detail { font-size: 14px; line-height: 1.6; }
 .player-detail .pd-comp { font-variant-numeric: tabular-nums; }
-.player-detail .pd-note { color: #656d76; font-size: 13px; }
+.player-detail .pd-note { color: #9aa7b4; font-size: 13px; }
 table.ratings td:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
 table.ratings td.net { font-weight: 700; }
 table.ratings td .sub-rank { display: block; font-size: 10px;
-  line-height: 1.1; color: #656d76; font-weight: 400; }
-tr.detail td { background: #fff; padding: 10px 14px; cursor: default; }
+  line-height: 1.1; color: #9aa7b4; font-weight: 400; }
+tr.detail td { background: #11161d; padding: 10px 14px; cursor: default; }
 .detail-box { margin-bottom: 8px; }
 table.gamelog { font-size: 13px; width: auto; margin: 0; }
 table.gamelog th, table.gamelog td { padding: 2px 10px; }
@@ -1578,35 +1587,35 @@ table.gamelog td:nth-child(n+3) { text-align: right; }
 table.roster { font-size: 13px; width: auto; margin: 0; }
 table.roster th, table.roster td { padding: 2px 10px; }
 table.roster td:nth-child(n+3) { text-align: right; }
-a.team-link, a.team-page-link { color: #0969da; text-decoration: none; }
+a.team-link, a.team-page-link { color: #7ee787; text-decoration: none; }
 a.team-link:hover, a.team-page-link:hover { text-decoration: underline; }
 .conftabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
 button.conf-tab { padding: 3px 9px; font-size: 12px;
-  border: 1px solid #d0d7de; border-radius: 999px; background: #fff;
+  border: 1px solid #232b36; border-radius: 999px; background: #11161d;
   cursor: pointer; }
-button.conf-tab.active { background: #1f2328; color: #fff;
-  border-color: #1f2328; }
+button.conf-tab.active { background: #e8ecf1; color: #0b0e13;
+  border-color: #e8ecf1; }
 input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   max-width: 320px; box-sizing: border-box;
-  border: 1px solid #d0d7de; border-radius: 6px; margin: 4px 0; }
+  border: 1px solid #232b36; border-radius: 6px; margin: 4px 0; }
 .leaders { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .leaders table { font-size: 15px; }
 .leaders td:nth-child(n+3) { text-align: right; }
 @media (max-width: 700px) {
   .leaders { grid-template-columns: 1fr; }
 }
-.note { color: #656d76; font-size: 14px; }
+.note { color: #9aa7b4; font-size: 14px; }
 .skill-chart { max-width: 640px; margin: 8px 0 4px; }
 .skill-row { display: grid; grid-template-columns: 150px 1fr 36px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .skill-label { font-size: 15px; }
 .skill-track { position: relative; display: block; height: 16px;
-  background: #eaeef2; border-radius: 999px; overflow: visible; }
+  background: #232b36; border-radius: 999px; overflow: visible; }
 .skill-fill { display: block; height: 100%; border-radius: 999px; }
 .skill-fill.below { background: #f59e0b; }
 .skill-fill.above { background: #38bdf8; }
 .skill-target { position: absolute; left: 60%; top: -3px; bottom: -3px;
-  width: 2px; background: #656d76; }
+  width: 2px; background: #9aa7b4; }
 .skill-value { text-align: right; font-variant-numeric: tabular-nums;
   font-weight: 600; }
 /* At-a-glance cards and diverging bars, same visual language as
@@ -1614,57 +1623,57 @@ input.filter { padding: 6px 10px; font-size: 14px; width: 100%;
   underneath with a rank bar, and diverging bars centered at
   league average. Blue is above average, orange is below. */
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
-.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
 .stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-card .rank { font-size: 13px; color: #656d76; }
-.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .rank-bar span { display: block; height: 100%; background: #38bdf8; }
 .comp-chart { max-width: 640px; margin: 8px 0; }
 .comp-row { display: grid; grid-template-columns: 150px 1fr 52px;
   align-items: center; gap: 10px; margin: 8px 0; }
 .comp-row .comp-label { font-size: 15px; }
-.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
-.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
-.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #1f2328; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
+.comp-target { position: absolute; left: 60%; top: -3px; bottom: -3px; width: 2px; background: #e8ecf1; }
 .comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
 .comp-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .comp-group { font-size: 13px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.04em; color: #656d76; margin: 16px 0 4px; }
-.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
-.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+  letter-spacing: 0.04em; color: #9aa7b4; margin: 16px 0 4px; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
 .tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
 table.targets { font-size: 13px; }
 table.targets th, table.targets td { padding: 4px 10px; }
 table.targets td.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.targets td .sub { display: block; font-size: 11px; color: #656d76; font-weight: 400; }
-.warn { background: #fff8e6; border: 1px solid #e3b341; padding: 10px 14px;
+table.targets td .sub { display: block; font-size: 11px; color: #9aa7b4; font-weight: 400; }
+.warn { background: #2a2113; border: 1px solid #e3b341; padding: 10px 14px;
   border-radius: 6px; }
-.datestamp { color: #656d76; font-size: 14px; margin: 4px 0 0; }
-.lede { font-size: 15px; color: #1f2328; margin: 6px 0 12px; }
-.prov-tag { font-size: 12px; font-weight: 700; color: #7a4a00;
-  background: #fff1cc; border: 1px solid #e3b341; border-radius: 999px;
+.datestamp { color: #9aa7b4; font-size: 14px; margin: 4px 0 0; }
+.lede { font-size: 15px; color: #e8ecf1; margin: 6px 0 12px; }
+.prov-tag { font-size: 12px; font-weight: 700; color: #ffd479;
+  background: #2a2113; border: 1px solid #e3b341; border-radius: 999px;
   padding: 2px 8px; vertical-align: middle; margin-left: 8px;
   white-space: nowrap; }
 .hub-intro { font-size: 13px; font-weight: 700; letter-spacing: .04em;
-  text-transform: uppercase; color: #656d76; margin: 16px 0 8px; }
+  text-transform: uppercase; color: #9aa7b4; margin: 16px 0 8px; }
 .hub-cards { display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px; margin: 0 0 8px; }
 a.hub-card { display: flex; flex-direction: column; min-height: 96px;
-  border: 1px solid #d0d7de; border-radius: 12px; padding: 14px;
-  text-decoration: none; color: #1f2328; background: #fff;
+  border: 1px solid #232b36; border-radius: 12px; padding: 14px;
+  text-decoration: none; color: #e8ecf1; background: #11161d;
   box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
-a.hub-card:hover { background: #eef4ff; border-color: #0969da; }
-a.hub-card:active { background: #dbeafe; }
+a.hub-card:hover { background: #16202e; border-color: #7ee787; }
+a.hub-card:active { background: #0f2a1a; }
 a.hub-card strong { display: block; font-size: 17px; line-height: 1.25;
-  color: #0969da; margin-bottom: 4px; }
+  color: #7ee787; margin-bottom: 4px; }
 a.hub-card span.hub-desc { font-size: 13px; line-height: 1.4;
-  color: #656d76; }
+  color: #9aa7b4; }
 a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
-  font-size: 13px; font-weight: 700; color: #0969da; }
+  font-size: 13px; font-weight: 700; color: #7ee787; }
 @media (min-width: 700px) {
   .hub-cards { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   a.hub-card { min-height: 110px; }
@@ -1673,10 +1682,10 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   align-items: baseline; justify-content: space-between; }
 .top5-head a { font-size: 14px; font-weight: 600;
   text-decoration: none; }
-.site-notes { margin-top: 28px; border-top: 1px solid #d0d7de;
+.site-notes { margin-top: 28px; border-top: 1px solid #232b36;
   padding-top: 4px; }
 .site-notes summary { cursor: pointer; font-weight: 700;
-  font-size: 15px; padding: 10px 0 4px; color: #1f2328; }
+  font-size: 15px; padding: 10px 0 4px; color: #e8ecf1; }
 .site-notes .subtitle { margin-top: 8px; }
 .detail-box { max-width: calc(100vw - 40px); }
 @media (max-width: 600px) {
@@ -1686,8 +1695,24 @@ a.hub-card span.hub-go { margin-top: auto; padding-top: 8px;
   .comp-row .comp-label { font-size: 13px; }
   tr.detail td { overflow-wrap: anywhere; }
 }
-footer { margin-top: 48px; color: #656d76; font-size: 14px;
-  border-top: 1px solid #d0d7de; padding-top: 16px; }
+
+/* Predictions page (Phase 2, Dec 21, 2026), RonPom style. */
+table.preds { font-size: 14px; }
+table.preds td { font-variant-numeric: tabular-nums; }
+.pred-detail td { background: #11161d; padding: 12px 14px; }
+.matchup-head { font-size: 18px; font-weight: 700; margin: 0 0 8px; }
+.matchup-summary { display: flex; gap: 16px; align-items: stretch;
+  background: #11161d; border: 1px solid #232b36; border-radius: 10px;
+  padding: 12px 14px; margin: 8px 0; }
+.line-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; }
+.line-cell .line-label { font-size: 11px; text-transform: uppercase;
+  letter-spacing: .04em; color: #9aa7b4; }
+.line-cell .line-value { font-size: 18px; font-weight: 700; }
+.line-cell .line-sub { font-size: 12px; color: #9aa7b4; }
+@media (max-width: 600px) { .line-grid { grid-template-columns: repeat(2, 1fr); } }
+.pts-good { color: #2fd673; } .pts-bad { color: #ff6b5e; } .pts-neutral { color: #9aa7b4; }
+footer { margin-top: 48px; color: #9aa7b4; font-size: 14px;
+  border-top: 1px solid #232b36; padding-top: 16px; }
 """
 
 JS = """
@@ -1966,12 +1991,13 @@ def _nav_html(prefix=""):
     links = [("index.html", "Home"),
              ("ratings.html", "Ratings"),
              ("players.html", "Players"),
+             ("live.html", "Live"),
+             ("predictions.html", "Predictions"),
+             ("distributions.html", "Distributions"),
+             ("history.html", "History"),
              ("gm-board.html", "GM board"),
              ("team-needs.html", "Team needs"),
-             ("distributions.html", "Distributions"),
              ("buck.html", "BUCK"),
-             ("best-mvp.html", "Best MVP"),
-             ("rpr-research.html", "RPR research"),
              ("how-to-read.html", "How to read")]
     return ('<nav class="topnav">' + "".join(
         f'<a href="{prefix}{href}">{label}</a>'
@@ -2011,7 +2037,10 @@ def _write_page(filename, title, body, include_logs=False,
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
 <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through}
-({n_games_data} games). Built {BUILT}.</p>
+({n_games_data} games). Built {BUILT}. More:
+<a href="best-mvp.html">Best MVP</a> &middot;
+<a href="rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 <script>var GAME_LOGS = {logs_json};</script>
 <script>var ROSTERS = {rosters_json};</script>
@@ -2097,7 +2126,7 @@ def _how_to_read_html():
     return """<section id="how-to-read"><h2>How to read this</h2>
 <p class="lede">What Net, AdjO, AdjD, RPR, SHARP, and BUCK mean, in plain English.</p>
 <h3>Getting around</h3>
-<p>The bar at the top jumps to the team ratings, the players, the GM board, or the team needs. East / West tabs above the team table filter to one conference; the filter box searches team names. Click a team name anywhere to open that team's own page, with its ratings, game log, and roster. Click a team row to see its game log and roster for the season right there. The <a href="rpr-research.html">RPR research</a> page ranks the free data sources that could improve RPR, with the proposed formulas, the validation gate, and what is not worth adding.</p>
+<p>The bar at the top jumps to Ratings, Players, Live, Predictions, Distributions, History, the GM board, team needs, and BUCK. Best MVP and RPR research live in the footer. East / West tabs above the team table filter to one conference; the filter box searches team names. Click a team name anywhere to open that team's own page, with its ratings, game log, and roster. Click a team row to see its game log and roster for the season right there. The <a href="rpr-research.html">RPR research</a> page ranks the free data sources that could improve RPR, with the proposed formulas, the validation gate, and what is not worth adding.</p>
 <h3>AdjO, AdjD, Net, AdjT</h3>
 <p>AdjO is points scored per 100 possessions, adjusted for opponent. AdjD is points allowed per 100 possessions, adjusted the same way. Net is AdjO minus AdjD, and it is the ranking. AdjT is adjusted tempo, possessions per game. The small number under each value is that team's rank in the metric; AdjD rank 1 is the best defense. W-L is the record in the games these ratings are built from, so W+L equals GP.</p>
 <h3>ORtg and RPR</h3>
@@ -2114,8 +2143,16 @@ def _how_to_read_html():
 <p>BUCK is RPR divided by the average salary over the years left on the deal, in $M, including this season, so years left enter through the average, not through an invented weight. 0 is average production per dollar, positive is above average per dollar, negative is below average however cheap. The Top 25 uses the same 40% minutes floor as the leaderboards. See the <a href="buck.html">BUCK page</a>.</p>
 <h3>Best MVP</h3>
 <p>The best MVP season in history, on the <a href="best-mvp.html">Best MVP page</a>. Every MVP winner ranked by combined PER, Win Shares, WS/48, BPM, and VORP from Basketball-Reference. The pick is Jordan 1987-88, ahead of LeBron 2008-09 and Jokic 2021-22. It is a historical page, separate from the 2026-27 ratings, and the daily update does not rebuild it.</p>
+<h3>Predictions</h3>
+<p>The <a href="predictions.html">Predictions page</a> turns the team ratings into a model spread, total, and win chance for upcoming games, in the same style as RonPom. Labels always name the team and the points, for example Spurs by 4.5, never a bare signed number. The market line, when ESPN has one, sits next to the model line and the gap between them is shown as a plain difference. There is no betting grade and no confidence signal: the matchup detail lays out the good, bad, and neutral points and you judge. Walk-forward backtest numbers are printed on the Predictions page itself. There is no proven betting edge, and the sample is far below the bar RonPom uses before claiming one (a 100-game hint, then 500 games at p below 0.01).</p>
+<h3>Live</h3>
+<p>The <a href="live.html">Live page</a> shows today's games from ESPN, checked every 30 seconds while the tab is visible. During a game, the Live model spread and total are pace lines: current score plus the pregame expectation pro-rated by the fraction of the 48 minutes left (overtime pro-rated as 5 minutes). The Spread and Total pace lines are labeled separately and each colored green or red on its own pace; the card border follows the spread pace. Pace is simple clock arithmetic with no pace blending and no fouling adjustment, points only, and not a proven live betting edge. The Spread today and Over/under today boxes grade finals against the saved pregame line, with a Projected line adding live games at their current pace.</p>
+<h3>Betting lines and signals</h3>
+<p>Each Predictions matchup detail carries the four saved PropLine books (Pinnacle, DraftKings, FanDuel, BetMGM) and Playbook bet and money splits once the collector is running; until then the market line is ESPN pickcenter and is labeled as that fallback. Six signals with thresholds locked Dec 21, 2026, before any forward NBA results, are tracked forward only and judged per signal at a few hundred games, with model agreement always stated. A signal highlighted green agrees with the model at the last grab before tip; green means look here first, not bet this. There is no NBA discovery sample for these signals, and the walk-forward backtest is a separate sample. No proven betting edge.</p>
+<h3>History</h3>
+<p>The <a href="history.html">History page</a> is forward-only from launch, Dec 21, 2026: spread and over/under record overall, last 7 days, and yesterday, each locked signal judged on its own with green (agrees with the model) and plain (disagrees) split out, and daily ratings snapshots starting at launch. There are no prior seasons on this site and nothing is backfilled. Empty tables there mean no scored forward games yet, not missing data. No proven betting edge.</p>
 <h3>Honest limits</h3>
-<p>About 15 games per team, so the order is still noisy. League-average prior only, no last-season prior, so the shrinkage pulls every player toward the same league average, rookies and veterans alike. Box-score only: no tracking, no on/off. RPR v1.2 adjusts ORtg for opponent defence; ORtg_full does not. Salaries on the team pages come from Basketball-Reference contracts and are display only: they do not change any rating or TradeScore, and a salary shown there does not prove a trade is legal. """ + html.escape(DISCLAIMER) + """ Full method in the README.</p></section>"""
+<p>About 28 games per team, so the order is firmer than November but still moves. League-average prior only, no last-season prior, so the shrinkage pulls every player toward the same league average, rookies and veterans alike. Box-score only: no tracking, no on/off. RPR v1.2 adjusts ORtg for opponent defence; ORtg_full does not. Salaries on the team pages come from Basketball-Reference contracts and are display only: they do not change any rating or TradeScore, and a salary shown there does not prove a trade is legal. """ + html.escape(DISCLAIMER) + """ Full method in the README.</p></section>"""
 
 
 def data_through():
@@ -2134,6 +2171,290 @@ def data_through():
         if last else "unknown"
     return disp, len(played)
 
+
+def _hist_record(rows, key):
+    """(w, l, push) for scored rows on ats/ou, None-safe."""
+    w = sum(1 for r in rows if r.get(key) == "W")
+    l = sum(1 for r in rows if r.get(key) == "L")
+    p = sum(1 for r in rows if r.get(key) == "P")
+    return w, l, p
+
+
+def _hist_fmt(rec):
+    """RonPom record style: percent big in cards, W-L under it;
+    in tables, W-L (pct). Pushes shown, never hidden."""
+    w, l, p = rec
+    if w + l == 0:
+        return "no games" if p == 0 else f"0-0, {p} push"
+    push = f", {p} push" if p else ""
+    return f"{w}-{l}{push} ({w / (w + l) * 100:.1f}%)"
+
+
+def _hist_pct(rec):
+    w, l, _p = rec
+    return f"{w / (w + l) * 100:.1f}%" if w + l else "no games yet"
+
+
+def write_history():
+    """Real History page, forward-only from launch (Dec 21, 2026).
+
+    Built from data/predictions_scored_2026_27.json (forward
+    ATS/OU, first snapshot wins, scored rows never overwritten),
+    data/signal_scores.csv (six locked signals, phase=forward
+    only, green/plain model-agreement split), and
+    data/ratings_snapshots_2026_27.csv (daily ratings snapshot
+    starting at launch, appended by snapshot_ratings.py in the
+    daily update). No prior seasons exist for this site and no
+    pre-launch record is backfilled: empty states say exactly
+    that until scored games land. The walk-forward backtest on
+    the Predictions page is a separate sample and is linked,
+    not blended in here.
+    """
+    through, n_games_data = DATA_THROUGH
+    scored_path = DATA / "predictions_scored_2026_27.json"
+    rows = []
+    if scored_path.exists():
+        try:
+            doc = json.loads(scored_path.read_text())
+            rows = doc.get("rows", []) if isinstance(doc, dict) \
+                else []
+        except ValueError:
+            rows = []
+    rows = sorted(rows, key=lambda r: r.get("date", ""))
+    today = datetime.now(ZoneInfo("America/Chicago")).date()
+    from datetime import timedelta
+    yesterday = today - timedelta(days=1)
+    week_start = yesterday - timedelta(days=6)
+
+    def in_window(r, lo, hi):
+        d = r.get("date", "")
+        return lo.strftime("%Y%m%d") <= d <= hi.strftime("%Y%m%d")
+
+    windows = [
+        ("Overall (forward from Dec 21, 2026)", rows),
+        (f"Last 7 days ({week_start.strftime('%b %-d')} to "
+         f"{yesterday.strftime('%b %-d, %Y')})",
+         [r for r in rows if in_window(r, week_start, yesterday)]),
+        (f"Yesterday ({yesterday.strftime('%b %-d, %Y')})",
+         [r for r in rows if in_window(r, yesterday, yesterday)]),
+    ]
+    ats_all = _hist_record(rows, "ats")
+    ou_all = _hist_record(rows, "ou")
+    su_w = sum(1 for r in rows if r.get("straight_up"))
+    cards = (
+        "<div class=\"stat-grid\">"
+        "<div class=\"stat-card\"><div class=\"label\">Spread "
+        "against the spread, forward</div>"
+        f"<div class=\"value\">{_hist_pct(ats_all)}</div>"
+        f"<div class=\"rank\">{_hist_fmt(ats_all)}</div></div>"
+        "<div class=\"stat-card\"><div class=\"label\">Over/under "
+        "lean, forward</div>"
+        f"<div class=\"value\">{_hist_pct(ou_all)}</div>"
+        f"<div class=\"rank\">{_hist_fmt(ou_all)}</div></div>"
+        "<div class=\"stat-card\"><div class=\"label\">Straight "
+        "up, forward</div>"
+        f"<div class=\"value\">"
+        f"{(f'{su_w / len(rows) * 100:.1f}%' if rows else 'no games yet')}"
+        "</div>"
+        f"<div class=\"rank\">"
+        f"{(f'{su_w}-{len(rows) - su_w}' if rows else 'no games')} "
+        "on the model favorite</div></div>"
+        "<div class=\"stat-card\"><div class=\"label\">Scored "
+        "forward games</div>"
+        f"<div class=\"value\">{len(rows)}</div>"
+        "<div class=\"rank\">first snapshot wins, never "
+        "overwritten</div></div></div>")
+    win_rows = "".join(
+        f"<tr><td>{html.escape(label)}</td>"
+        f"<td>{_hist_fmt(_hist_record(wrows, 'ats'))}</td>"
+        f"<td>{_hist_fmt(_hist_record(wrows, 'ou'))}</td>"
+        f"<td>{len(wrows)}</td></tr>"
+        for label, wrows in windows)
+    if rows:
+        record_note = (
+            "<p class=\"note\">Spread record is the model pick "
+            "against the first pre-tipoff market line captured; "
+            "over/under is the model total lean against the "
+            "market total. Games with no captured market line "
+            "are excluded from that record, never guessed. "
+            "Breakeven at standard odds is 52.4%. Judge only on "
+            "a few hundred scored games: the RonPom bar is a "
+            "100-game hint, then 500 games at p below 0.01. "
+            "No proven betting edge.</p>")
+    else:
+        record_note = (
+            "<p class=\"warn\">No forward games have scored "
+            "yet. Tracking starts at launch, Dec 21, 2026: "
+            "predictions are snapshotted before tip (first "
+            "snapshot wins, timestamped, never overwritten) and "
+            "scored after finals land in the next daily run, "
+            "so the first scored games here will be the "
+            "Dec 21 finals. Until then the walk-forward "
+            "backtest on the <a href=\"predictions.html\">"
+            "Predictions page</a> is the only record, and it is "
+            "a separate sample, not forward evidence. No "
+            "proven betting edge.</p>")
+
+    # Per-signal forward record with model-agreement split.
+    import betting as _betting
+    sig_rows = []
+    sig_path = DATA / "signal_scores.csv"
+    if sig_path.exists():
+        with open(sig_path, newline="") as f:
+            sig_rows = list(csv.DictReader(f))
+    forward = [r for r in sig_rows if r.get("phase") == "forward"]
+    prelaunch = len(sig_rows) - len(forward)
+
+    def sig_rec(key, agree=None):
+        vals = []
+        for r in forward:
+            if r.get(key) in (None, ""):
+                continue
+            if agree is not None and \
+                    r.get(key + "_agree") != str(agree):
+                continue
+            vals.append(int(r[key]))
+        w = sum(vals)
+        return (w, len(vals) - w, 0)
+
+    sig_trs = "".join(
+        f"<tr><td><strong>{html.escape(d['label'])}</strong>"
+        f"<br><span class=\"note\">{html.escape(d['rule'])} "
+        f"({html.escape(d['threshold'])})</span></td>"
+        f"<td>{_hist_fmt(sig_rec(d['key']))}</td>"
+        f"<td>{_hist_fmt(sig_rec(d['key'], agree=1))}</td>"
+        f"<td>{_hist_fmt(sig_rec(d['key'], agree=0))}</td></tr>"
+        for d in _betting.SIGNAL_DEFS)
+    if forward:
+        sig_note = (
+            "<p class=\"note\">Green means the signal agreed "
+            "with the model at the last grab before tip; plain "
+            "means it disagreed. Green means look here first, "
+            "not bet this. Judge each signal on its own at a "
+            "few hundred forward games, with model agreement "
+            "stated. No proven betting edge.</p>")
+    else:
+        sig_note = (
+            "<p class=\"warn\">No signal games have graded "
+            "yet. The six thresholds were locked Dec 21, 2026, "
+            "before any forward NBA results, and grading needs "
+            "both a pre-tip Playbook grab and a scored final, "
+            "so this table fills in only after the collector "
+            "is running and games score. There is no NBA "
+            "discovery sample for these signals. No proven "
+            "betting edge.</p>")
+    if prelaunch:
+        sig_note += (
+            f"<p class=\"note\">{prelaunch} pre-launch signal "
+            "row(s) before Dec 21, 2026 are excluded from "
+            "every record above: not forward evidence.</p>")
+
+    # Daily ratings snapshots, starting at launch.
+    snap_path = DATA / "ratings_snapshots_2026_27.csv"
+    snaps = []
+    if snap_path.exists():
+        with open(snap_path, newline="") as f:
+            snaps = list(csv.DictReader(f))
+    snap_dates = sorted({r["snapshot_date"] for r in snaps})
+    if snap_dates:
+        top_by_date = {}
+        for r in snaps:
+            if r.get("rank") == "1":
+                top_by_date[r["snapshot_date"]] = r
+        snap_trs = "".join(
+            f"<tr><td>{html.escape(d)}</td>"
+            f"<td>{html.escape(top_by_date[d]['team'])}</td>"
+            f"<td>{html.escape(top_by_date[d]['net'])}</td>"
+            f"<td>{html.escape(top_by_date[d]['data_through'])}"
+            "</td></tr>"
+            for d in snap_dates if d in top_by_date)
+        snap_html = (
+            f"<p>Daily ratings snapshots start at launch, "
+            f"Dec 21, 2026, one per day from the daily update, "
+            f"first snapshot of the day wins and is never "
+            f"overwritten. {len(snap_dates)} snapshot day(s) "
+            f"recorded so far, in "
+            f"<code>data/ratings_snapshots_2026_27.csv</code> "
+            f"(all 30 teams each day). There are no snapshots "
+            f"before launch and no prior seasons on this site, "
+            f"so nothing here is backfilled.</p>"
+            "<div class=\"table-scroll\"><table class=\"preds\">"
+            "<thead><tr><th>Snapshot date</th><th>Top team by "
+            "Net</th><th>Net</th><th>Data through</th></tr>"
+            f"</thead><tbody>{snap_trs}</tbody></table></div>")
+    else:
+        snap_html = (
+            "<p>Daily ratings snapshots start at launch, "
+            "Dec 21, 2026, one per day from the daily update, "
+            "first snapshot of the day wins and is never "
+            "overwritten. None recorded yet: the first lands "
+            "with the next daily run. There are no snapshots "
+            "before launch and no prior seasons on this site, "
+            "so nothing here is backfilled.</p>")
+
+    body = (
+        "<h1>NBA Ratings</h1>\n"
+        f"<p class=\"datestamp\">Data through {through} "
+        f"({n_games_data} games)</p>\n{_nav_html()}"
+        "<h2>History</h2>"
+        "<p class=\"lede\">Forward record from launch, "
+        "Dec 21, 2026. No prior seasons, no backfill, no "
+        "proven betting edge.</p>"
+        + cards
+        + "<h3>Spread and over/under, by window</h3>"
+        "<div class=\"table-scroll\"><table class=\"preds\">"
+        "<thead><tr><th>Window</th><th>Spread (ATS)</th>"
+        "<th>Over/under</th><th>Scored games</th></tr></thead>"
+        f"<tbody>{win_rows}</tbody></table></div>"
+        + record_note
+        + "<h3>Signals, forward record by signal</h3>"
+        "<div class=\"table-scroll\"><table class=\"preds\">"
+        "<thead><tr><th>Signal (thresholds locked "
+        "Dec 21, 2026)</th><th>Forward</th>"
+        "<th>Green (agrees with model)</th>"
+        "<th>Plain (disagrees with model)</th></tr></thead>"
+        f"<tbody>{sig_trs}</tbody></table></div>"
+        + sig_note
+        + "<h3>Daily ratings snapshots</h3>"
+        + snap_html)
+    doc = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History | NBA Ratings</title>
+<style>{CSS}</style>
+</head>
+<body>
+{body}
+<footer>
+<p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
+<a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through}
+({n_games_data} games). Built {BUILT}. More:
+<a href="best-mvp.html">Best MVP</a> &middot;
+<a href="rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
+</footer>
+</body>
+</html>
+"""
+    (HERE / "history.html").write_text(doc)
+    print(f"Wrote {HERE / 'history.html'}: {len(doc)} bytes, "
+          f"{len(rows)} scored forward games, "
+          f"{len(forward)} forward signal rows, "
+          f"{len(snap_dates)} snapshot days")
+
+
+def write_live():
+    """Phase 3 Live page via live_page.py. The browser fetches
+    ESPN scores and data/predictions_2026_27.csv itself, so this
+    only embeds the build-time fallback payload."""
+    import live_page
+    through, n_games_data = DATA_THROUGH
+    live_page.write_live_page(
+        HERE, _nav_html(), CSS,
+        f"Data through {through} ({n_games_data} games)",
+        BUILT, REPO, DATA / "predictions_2026_27.csv")
 
 def main():
     global DATA_THROUGH
@@ -2283,18 +2604,20 @@ def main():
          "All 30 teams, 2026-27. Sort, filter, conference tabs."),
         ("players.html", "Players",
          "Player leaders, top 100, rookies, and every player."),
+        ("live.html", "Live",
+         "Today's scores with pace spread and pace total, checked every 30 seconds."),
+        ("predictions.html", "Predictions",
+         "Model spread, total, win chance, book lines, splits, and locked signals."),
+        ("distributions.html", "Distributions",
+         "How every player is spread across each stat."),
+        ("history.html", "History",
+         "Forward spread, over/under, and signal record from launch."),
         ("gm-board.html", "GM board",
          "Players grouped by what they give you and what they cost."),
         ("team-needs.html", "Team needs",
          "Each team's holes, and the realistic players who fill them."),
-        ("distributions.html", "Distributions",
-         "How every player is spread across each stat."),
         ("buck.html", "BUCK",
          "Best bang for your buck: RPR per $1M of salary."),
-        ("best-mvp.html", "Best MVP",
-         "The best MVP season ever, ranked by five metrics."),
-        ("rpr-research.html", "RPR research",
-         "Free data sources that could improve RPR, ranked."),
         ("how-to-read.html", "How to read",
          "What Net, AdjO, AdjD, RPR, SHARP, and BUCK mean."),
     ]
@@ -2359,7 +2682,10 @@ def main():
 <footer>
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
 <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through}
-({n_games_data} games). Built {built}.</p>
+({n_games_data} games). Built {built}. More:
+<a href="best-mvp.html">Best MVP</a> &middot;
+<a href="rpr-research.html">RPR research</a>.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 </body>
 </html>
@@ -2367,6 +2693,8 @@ def main():
     out = HERE / "index.html"
     out.write_text(hub_doc)
     print(f"Wrote {out}: {len(hub_doc)} bytes")
+    write_history()
+    write_live()
     n_pages, n_bytes = build_team_pages(rows_by_team, slug_by_team)
     print(f"Wrote {n_pages} team pages in teams/: {n_bytes} bytes")
     print(f"Teams: {len(rows)}, players: {len(players)}, games: {n_games}, "

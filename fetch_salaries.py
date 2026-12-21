@@ -5,7 +5,9 @@ no key. One HTML table, 464 contracts for 2026-27 on the Nov 21
 run, with each season's salary, guaranteed money, and the team.
 The fetch is polite: one request, Mozilla user agent, 30 second
 timeout, raw HTML cached under data/raw/salaries/ so a re-run
-within 7 days reuses the cache instead of hitting the site again.
+within 3 days reuses the cache instead of hitting the site again.
+Cadence changed Nov 23, 2026 from 7 days to 3 days so salaries
+refresh on the same cadence as games (see daily_update.sh).
 Contracts move on trade timescales, not daily, so this is a
 weekly job at most, like the roster pull, not a daily one.
 
@@ -55,7 +57,7 @@ SEASON = "2026-27"
 URL = "https://www.basketball-reference.com/contracts/players.html"
 RAW_DIR = DATA / "raw" / "salaries"
 RAW_FILE = RAW_DIR / "bbref_contracts_2026-27.html"
-CACHE_DAYS = 7
+CACHE_DAYS = 3
 
 CAP = 164961000
 TAX = 200428000

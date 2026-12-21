@@ -223,26 +223,26 @@ def load_game_logs():
 
 EXTRA_CSS = """
 .profile-head { display: flex; gap: 16px; align-items: flex-start; margin: 12px 0; }
-.profile-head img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid #d0d7de; background: #f6f8fa; }
-.profile-head .bio { color: #656d76; }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #eaeef2; font-size: 12px; font-weight: 600; margin-right: 4px; }
-.badge.rookie { background: #dbeafe; color: #1d4ed8; }
-.badge.tier { background: #dcfce7; color: #166534; }
+.profile-head img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid #232b36; background: #11161d; }
+.profile-head .bio { color: #9aa7b4; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #232b36; font-size: 12px; font-weight: 600; margin-right: 4px; }
+.badge.rookie { background: #0f2a1a; color: #7ee787; }
+.badge.tier { background: #0f2a1a; color: #7ee787; }
 .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; }
-.stat-card .label { font-size: 12px; color: #656d76; text-transform: uppercase; letter-spacing: 0.04em; }
-.tip { cursor: help; border-bottom: 1px dotted #656d76; position: relative; }
-.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #1f2328; color: #fff; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
+.stat-card { border: 1px solid #232b36; border-radius: 8px; padding: 10px 12px; }
+.stat-card .label { font-size: 12px; color: #9aa7b4; text-transform: uppercase; letter-spacing: 0.04em; }
+.tip { cursor: help; border-bottom: 1px dotted #9aa7b4; position: relative; }
+.tip::after { content: attr(data-tip); display: none; position: absolute; bottom: 125%; left: 0; width: 220px; background: #232b36; color: #e8ecf1; padding: 8px; border-radius: 6px; font-size: 13px; line-height: 1.4; text-transform: none; letter-spacing: normal; font-weight: 400; z-index: 10; white-space: normal; }
 .tip:hover::after, .tip:focus::after, .tip:active::after { display: block; }
-.shoot-row .tip { border-bottom: 1px dotted #656d76; }
+.shoot-row .tip { border-bottom: 1px dotted #9aa7b4; }
 .stat-card .value { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.stat-card .rank { font-size: 13px; color: #656d76; }
-.rank-bar { height: 6px; background: #eaeef2; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.stat-card .rank { font-size: 13px; color: #9aa7b4; }
+.rank-bar { height: 6px; background: #232b36; border-radius: 999px; overflow: hidden; margin-top: 6px; }
 .rank-bar span { display: block; height: 100%; background: #38bdf8; }
 .comp-chart { max-width: 640px; margin: 8px 0; }
 .comp-row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; margin: 8px 0; }
-.comp-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
-.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
+.comp-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
+.comp-center { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
 .comp-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
 .comp-fill.pos { background: #38bdf8; left: 50%; }
 .comp-fill.neg { background: #f59e0b; right: 50%; }
@@ -252,16 +252,16 @@ EXTRA_CSS = """
   .shoot-row { grid-template-columns: 72px 1fr 92px; gap: 6px; }
 }
 .shoot-row { display: grid; grid-template-columns: 90px 1fr 110px; align-items: center; gap: 10px; margin: 8px 0; max-width: 640px; }
-.shoot-track { position: relative; height: 16px; background: #eaeef2; border-radius: 999px; }
+.shoot-track { position: relative; height: 16px; background: #232b36; border-radius: 999px; }
 .shoot-fill { display: block; height: 100%; background: #38bdf8; border-radius: 999px; }
-.shoot-league { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #656d76; }
+.shoot-league { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #9aa7b4; }
 .stacked { display: flex; height: 22px; border-radius: 999px; overflow: hidden; max-width: 640px; margin: 8px 0; }
 .stacked span { display: block; height: 100%; }
 .stack-2s { background: #38bdf8; }
-.stack-3s { background: #1d4ed8; }
+.stack-3s { background: #6ea8fe; }
 .stack-ft { background: #93c5fd; }
-.legend { font-size: 13px; color: #656d76; }
-.legend b { color: #1f2328; }
+.legend { font-size: 13px; color: #9aa7b4; }
+.legend b { color: #e8ecf1; }
 table.profile { font-size: 14px; width: auto; }
 table.profile th, table.profile td { padding: 4px 12px; }
 table.profile td:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
@@ -649,6 +649,7 @@ def profile_html(p, ranks, league, league_def, logs, teammates,
 <p>Data: ESPN public scoreboard and box scores. Code and full CSVs:
 <a href="{REPO}">RD3-LIL/nba-ratings on GitHub</a>. Data through {through}
 ({n_games} games). Built {BUILT}.</p>
+<p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p>
 </footer>
 </body>
 </html>
@@ -672,6 +673,7 @@ def players_index_html(players, through, n_games):
 </head>
 <body>
 <p>This page moved to <a href="../players.html">Players</a>.</p>
+<footer><p>Disclaimer: This site is for informational and entertainment purposes only. Nothing here is financial, investment, or betting advice, or a recommendation to place any wager. Predictions are statistical estimates, have no proven edge, and can be wrong. You are solely responsible for your own decisions. If you choose to bet, do so responsibly, only where legal, and never with money you cannot afford to lose.</p></footer>
 <script>location.replace("../players.html");</script>
 </body>
 </html>

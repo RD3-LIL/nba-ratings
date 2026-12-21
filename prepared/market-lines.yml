@@ -1,0 +1,105 @@
+# Intraday market-lines refresh for NBA Ratings (NBA clone).
+#
+# Prepared Dec 21, 2026, Phase 5. NOT live yet: repo is private
+# and Ron builds locally first. When Ron flips public, he pastes
+# this whole file by hand in the GitHub web UI at path
+# .github/workflows/market-lines.yml (connector returns 403 for
+# .github/ paths). Full hand steps: prepared/CRON_SETUP.md.
+#
+# Why: the 6:30 AM daily run snapshots predictions once, and
+# ESPN pickcenter lines for evening games often post hours
+# later. This job re-runs predict.py at noon and 5:30 PM
+# America/Chicago, appending a fresh snapshot (append-only,
+# first snapshot still wins for the model row; the market line
+# for scoring is the first pre-tipoff capture, so a late grab
+# can add a line but never overwrite a good morning one) and
+# rebuilding predictions.html. Ratings are NOT rebuilt and no
+# games are fetched; the next daily run scores and rebuilds.
+#
+# Overlap with Betting data at noon and 5:30 PM is intentional
+# and safe: both share the nba-push concurrency group, so they
+# queue instead of racing, and whichever runs second usually
+# finds no substantive change and no-ops. Betting grabs carry
+# the book lines and splits; this job carries the ESPN
+# pickcenter fallback refresh. Keeping both mirrors RonPom.
+#
+# No secrets in this job: ESPN pickcenter is public, and the
+# provider keys stay only in betting-data.yml (least privilege).
+# predict.py --check is the validator gate before any commit.
+name: Market lines refresh
+
+on:
+  # cron-job.org triggers at noon and 5:30 PM America/Chicago.
+  # No GitHub schedule block: cron-job.org is sole scheduler.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-push
+  cancel-in-progress: false
+
+jobs:
+  refresh-lines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore pipeline state
+        id: state-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw
+            data/parsed
+            data/fetch_state.json
+          key: nba-state-v1-${{ github.run_id }}
+          restore-keys: |
+            nba-state-v1-
+
+      - name: Refresh market lines and push if changed
+        run: |
+          set -euo pipefail
+          export TZ=America/Chicago
+          if [ ! -f data/games_2026_27.json ] || [ ! -f data/teams_2026_27.json ]; then
+            echo "ERROR: ratings data missing from checkout (cold repo state)."
+            echo "This job does not bootstrap; run Daily update first."
+            exit 1
+          fi
+          python3 predict.py --days 3
+          # Validator gate before anything commits.
+          python3 predict.py --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/predictions_2026_27.csv data/predictions_backtest.json predictions.html
+          # Substance check ignoring the Built timestamp line.
+          SUBSTANCE=$(git diff --cached -U0 | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | grep -vi "built " || true)
+          if [ -z "$SUBSTANCE" ]; then
+            echo "no substantive change in games or lines, nothing pushed"
+            git reset -q
+            exit 0
+          fi
+          git commit -m "Market lines refresh $(date +%Y%m%d)"
+          attempt=1
+          while [ $attempt -le 3 ]; do
+            if git push origin main; then
+              echo "pushed market-lines refresh"
+              break
+            fi
+            if [ $attempt -eq 3 ]; then
+              echo "git push failed after 3 attempts"
+              exit 1
+            fi
+            echo "push attempt $attempt failed, pulling with rebase and retrying"
+            git pull --rebase --autostash origin main || exit 1
+            sleep 10
+            attempt=$((attempt + 1))
+          done

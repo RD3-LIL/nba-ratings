@@ -94,7 +94,8 @@ Ratings (added Nov 10, 2026, KenPom-style, from the same box scores):
   who rebounds and a guard who does not. The scoring center is
   the season league ORtg, not 100, so the two scales are never
   mixed: player ORtg lives on the player-possession scale
-  (league 100.25), team efficiency lives on the team scale
+  (league 100.18 on the Nov 22 run, computed from this season,
+  never a fixed 100.25), team efficiency lives on the team scale
   (league 111.08), and v1.2 only ever subtracts a player-scale
   average from a player-scale ORtg. Rough scale in v1.2: a star
   is about +3 to +7, an average rotation player about 0, below
@@ -102,7 +103,33 @@ Ratings (added Nov 10, 2026, KenPom-style, from the same box scores):
   Nov 20 run. The old values are kept in parallel as rpr_v1
   and rpr_v1_1, and ratings.rpr IS v1.2. RPR_value = RPR v1.2
   * GP / 82 is reported separately ("how much value delivered
-  so far") and is never baked into the rating. TS% and 3P% are also shrunk
+  so far") and is never baked into the rating.
+
+  RPR v1.3 (Nov 23, 2026; fresh-eyes audit fix): v1.2 with
+  defense half-weighted (0.5, not 1.0), counting terms shrunk
+  by total minutes (MIN / (MIN + 150)), a floor of GP 5 and
+  50 total minutes in the rating itself, and OppAdj K = 150
+  not 500. On the Nov 22 data (248 games, 476 players) this
+  moves Wembanyama 7.76 to 5.23 with defense 27% of his RPR
+  (was 46%), Dyson Daniels out of the top 10 to #22, Curry
+  to #4, Shai 1.43 to 1.49, Durant 0.18 to 0.56, and floors
+  Anthony Edwards (4 GP) and the 1-2 minute players, who now
+  have no RPR instead of a per-36 extrapolation. Trae Young
+  stays near 0 (-0.12): his playmaking (+1.67) is offset by
+  genuinely poor scoring efficiency (ORtg_adj 95.4), which
+  is the honest reading, not a bug. v1.2's split-half r was
+  0.625, below v1.1's 0.691, while its team aggregation was
+  0.729 vs 0.67: v1.2 was more honest at team level and less
+  stable player to player, and the site now says so instead
+  of calling v1.2 an unqualified improvement. The v1.2 and v1.3
+  split-half and team aggregation numbers are published in
+  data/validation.json by validate_rpr_v11.py, which computes
+  both versions the same way this file does. The scoring center is
+  the current season league ORtg (100.18 on the Nov 22 run,
+  not the stale 100.25 quoted in older text). ratings.rpr
+  IS v1.2; rpr_v13 is kept in parallel. Headline reverted to
+  v1.2 on 28 Nov 2026 (defense full-weighted again, per Ron's
+  26 Nov decision); v1.3 stays computed in parallel. TS% and 3P% are also shrunk
   toward league rates for display (TS% m = 170 scoring attempts,
   3P% m = 750 attempts): ts_pct_shrunk, fg3_pct_shrunk. The 3P%
   shrinkage is very strong early in the season (a player on
@@ -149,13 +176,32 @@ STAT_NAMES = ["MIN", "PTS", "FG", "3PT", "FT", "REB", "AST", "TO",
               "STL", "BLK", "OREB", "DREB", "PF", "+/-"]  # NBA adds +/-; ignored, indexed by name
 
 # RPR v1.1 shrinkage constants (see module docstring for how they
-# were chosen). K_ORtg = 200 possessions used; K_OPP_ADJ = 500
-# possessions faced; TS% m = 170 scoring attempts; 3P% m = 750
-# attempts (reliability 0.7, report section 2.0).
+# were chosen). K_ORtg = 200 possessions used; TS% m = 170 scoring
+# attempts; 3P% m = 750 attempts (reliability 0.7, report section 2.0).
+# RPR v1.3 (Nov 23, 2026; fresh-eyes audit fix): K_OPP_ADJ is 150,
+# not 500. K = 500 was calibrated for a full season, but in
+# November a player has faced only about 100-230 possessions, so
+# the adjustment was crushed to mean |OppAdj| 0.11, a decoration.
+# K = 150 is the November recalibration; re-check it at mid-season
+# when possessions faced pass 500. The defense term is also
+# half-weighted (0.5, not 1.0) in v1.3: STL+BLK is the noisiest
+# counting term, steals reward gambling and blocks are only a
+# rim-protection proxy, and at full weight it was 46% of
+# Wembanyama's RPR and put Dyson Daniels 9th on steals alone.
+# Counting terms are shrunk by total minutes,
+# shrink = MIN / (MIN + 150), so a 2-minute cameo contributes
+# almost nothing. RPR itself has a floor: GP < 5 or MIN < 50
+# gives no RPR at all (None, not 0), so Lawson Lovering's
+# 1 block in 2 minutes no longer ranks #108.
 RPR_V11_K_ORTG = 200.0
-RPR_V11_K_OPP_ADJ = 500.0
+RPR_V13_K_OPP_ADJ = 150.0
+RPR_V11_K_OPP_ADJ = RPR_V13_K_OPP_ADJ  # old name, same value now
 RPR_V11_M_TS = 170.0
 RPR_V11_M_FG3 = 750.0
+RPR_V13_DEF_WEIGHT = 0.5
+RPR_V13_COUNT_SHRINK_MIN = 150.0
+RPR_MIN_GP = 5
+RPR_MIN_MIN = 50
 
 # Totals fields, in the order they are stored on a profile.
 TOTAL_FIELDS = ["gp", "gs", "min", "pts", "fgm", "fga", "fg3m", "fg3a",
@@ -235,13 +281,22 @@ def compute_rpr(ortg, poss_used_per_game, per_game):
         + 0.5 * (AST - TO) per game
         + (STL + BLK) per game
         + 0.25 * REB per game
-    Baseline ORtg 100 is about average. None when ORtg is None.
+    Baseline ORtg 100 is about average. None when ORtg is None,
+    except for a player who used zero possessions per game:
+    then the scoring term is exactly 0 whatever ORtg would be,
+    so the rating is just the counting terms (Nov 22, 2026 fix
+    for the six 1-2 minute, 0-point players whose RPR showed
+    as "-" because ORtg is undefined with no possessions used).
     This is NOT KenPom's kPOY; that formula is proprietary.
     v1 passes the raw ORtg; v1.1 passes ORtg_adj (shrunk and
     opponent-adjusted). The formula itself is unchanged.
     """
     if ortg is None:
-        return None
+        if poss_used_per_game:
+            return None
+        return (0.5 * (per_game["ast"] - per_game["to"])
+                + (per_game["stl"] + per_game["blk"])
+                + 0.25 * per_game["reb"])
     return ((ortg - 100) * poss_used_per_game / 100
             + 0.5 * (per_game["ast"] - per_game["to"])
             + (per_game["stl"] + per_game["blk"])
@@ -262,20 +317,70 @@ def compute_rpr_v12(ortg_adj, league_ortg, poss_used_per_game,
     Returns (rpr, components dict) or (None, None) when ORtg is
     None. The weights (0.5, 1, 0.25) are unchanged from v1: the
     fix is centering, not re-weighting, so no weight was fitted
-    to make the leaderboard look right.
+    to make the leaderboard look right. Exception (Nov 22, 2026):
+    a player who used zero possessions per game has scoring 0
+    exactly, so RPR is the centered counting terms alone and
+    ORtg itself stays None (no efficiency was observed, so none
+    is invented); that fixes the six 1-2 minute, 0-point players
+    whose RPR showed as "-".
     """
-    if ortg_adj is None:
+    if ortg_adj is None and poss_used_per_game:
         return None, None
     scale = mpg / 36.0 if mpg else 0.0
     components = {
-        "scoring": ((ortg_adj - league_ortg) * poss_used_per_game
-                    / 100.0),
+        "scoring": (((ortg_adj - league_ortg) * poss_used_per_game
+                     / 100.0) if ortg_adj is not None else 0.0),
         "playmaking": (0.5 * (per_36["ast"] - per_36["to"])
                        - centers["play_per36"]) * scale,
         "defense": ((per_36["stl"] + per_36["blk"])
                     - centers["defense_per36"]) * scale,
         "rebounding": (0.25 * per_36["reb"]
                        - centers["rebounding_per36"]) * scale,
+    }
+    return sum(components.values()), components
+
+
+def compute_rpr_v13(ortg_adj, league_ortg, poss_used_per_game,
+                    per_36, mpg, centers, total_min=0, gp=0):
+    """RPR v1.3 (Nov 23, 2026): v1.2 with three audit fixes.
+
+    1. Defense half-weighted: the defense term is
+       0.5 * ((STL36 + BLK36) - defense_center) * MPG / 36,
+       not full weight. STL+BLK is the noisiest counting term
+       and at full weight it dominated the rating.
+    2. Counting terms shrunk by minutes: playmaking, defense
+       and rebounding are each multiplied by
+       total_min / (total_min + 150), so a rate built on a
+       handful of minutes contributes almost nothing. Scoring
+       is not shrunk again here: it is already shrunk through
+       ORtg_adj (K = 200 possessions used).
+    3. Minutes floor in the rating itself: GP < 5 or total
+       minutes < 50 returns (None, None). No RPR is shown for
+       those players, instead of a per-36 extrapolation from
+       1-2 minutes. A player who used zero possessions per
+       game still gets scoring 0 and the (shrunk) counting
+       terms alone, as in v1.2, provided he clears the floor.
+    Returns (rpr, components dict) with components summing
+    exactly to rpr, or (None, None) under the floor / with no
+    ORtg and possessions used.
+    """
+    if gp < RPR_MIN_GP or total_min < RPR_MIN_MIN:
+        return None, None
+    if ortg_adj is None and poss_used_per_game:
+        return None, None
+    scale = mpg / 36.0 if mpg else 0.0
+    shrink = (total_min / (total_min + RPR_V13_COUNT_SHRINK_MIN)
+              if total_min else 0.0)
+    components = {
+        "scoring": (((ortg_adj - league_ortg) * poss_used_per_game
+                     / 100.0) if ortg_adj is not None else 0.0),
+        "playmaking": (0.5 * (per_36["ast"] - per_36["to"])
+                       - centers["play_per36"]) * scale * shrink,
+        "defense": (RPR_V13_DEF_WEIGHT
+                    * ((per_36["stl"] + per_36["blk"])
+                       - centers["defense_per36"])) * scale * shrink,
+        "rebounding": (0.25 * per_36["reb"]
+                       - centers["rebounding_per36"]) * scale * shrink,
     }
     return sum(components.values()), components
 
@@ -702,9 +807,10 @@ def aggregate_players(data_dir=DATA, season_filter=None):
             rpr_v1 = compute_rpr(ortg, poss_used_pg, profile["per_game"])
             rpr_v11 = compute_rpr(ortg_adj, poss_used_pg,
                                   profile["per_game"])
-            # RPR v1.2: same scoring input (ORtg_adj), counting
-            # terms centered on the league per-36 centers, so an
-            # average player scores about 0. ratings.rpr IS v1.2.
+            # RPR v1.3 kept in parallel for comparison; ratings.rpr
+            # IS v1.2 (headline since 28 Nov 2026): same scoring input (ORtg_adj),
+            # counting terms centered on the league per-36 centers,
+            # defense full-weighted, no minutes shrink, no minutes floor.
             _centers = league_centers.get(
                 season, {"play_per36": 0.0, "defense_per36": 0.0,
                          "rebounding_per36": 0.0})
@@ -712,6 +818,10 @@ def aggregate_players(data_dir=DATA, season_filter=None):
                 ortg_adj, prior["ortg"], poss_used_pg,
                 profile["per_36"], profile["per_game"]["min"],
                 _centers)
+            rpr_v13, rpr_comp_v13 = compute_rpr_v13(
+                ortg_adj, prior["ortg"], poss_used_pg,
+                profile["per_36"], profile["per_game"]["min"],
+                _centers, total_min=totals["min"], gp=totals["gp"])
             # Shrunk shooting percentages for display (TS% shrunk
             # in points-per-scoring-attempt space, m = 170
             # attempts; 3P% m = 750 attempts, report section 2.0).
@@ -733,14 +843,16 @@ def aggregate_players(data_dir=DATA, season_filter=None):
                 "poss_pct": compute_usage(totals, team),
                 "min_pct": (100 * totals["min"] / (team_games * 48)
                             if team_games else None),
-                # ratings.rpr IS RPR v1.2; rpr_v1 and rpr_v1_1 are
-                # the old values kept in parallel so regressions
-                # are visible.
+                # ratings.rpr IS RPR v1.2; rpr_v13, rpr_v1 and
+                # rpr_v1_1 are the old values kept in parallel so
+                # regressions are visible.
                 "rpr": rpr_v12,
+                "rpr_v13": rpr_v13,
                 "rpr_v12": rpr_v12,
                 "rpr_v1": rpr_v1,
                 "rpr_v11": rpr_v11,
                 "rpr_v1_1": rpr_v11,
+                "rpr_components_v13": rpr_comp_v13,
                 "rpr_components_v12": rpr_comp_v12,
                 "league_ortg": prior["ortg"],
                 "rpr_centers_per36": _centers,
@@ -773,19 +885,25 @@ def write_players_json(season, profiles, games_included, out_path):
             "NBA season); they are None / False when rosters have "
             "not been pulled or the player is on no current roster. "
             "Percentages are null when the denominator is "
-            "zero. DNP players are excluded. ratings.ortg is a "
+            "zero. DNP players are excluded. A player who used "
+            "zero possessions has no "
+            "ORtg, but does have an RPR: scoring 0, counting terms "
+            "only. RPR v1.2 has no minutes floor. ratings.ortg is a "
             "simplified ORtg (points per 100 possessions used, no "
             "assist credit), an approximation of KenPom's full Dean "
-            "Oliver formula. ratings.rpr IS RPR v1.2 (Nov 20, 2026): "
+            "Oliver formula. ratings.rpr IS RPR v1.2 (headline since "
+            "28 Nov 2026): "
             "ORtg shrunk toward the league-average ORtg (K = 200 "
             "possessions used; prior is this season's league average, "
             "no prior season exists in this project) and adjusted "
             "for the defences faced (OppAdj, shrunk toward 0 with "
-            "K = 500 possessions faced; see player_profiles.py "
-            "docstring), with the counting terms centered on the "
-            "league-average per-36 rates (rpr_centers_per36), so "
-            "an average player scores about 0. ratings.rpr_v1 and "
-            "ratings.rpr_v1_1 are the old uncentered values, kept "
+            "K = 150 possessions faced in November, re-check at "
+            "mid-season; see player_profiles.py docstring), with "
+            "the counting terms centered on the league-average "
+            "per-36 rates (rpr_centers_per36), defense full-weighted, "
+            "no minutes shrink and no minutes floor, so an average "
+            "player scores about 0. ratings.rpr_v13, ratings.rpr_v1 and "
+            "ratings.rpr_v1_1 are the old values, kept "
             "in parallel. ratings.rpr_value "
             "= RPR v1.2 * GP / 82 (value delivered so far, "
             "separate from the per-game rating). shooting.ts_pct_shrunk "
@@ -816,7 +934,7 @@ def write_players_csv(season, profiles, out_path):
               "ts_pct", "ts_pct_shrunk", "fg3_pct_shrunk",
               "ortg", "ortg_shrunk", "ortg_adj", "opp_adj",
               "poss_pct", "min_pct", "rpr", "rpr_v1", "rpr_v1_1",
-              "rpr_v12", "rpr_value",
+              "rpr_v12", "rpr_v13", "rpr_value",
               "experience_years", "is_rookie", "age", "height_in",
               "weight_lbs"]
     with open(out_path, "w", newline="") as handle:
@@ -904,6 +1022,10 @@ def write_players_csv(season, profiles, out_path):
                 "rpr_v12": (
                     round(profile["ratings"]["rpr_v12"], 2)
                     if profile["ratings"].get("rpr_v12") is not None
+                    else ""),
+                "rpr_v13": (
+                    round(profile["ratings"]["rpr_v13"], 2)
+                    if profile["ratings"].get("rpr_v13") is not None
                     else ""),
                 "rpr_value": (
                     round(profile["ratings"]["rpr_value"], 2)

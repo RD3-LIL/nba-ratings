@@ -1,0 +1,7 @@
+# Raw ESPN cache and parsed state: Actions cache only, never repo.
+# Cold bootstrap refetches the season (about 8 minutes) instead.
+data/raw/
+data/parsed/
+data/fetch_failures.jsonl
+__pycache__/
+*.pyc

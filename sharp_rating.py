@@ -21,8 +21,10 @@ Formula (points per game added by shooting, above league average):
 Floor: GP >= 5 and MPG >= 20. The RPR 40% minutes floor would
   exclude Curry (34.5% of team minutes, 10 GP, 26.5 MPG) even
   though he is the clear No. 1 here, so shooters use a games
-  plus minutes-per-game floor instead. 211 players qualify
-  through Nov 19.
+  plus minutes-per-game floor instead. The qualified count is
+  generated per run (211 on the Nov 19 run, 213 on Nov 22);
+  build_distributions.py reads it from the SHARP output, so
+  no count is hardcoded here.
 
 Also writes TS points added per game for context:
   ts_add = (TS% shrunk - league TS%) * 2 * scoring attempts per game

@@ -17,9 +17,24 @@ Takes data/players_2026_27_eval.json and produces, per player:
     availability with role (a star who missed games looked like
     a bench player under %Min gates). Players with GP under 8
     or under 150 total minutes are not tiered at all: they are
-    labelled "Insufficient minutes". The Overvalued guard is
-    checked after that gate, so a low-GP player can never be
-    labelled Overvalued.
+    labelled "Insufficient minutes". RPR here is v1.2 (headline
+    since 28 Nov 2026): same thresholds, defense full-weighted,
+    no minutes shrink, no minutes floor.
+    The "Inefficient high usage" guard (renamed Nov 23, 2026
+    from "Overvalued / avoid": the old name promised a contract
+    judgment the box-score rule cannot support, and it fired
+    before any positive tier, so Scottie Barnes and Franz
+    Wagner read as players to avoid on a positive RPR) is
+    checked AFTER the positive tiers, and only when RPR < 0:
+    a player with a positive RPR is never labelled inefficient,
+    however low his ORtg. It tests what the rule actually
+    tests: high usage with ORtg_full < 100, or RPR < -1.0 at
+    20%+ usage, or 4+ TO per 36 with AST/TO < 1.2, all with
+    a negative RPR. Early-season caveat: at about 15 games
+    these labels are noisy, and a famous name in a low tier
+    (LeBron as Elite role player, Harden as Rotation / depth
+    on the Nov 22 run) is an early-season sample, not a
+    career judgment; the board says so on the page itself.
   - Value signals: production per minute, efficiency at high usage,
     two-way signal, availability, shooting gravity, playmaking.
   - Value signals: production per minute, efficiency at high usage,
@@ -178,11 +193,14 @@ def archetypes(e):
 def tier(e):
     """Acquisition tier, thresholds only, calibrated for RPR v1.2.
 
-    Checked in order. Two gates come first: a player with GP
-    under 8 or under 150 total minutes is not tiered at all
-    ("Insufficient minutes"), and only then does the Overvalued
-    guard fire, so a small-sample hot or cold stretch can never
-    land a player in Overvalued / avoid. Role is judged by MPG
+    Checked in order. Gate 1: a player with GP under 8 or under
+    150 total minutes is not tiered at all ("Insufficient
+    minutes"), so a small-sample hot or cold stretch can never
+    land a player in a tier. Then the positive tiers, then the
+    inefficient guard, then Rotation / depth. The guard used to
+    fire before the positive tiers, so a positive-RPR player
+    could be labelled Overvalued / avoid; it now fires only
+    after them and only when RPR < 0. Role is judged by MPG
     when the player plays, not by %Min: %Min conflates
     availability with role, so a star who missed games (Curry,
     34.5% Min at 26.5 MPG) was labelled buy-low under the old
@@ -190,11 +208,13 @@ def tier(e):
     Thresholds are set from the v1.2 distribution, not fitted
     to individual names: Franchise RPR >= 3.5 is about the top
     1% of qualified players, All-Star >= 2.5 about the top 5%.
+    RPR here is v1.2, same thresholds.
     """
     rpr = e["rpr"]
     if rpr is None:
         return ("Insufficient minutes",
-                "no RPR: no possessions used")
+                "no RPR: ORtg could not be computed, or no "
+                "possessions used")
     ortg = e["ortg_full"]
     if ortg is None:
         ortg = e["ortg_simple"] or 0
@@ -205,17 +225,6 @@ def tier(e):
     if gp < 8 or (e["min_total"] or 0) < 150:
         return ("Insufficient minutes",
                 "GP < 8 or under 150 total minutes")
-    # Overvalued / avoid: clearly inefficient high usage, or heavy
-    # turnovers with no playmaking return. The RPR bar is -1.0,
-    # not 0: in v1.2 about half the league is negative, so RPR < 0
-    # alone is average, not overvalued. The bar is ORtg_full < 100,
-    # not < 105: a star at 101-104 on huge usage is having an
-    # inefficient stretch, not an empty-calorie season.
-    if (poss >= 25 and ortg < 100) or (poss >= 20 and rpr < -1.0) \
-            or ((e["to36"] >= 4) and (e["ast_to"] or 0) < 1.2):
-        return ("Overvalued / avoid",
-                "high usage with ORtg_full < 100, or RPR < -1.0 at "
-                "20%+ usage, or 4+ TO per 36 with AST/TO < 1.2")
     if rpr >= 3.5 and ortg >= 108 and mpg >= 25 and gp >= 10:
         return ("Franchise cornerstone",
                 "RPR >= 3.5, ORtg_full >= 108, MPG >= 25, GP >= 10")
@@ -234,6 +243,24 @@ def tier(e):
     if 0.5 <= rpr < 1.5 and mpg >= 20:
         return ("Elite role player",
                 "RPR 0.5-1.5, MPG >= 20")
+    # Inefficient high usage (was "Overvalued / avoid"): clearly
+    # inefficient high usage, or heavy turnovers with no
+    # playmaking return, and only when RPR < 0, so a positive-RPR
+    # player is never labelled inefficient. The RPR bar is -1.0
+    # for the second clause, not 0: in v1.2 about half the league
+    # is negative, so RPR < 0 alone is average, not inefficient.
+    # The bar is ORtg_full < 100, not < 105: a star at 101-104
+    # on huge usage is having an inefficient stretch, not an
+    # empty-calorie season. The name says what the rule tests:
+    # efficiency at usage, not contract value, which this
+    # box-score rule cannot judge.
+    if rpr < 0 and ((poss >= 25 and ortg < 100)
+                    or (poss >= 20 and rpr < -1.0)
+                    or ((e["to36"] >= 4) and (e["ast_to"] or 0) < 1.2)):
+        return ("Inefficient high usage",
+                "RPR < 0 and (high usage with ORtg_full < 100, or "
+                "RPR < -1.0 at 20%+ usage, or 4+ TO per 36 with "
+                "AST/TO < 1.2)")
     return ("Rotation / depth",
             "does not meet any tier above")
 
@@ -383,25 +410,34 @@ def main():
            "player_count": len(board),
            "notes": ("GM board v1, box-score only. Tiers and archetypes "
                      "are threshold rules in gm_board.py, never "
-                     "reputation. RPR here is RPR v1.2 (Nov 20, 2026): "
+                     "reputation. RPR here is RPR v1.2 (headline since "
+                     "28 Nov 2026): "
                      "ORtg shrunk toward the league average (K = 200 "
-                     "possessions used) and opponent-adjusted, with "
-                     "the counting terms centered on the league-"
-                     "average per-36 rates, so an average player "
-                     "scores about 0. The tier thresholds were "
-                     "recalibrated for v1.2's centered scale (see "
-                     "gm_board.py tier()): Franchise RPR >= 3.5, "
-                     "All-Star >= 2.5, High-value starter >= 1.5. "
-                     "Players with GP < 8 or under 150 total minutes "
-                     "are labelled Insufficient minutes and are not "
-                     "tiered; the Overvalued guard fires only after "
-                     "that gate. Age, height (inches) and weight "
-                     "(lbs) come from the ESPN roster pull. "
-                     "No contracts or salaries: contracts are not free "
-                     "anywhere. No tracking or on/off data."),
+                     "possessions used) and opponent-adjusted "
+                     "(OppAdj K = 150 in November), with the counting "
+                     "terms centered on the league-average per-36 "
+                     "rates, defense full-weighted, no minutes shrink "
+                     "and no minutes floor, so an average player scores about "
+                     "0. The tier thresholds were recalibrated for "
+                     "v1.2's centered scale (see gm_board.py tier()): "
+                     "Franchise RPR >= 3.5, All-Star >= 2.5, "
+                     "High-value starter >= 1.5. Players with GP < 8 "
+                     "or under 150 total minutes are labelled "
+                     "Insufficient minutes and are not tiered; the "
+                     "Inefficient high usage guard fires only after "
+                     "the positive tiers and only when RPR < 0, so a "
+                     "positive-RPR player is never labelled "
+                     "inefficient. Early-season caveat: at about 15 "
+                     "games per team these labels are noisy, and a "
+                     "famous name in a low tier is an early-season "
+                     "sample, not a career judgment. Age, height "
+                     "(inches) and weight (lbs) come from the ESPN "
+                     "roster pull. No contracts or salaries: "
+                     "contracts are not free anywhere. No tracking "
+                     "or on/off data."),
            "tiers": ["Franchise cornerstone", "All-Star level",
                      "High-value starter", "Undervalued / buy-low",
-                     "Elite role player", "Overvalued / avoid",
+                     "Elite role player", "Inefficient high usage",
                      "Rotation / depth", "Insufficient minutes"],
            "players": board}
     (DATA / "gm_board_2026_27.json").write_text(json.dumps(out))
