@@ -1,0 +1,25 @@
+{
+  "summary": {
+    "n_scored": 0,
+    "n_predicted": 28,
+    "ats": {
+      "w": 0,
+      "l": 0,
+      "push": 0,
+      "pct": null
+    },
+    "ou": {
+      "w": 0,
+      "l": 0,
+      "push": 0,
+      "pct": null
+    },
+    "ats_excluded_no_market": 0,
+    "ou_excluded_no_market": 0,
+    "straight_up_acc": null,
+    "margin_mae": null,
+    "total_mae": null,
+    "note": "Forward tracking from launch, first snapshot wins. No proven betting edge; judge only on a few hundred scored games."
+  },
+  "rows": []
+}
