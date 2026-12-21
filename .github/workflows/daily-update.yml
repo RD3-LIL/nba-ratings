@@ -1,0 +1,131 @@
+# Daily update for NBA Ratings (NBA RonPom clone).
+#
+# Prepared Dec 21, 2026, Phase 5. NOT live yet: repo is private
+# and Ron builds locally first. When Ron flips public, he pastes
+# this whole file by hand in the GitHub web UI at path
+# .github/workflows/daily-update.yml (the Muse GitHub connector
+# cannot push anything under .github/, it returns 403). Full
+# hand steps: prepared/CRON_SETUP.md.
+#
+# What it does: fetch the last 3 days of 2026-27 games from ESPN,
+# rebuild ratings, players, predictions, history, live and the
+# whole site, validate, and push the generated files to main
+# with plain git in ONE commit (daily_update.sh --push-git).
+# First run of this workflow is also the cheap way to land the
+# full local rebuild: it replaces 17 batched approval-tap pushes
+# with one Actions commit.
+#
+# Validator gate: daily_update.sh runs validate_rpr_v11.py and
+# predict.py --check before any commit. A failed gate fails this
+# job visibly and nothing is pushed. A shrunken games file (cold
+# cache without bootstrap) also stops the run before rebuild.
+#
+# STATE: the pipeline needs local state that is NOT in the repo:
+#   data/raw/     ESPN scoreboards, summaries (about 215 MB),
+#                 rosters, salary HTML. Player profiles read
+#                 every summary each run.
+#   data/parsed/  per-date parsed games; fetch_nba.py rebuilds
+#                 the games file from these, so without them a
+#                 3-day fetch would shrink the season. The
+#                 shrink guard in daily_update.sh catches that.
+#   data/fetch_state.json  done_dates checkpoint.
+# That state lives in an actions/cache entry (key nba-state-v1,
+# suffixed with the run id so each run saves a fresh copy).
+# COLD cache (first run): bootstrap fetches the full season
+# Oct 20, 2026 through today, about 415 summaries at polite
+# pacing, roughly 8 minutes, then saves state before the daily
+# step so a daily failure never loses the bootstrap. Bootstrap
+# deletes data/fetch_state.json first: the repo copy marks every
+# date done, and fetch_nba.py skips done dates, so keeping it
+# would skip the whole season and leave parsed/ empty.
+#
+# No secrets in this job: ESPN and Basketball-Reference are
+# public. Provider keys live only in betting-data.yml.
+name: Daily update
+
+on:
+  # Scheduling: cron-job.org triggers this at 6:30 AM
+  # America/Chicago via the workflow_dispatch API. No GitHub
+  # schedule block on purpose: GitHub's scheduler duplicated and
+  # delayed RonPom runs, cron-job.org is the sole scheduler.
+  # Manual runs from the Actions tab still work.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with Betting data and Market lines: all three push to
+  # main, so GitHub queues them instead of racing. A queued run
+  # waits, it is never cancelled.
+  group: nba-push
+  cancel-in-progress: false
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore pipeline state
+        id: state-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/raw
+            data/parsed
+            data/fetch_state.json
+          # Run id makes each save unique (cache entries are
+          # immutable); restore-keys falls back to newest older.
+          key: nba-state-v1-${{ github.run_id }}
+          restore-keys: |
+            nba-state-v1-
+
+      - name: Bootstrap full-season fetch (cold cache only)
+        # cache-matched-key is empty only when nothing restored:
+        # that is the real cold-cache signal.
+        if: steps.state-cache.outputs.cache-matched-key == ''
+        run: |
+          set -euo pipefail
+          export TZ=America/Chicago
+          echo "Cold cache: fetching full 2026-27 season from ESPN (about 8 minutes)."
+          rm -f data/fetch_state.json
+          python3 fetch_nba.py --season 2026-27 --start 20261020 --end "$(date +%Y%m%d)"
+          python3 fetch_rosters.py
+          python3 fetch_salaries.py || echo "salary fetch failed, continuing (display only)"
+
+      - name: Save pipeline state after bootstrap
+        # Save before the daily step: a daily failure then costs
+        # a cheap 3-day refetch, not another full bootstrap.
+        if: steps.state-cache.outputs.cache-matched-key == ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw
+            data/parsed
+            data/fetch_state.json
+          key: nba-state-v1-${{ github.run_id }}-bootstrap
+
+      - name: Daily fetch, rebuild, validate and push
+        # bash, not ./ : the exec bit can be lost in git.
+        # --push-git commits the manifest in one commit, or
+        # no-ops cleanly when nothing changed.
+        run: bash daily_update.sh --push-git
+
+      - name: Save pipeline state
+        # Only on success: a failed run must not save half-updated
+        # state for the next run to restore.
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/raw
+            data/parsed
+            data/fetch_state.json
+          key: nba-state-v1-${{ github.run_id }}
