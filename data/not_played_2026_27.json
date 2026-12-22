@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "games_included": 425,
-  "player_count": 36,
+  "games_included": 435,
+  "player_count": 35,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
     {
@@ -297,21 +297,6 @@
       "position": "C",
       "jersey": "50",
       "age": 25,
-      "experience_years": 2,
-      "is_rookie": false,
-      "status": "DNP",
-      "injury_date": null,
-      "boxscore_appearances": 2,
-      "dnp_appearances": 2
-    },
-    {
-      "athlete_id": "4697268",
-      "name": "Kam Jones",
-      "team": "Milwaukee Bucks",
-      "team_id": "15",
-      "position": "G",
-      "jersey": "19",
-      "age": 24,
       "experience_years": 2,
       "is_rookie": false,
       "status": "DNP",
