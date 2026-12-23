@@ -1,26 +1,26 @@
 {
   "method": "Walk-forward: refit before each date once 100 games are in, predict that date, score vs stored ESPN pickcenter lines.",
-  "n_games": 328,
+  "n_games": 331,
   "first_date": "20261104",
-  "last_date": "20261221",
-  "straight_up_acc": 0.625,
-  "margin_mae": 10.867997465904585,
-  "market_margin_mae": 10.643292682926829,
-  "margin_bias": -0.5055669327608201,
-  "total_mae": 14.499754798372368,
-  "market_total_mae": 13.643292682926829,
-  "total_bias": 1.7332446402289368,
+  "last_date": "20261222",
+  "straight_up_acc": 0.6253776435045317,
+  "margin_mae": 10.85066730077598,
+  "market_margin_mae": 10.617824773413897,
+  "margin_bias": -0.477898541951113,
+  "total_mae": 14.55037566656265,
+  "market_total_mae": 13.69939577039275,
+  "total_bias": 1.6303925781787827,
   "ats_all": {
     "w": 177,
-    "l": 151,
+    "l": 154,
     "push": 0,
-    "pct": 0.5396341463414634
+    "pct": 0.5347432024169184
   },
   "ats_edge2": {
     "w": 104,
-    "l": 95,
+    "l": 96,
     "push": 0,
-    "pct": 0.5226130653266332
+    "pct": 0.52
   },
   "ats_edge4": {
     "w": 54,
@@ -29,16 +29,16 @@
     "pct": 0.5346534653465347
   },
   "ou_all": {
-    "w": 151,
-    "l": 177,
+    "w": 153,
+    "l": 178,
     "push": 0,
-    "pct": 0.4603658536585366
+    "pct": 0.4622356495468278
   },
   "ou_gap3": {
-    "w": 95,
-    "l": 113,
+    "w": 96,
+    "l": 114,
     "push": 0,
-    "pct": 0.4567307692307692
+    "pct": 0.45714285714285713
   },
   "ou_gap6": {
     "w": 35,
@@ -46,8 +46,8 @@
     "push": 0,
     "pct": 0.44871794871794873
   },
-  "logistic_a": -0.027331639400423765,
-  "logistic_b": 0.11758050477603886,
-  "brier": 0.22037171918222906,
+  "logistic_a": -0.031735067521424,
+  "logistic_b": 0.11754617000622113,
+  "brier": 0.22063256420153846,
   "note": "No proven betting edge. Sample is below the RonPom bar (100-game hint, then 500 games at p below 0.01) and the market margin MAE is lower than the model margin MAE."
 }

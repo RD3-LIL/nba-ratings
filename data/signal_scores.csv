@@ -9,3 +9,6 @@ game_date,event_id,home,away,phase,grab_at,spread_bets_home,spread_money_home,to
 20261221,401910166,San Antonio Spurs,Milwaukee Bucks,forward,2026-12-21T2330Z,58.0,48.0,39.0,35.0,223.5,-15.5,1,,,1,,0,1,,,1,,0
 20261221,401910167,Los Angeles Lakers,Indiana Pacers,forward,2026-12-21T2330Z,66.0,61.0,61.0,66.0,229.5,-9.5,,,,,,,,,,,,
 20261221,401910168,LA Clippers,Denver Nuggets,forward,2026-12-21T2330Z,37.0,32.0,61.0,73.0,231.5,10.5,,0,,,,,,0,,,,
+20261222,401910169,Washington Wizards,Toronto Raptors,forward,2026-12-22T2330Z,52.0,52.0,48.0,63.0,221.5,-1.5,,0,,,,,,1,,,,
+20261222,401910170,Oklahoma City Thunder,Detroit Pistons,forward,2026-12-22T2330Z,67.0,59.0,58.0,62.0,218.5,-2.5,,,,,,0,,,,,,0
+20261222,401910171,Golden State Warriors,Dallas Mavericks,forward,2026-12-22T2330Z,52.0,54.0,48.0,59.0,221.5,-3.5,,1,,,,0,,1,,,,0

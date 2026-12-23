@@ -1,24 +1,24 @@
 {
   "summary": {
-    "n_scored": 10,
-    "n_predicted": 28,
+    "n_scored": 13,
+    "n_predicted": 33,
     "ats": {
-      "w": 6,
-      "l": 4,
-      "push": 0,
-      "pct": 0.6
-    },
-    "ou": {
-      "w": 5,
+      "w": 8,
       "l": 5,
       "push": 0,
-      "pct": 0.5
+      "pct": 0.6153846153846154
+    },
+    "ou": {
+      "w": 6,
+      "l": 7,
+      "push": 0,
+      "pct": 0.46153846153846156
     },
     "ats_excluded_no_market": 0,
     "ou_excluded_no_market": 0,
-    "straight_up_acc": 0.6,
-    "margin_mae": 12.7105,
-    "total_mae": 15.917999999999996,
+    "straight_up_acc": 0.6153846153846154,
+    "margin_mae": 11.89276923076923,
+    "total_mae": 16.959999999999994,
     "note": "Forward tracking from launch, first snapshot wins. No proven betting edge; judge only on a few hundred scored games."
   },
   "rows": [
@@ -241,6 +241,72 @@
       "ou": "W",
       "straight_up": true,
       "scored_at": "2026-12-22T12:31:04.459582+00:00"
+    },
+    {
+      "event_id": "401910169",
+      "date": "20261222",
+      "home": "Washington Wizards",
+      "away": "Toronto Raptors",
+      "model_label": "Raptors by 3.1",
+      "margin": -3.135,
+      "total": 226.91,
+      "market_spread": -1.5,
+      "market_total": 221.5,
+      "snapshot_at": "2026-12-21T17:59:48.198768+00:00",
+      "market_first_seen_at": "2026-12-22T12:00:37.366735+00:00",
+      "model_version": "nba-v1-hc0.61-a-0.0502-b0.1156-totalmeanadjT",
+      "home_score": 109,
+      "away_score": 102,
+      "actual_margin": 7,
+      "actual_total": 211,
+      "ats": "L",
+      "ou": "L",
+      "straight_up": false,
+      "scored_at": "2026-12-23T12:31:10.388426+00:00"
+    },
+    {
+      "event_id": "401910170",
+      "date": "20261222",
+      "home": "Oklahoma City Thunder",
+      "away": "Detroit Pistons",
+      "model_label": "Pistons by 1.2",
+      "margin": -1.226,
+      "total": 219.09,
+      "market_spread": -2.5,
+      "market_total": 218.5,
+      "snapshot_at": "2026-12-21T17:59:48.198768+00:00",
+      "market_first_seen_at": "2026-12-22T12:00:37.366735+00:00",
+      "model_version": "nba-v1-hc0.61-a-0.0502-b0.1156-totalmeanadjT",
+      "home_score": 117,
+      "away_score": 127,
+      "actual_margin": -10,
+      "actual_total": 244,
+      "ats": "W",
+      "ou": "W",
+      "straight_up": true,
+      "scored_at": "2026-12-23T12:31:10.388442+00:00"
+    },
+    {
+      "event_id": "401910171",
+      "date": "20261222",
+      "home": "Golden State Warriors",
+      "away": "Dallas Mavericks",
+      "model_label": "Mavericks by 1.4",
+      "margin": -1.408,
+      "total": 225.52,
+      "market_spread": -3.5,
+      "market_total": 227.5,
+      "snapshot_at": "2026-12-21T17:59:48.198768+00:00",
+      "market_first_seen_at": "2026-12-22T12:00:37.366735+00:00",
+      "model_version": "nba-v1-hc0.61-a-0.0502-b0.1156-totalmeanadjT",
+      "home_score": 118,
+      "away_score": 128,
+      "actual_margin": -10,
+      "actual_total": 246,
+      "ats": "W",
+      "ou": "L",
+      "straight_up": true,
+      "scored_at": "2026-12-23T12:31:10.388450+00:00"
     }
   ]
 }

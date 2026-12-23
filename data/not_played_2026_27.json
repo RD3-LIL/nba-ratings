@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "games_included": 435,
+  "games_included": 438,
   "player_count": 35,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
@@ -496,8 +496,8 @@
       "is_rookie": false,
       "status": "DNP",
       "injury_date": null,
-      "boxscore_appearances": 1,
-      "dnp_appearances": 1
+      "boxscore_appearances": 2,
+      "dnp_appearances": 2
     },
     {
       "athlete_id": "4606840",
