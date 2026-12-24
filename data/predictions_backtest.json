@@ -1,53 +1,53 @@
 {
   "method": "Walk-forward: refit before each date once 100 games are in, predict that date, score vs stored ESPN pickcenter lines.",
-  "n_games": 331,
+  "n_games": 346,
   "first_date": "20261104",
-  "last_date": "20261222",
-  "straight_up_acc": 0.6253776435045317,
-  "margin_mae": 10.85066730077598,
-  "market_margin_mae": 10.617824773413897,
-  "margin_bias": -0.477898541951113,
-  "total_mae": 14.55037566656265,
-  "market_total_mae": 13.69939577039275,
-  "total_bias": 1.6303925781787827,
+  "last_date": "20261223",
+  "straight_up_acc": 0.6213872832369942,
+  "margin_mae": 11.111485047002443,
+  "market_margin_mae": 10.893063583815028,
+  "margin_bias": -0.2024683861884389,
+  "total_mae": 14.664608687298651,
+  "market_total_mae": 13.835260115606937,
+  "total_bias": 1.6160207768181638,
   "ats_all": {
-    "w": 177,
-    "l": 154,
+    "w": 186,
+    "l": 160,
     "push": 0,
-    "pct": 0.5347432024169184
+    "pct": 0.5375722543352601
   },
   "ats_edge2": {
-    "w": 104,
-    "l": 96,
+    "w": 109,
+    "l": 100,
     "push": 0,
-    "pct": 0.52
+    "pct": 0.5215311004784688
   },
   "ats_edge4": {
-    "w": 54,
-    "l": 47,
+    "w": 55,
+    "l": 49,
     "push": 0,
-    "pct": 0.5346534653465347
+    "pct": 0.5288461538461539
   },
   "ou_all": {
-    "w": 153,
-    "l": 178,
+    "w": 160,
+    "l": 186,
     "push": 0,
-    "pct": 0.4622356495468278
+    "pct": 0.4624277456647399
   },
   "ou_gap3": {
-    "w": 96,
-    "l": 114,
+    "w": 100,
+    "l": 118,
     "push": 0,
-    "pct": 0.45714285714285713
+    "pct": 0.45871559633027525
   },
   "ou_gap6": {
-    "w": 35,
-    "l": 43,
+    "w": 36,
+    "l": 45,
     "push": 0,
-    "pct": 0.44871794871794873
+    "pct": 0.4444444444444444
   },
-  "logistic_a": -0.031735067521424,
-  "logistic_b": 0.11754617000622113,
-  "brier": 0.22063256420153846,
+  "logistic_a": -0.06976148737708113,
+  "logistic_b": 0.11774562125426687,
+  "brier": 0.22080865470757563,
   "note": "No proven betting edge. Sample is below the RonPom bar (100-game hint, then 500 games at p below 0.01) and the market margin MAE is lower than the model margin MAE."
 }

@@ -12,3 +12,18 @@ game_date,event_id,home,away,phase,grab_at,spread_bets_home,spread_money_home,to
 20261222,401910169,Washington Wizards,Toronto Raptors,forward,2026-12-22T2330Z,52.0,52.0,48.0,63.0,221.5,-1.5,,0,,,,,,1,,,,
 20261222,401910170,Oklahoma City Thunder,Detroit Pistons,forward,2026-12-22T2330Z,67.0,59.0,58.0,62.0,218.5,-2.5,,,,,,0,,,,,,0
 20261222,401910171,Golden State Warriors,Dallas Mavericks,forward,2026-12-22T2330Z,52.0,54.0,48.0,59.0,221.5,-3.5,,1,,,,0,,1,,,,0
+20261223,401910172,Atlanta Hawks,Detroit Pistons,forward,2026-12-23T1800Z,58.0,75.0,48.0,75.0,219.5,-1.5,1,1,,,1,1,0,0,,,0,0
+20261223,401910173,Orlando Magic,Charlotte Hornets,forward,2026-12-23T1800Z,48.0,46.0,66.0,79.0,206.5,-2.5,,1,,,,,,1,,,,
+20261223,401910174,Washington Wizards,Cleveland Cavaliers,forward,2026-12-23T1800Z,58.0,19.0,62.0,58.0,226.5,7.5,1,,,,,,0,,,,,
+20261223,401910175,Boston Celtics,Portland Trail Blazers,forward,2026-12-23T1800Z,62.0,58.0,54.0,58.0,216.5,-9.5,,,,,,,,,,,,
+20261223,401910176,Brooklyn Nets,San Antonio Spurs,forward,2026-12-23T1800Z,52.0,54.0,34.0,21.0,215.5,11.5,,1,,,,,,0,,,,
+20261223,401910177,Miami Heat,Chicago Bulls,forward,2026-12-23T1800Z,58.0,39.0,58.0,24.0,237.5,-8.5,1,0,,1,,,1,1,,1,,
+20261223,401910178,New York Knicks,Utah Jazz,forward,2026-12-23T1800Z,47.0,34.0,68.0,76.0,223.5,-8.5,1,,,1,1,1,1,,,1,1,1
+20261223,401910179,Philadelphia 76ers,Houston Rockets,forward,2026-12-23T1800Z,33.0,21.0,54.0,62.0,224.5,5.5,1,,,,,1,0,,,,,0
+20261223,401910180,Memphis Grizzlies,Toronto Raptors,forward,2026-12-23T1800Z,41.0,37.0,71.0,76.0,216.5,-7.5,,,0,,,0,,,0,,,1
+20261223,401910181,Milwaukee Bucks,Minnesota Timberwolves,forward,2026-12-23T1800Z,22.0,11.0,38.0,29.0,228.5,10.5,0,,,0,,,1,,,1,,
+20261223,401910182,New Orleans Pelicans,Oklahoma City Thunder,forward,2026-12-23T1800Z,42.0,74.0,58.0,81.0,226.5,-1.5,0,0,,,1,0,0,1,,,1,0
+20261223,401910183,Phoenix Suns,Indiana Pacers,forward,2026-12-23T1800Z,55.0,28.0,70.0,28.0,225.5,-2.5,1,1,1,1,,1,1,0,0,1,,1
+20261223,401910184,Los Angeles Lakers,Denver Nuggets,forward,2026-12-23T1800Z,56.0,63.0,29.0,44.0,233.5,-4.5,,1,1,,,,,1,1,,,
+20261223,401910185,Sacramento Kings,Dallas Mavericks,forward,2026-12-23T1800Z,44.0,37.0,72.0,70.0,226.5,5.5,,,0,,1,0,,,1,,1,0
+20261223,401910186,LA Clippers,Golden State Warriors,forward,2026-12-23T1800Z,52.0,80.0,55.0,70.0,228.5,5.5,1,0,,1,,0,1,0,,1,,0

@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "games_included": 438,
-  "player_count": 35,
+  "games_included": 453,
+  "player_count": 32,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
     {
@@ -185,36 +185,6 @@
       "dnp_appearances": 0
     },
     {
-      "athlete_id": "5105553",
-      "name": "Julian Phillips",
-      "team": "Houston Rockets",
-      "team_id": "10",
-      "position": "F",
-      "jersey": "3",
-      "age": 23,
-      "experience_years": 4,
-      "is_rookie": false,
-      "status": "Not in a box score yet",
-      "injury_date": null,
-      "boxscore_appearances": 0,
-      "dnp_appearances": 0
-    },
-    {
-      "athlete_id": "4683860",
-      "name": "Quadir Copeland",
-      "team": "Houston Rockets",
-      "team_id": "10",
-      "position": "G",
-      "jersey": "25",
-      "age": 23,
-      "experience_years": 0,
-      "is_rookie": true,
-      "status": "Not in a box score yet",
-      "injury_date": null,
-      "boxscore_appearances": 0,
-      "dnp_appearances": 0
-    },
-    {
       "athlete_id": "6580",
       "name": "Bradley Beal",
       "team": "LA Clippers",
@@ -301,8 +271,8 @@
       "is_rookie": false,
       "status": "DNP",
       "injury_date": null,
-      "boxscore_appearances": 2,
-      "dnp_appearances": 2
+      "boxscore_appearances": 3,
+      "dnp_appearances": 3
     },
     {
       "athlete_id": "3934673",
@@ -483,21 +453,6 @@
       "injury_date": "2026-12-20",
       "boxscore_appearances": 8,
       "dnp_appearances": 8
-    },
-    {
-      "athlete_id": "4279143",
-      "name": "Tyreke Key",
-      "team": "Toronto Raptors",
-      "team_id": "28",
-      "position": "G",
-      "jersey": "11",
-      "age": 28,
-      "experience_years": 2,
-      "is_rookie": false,
-      "status": "DNP",
-      "injury_date": null,
-      "boxscore_appearances": 2,
-      "dnp_appearances": 2
     },
     {
       "athlete_id": "4606840",
