@@ -27,3 +27,8 @@ game_date,event_id,home,away,phase,grab_at,spread_bets_home,spread_money_home,to
 20261223,401910184,Los Angeles Lakers,Denver Nuggets,forward,2026-12-23T1800Z,56.0,63.0,29.0,44.0,233.5,-4.5,,1,1,,,,,1,1,,,
 20261223,401910185,Sacramento Kings,Dallas Mavericks,forward,2026-12-23T1800Z,44.0,37.0,72.0,70.0,226.5,5.5,,,0,,1,0,,,1,,1,0
 20261223,401910186,LA Clippers,Golden State Warriors,forward,2026-12-23T1800Z,52.0,80.0,55.0,70.0,228.5,5.5,1,0,,1,,0,1,0,,1,,0
+20261225,401909097,New York Knicks,San Antonio Spurs,forward,2026-12-23T1800Z,32.0,15.0,42.0,28.0,214.5,3.5,0,1,,0,0,0,1,1,,1,1,1
+20261225,401909098,Boston Celtics,Miami Heat,forward,2026-12-23T1800Z,64.0,72.0,61.0,82.0,227.5,-6.5,,0,,,,,,0,,,,
+20261225,401909099,Los Angeles Lakers,Philadelphia 76ers,forward,2026-12-23T1800Z,59.0,43.0,75.0,75.0,227.5,-7.5,1,,0,1,,0,1,,0,1,,0
+20261225,401909100,Minnesota Timberwolves,Oklahoma City Thunder,forward,2026-12-23T1800Z,51.0,76.0,48.0,40.0,225.5,-3.5,0,,,0,,1,1,,,1,,0
+20261225,401909101,Golden State Warriors,Denver Nuggets,forward,2026-12-23T1800Z,48.0,43.0,62.0,70.0,235.5,1.5,,,,,1,1,,,,,0,0

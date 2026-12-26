@@ -1,26 +1,26 @@
 {
   "method": "Walk-forward: refit before each date once 100 games are in, predict that date, score vs stored ESPN pickcenter lines.",
-  "n_games": 346,
+  "n_games": 351,
   "first_date": "20261104",
-  "last_date": "20261223",
-  "straight_up_acc": 0.6213872832369942,
-  "margin_mae": 11.111485047002443,
-  "market_margin_mae": 10.893063583815028,
-  "margin_bias": -0.2024683861884389,
-  "total_mae": 14.664608687298651,
-  "market_total_mae": 13.835260115606937,
-  "total_bias": 1.6160207768181638,
+  "last_date": "20261225",
+  "straight_up_acc": 0.6210826210826211,
+  "margin_mae": 11.205282639866523,
+  "market_margin_mae": 10.97008547008547,
+  "margin_bias": -0.19585449708970334,
+  "total_mae": 14.591916415056302,
+  "market_total_mae": 13.821937321937321,
+  "total_bias": 1.7157022573670144,
   "ats_all": {
     "w": 186,
-    "l": 160,
+    "l": 165,
     "push": 0,
-    "pct": 0.5375722543352601
+    "pct": 0.5299145299145299
   },
   "ats_edge2": {
     "w": 109,
-    "l": 100,
+    "l": 102,
     "push": 0,
-    "pct": 0.5215311004784688
+    "pct": 0.5165876777251185
   },
   "ats_edge4": {
     "w": 55,
@@ -29,25 +29,25 @@
     "pct": 0.5288461538461539
   },
   "ou_all": {
-    "w": 160,
-    "l": 186,
+    "w": 164,
+    "l": 187,
     "push": 0,
-    "pct": 0.4624277456647399
+    "pct": 0.4672364672364672
   },
   "ou_gap3": {
-    "w": 100,
+    "w": 102,
     "l": 118,
     "push": 0,
-    "pct": 0.45871559633027525
+    "pct": 0.4636363636363636
   },
   "ou_gap6": {
-    "w": 36,
+    "w": 38,
     "l": 45,
     "push": 0,
-    "pct": 0.4444444444444444
+    "pct": 0.4578313253012048
   },
-  "logistic_a": -0.06976148737708113,
-  "logistic_b": 0.11774562125426687,
-  "brier": 0.22080865470757563,
+  "logistic_a": -0.09111535801446716,
+  "logistic_b": 0.11774043566186378,
+  "brier": 0.22098034718395776,
   "note": "No proven betting edge. Sample is below the RonPom bar (100-game hint, then 500 games at p below 0.01) and the market margin MAE is lower than the model margin MAE."
 }

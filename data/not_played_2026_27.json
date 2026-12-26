@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "games_included": 453,
-  "player_count": 32,
+  "games_included": 458,
+  "player_count": 31,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
     {
@@ -271,23 +271,8 @@
       "is_rookie": false,
       "status": "DNP",
       "injury_date": null,
-      "boxscore_appearances": 3,
-      "dnp_appearances": 3
-    },
-    {
-      "athlete_id": "3934673",
-      "name": "Donte DiVincenzo",
-      "team": "Minnesota Timberwolves",
-      "team_id": "16",
-      "position": "G",
-      "jersey": "0",
-      "age": 29,
-      "experience_years": 9,
-      "is_rookie": false,
-      "status": "Out",
-      "injury_date": "2026-12-20",
-      "boxscore_appearances": 0,
-      "dnp_appearances": 0
+      "boxscore_appearances": 4,
+      "dnp_appearances": 4
     },
     {
       "athlete_id": "5061603",

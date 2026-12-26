@@ -1,63 +1,63 @@
 {
   "version": "v1.2",
-  "n_split_half": 314,
-  "n_split_half_v13": 312,
+  "n_split_half": 315,
+  "n_split_half_v13": 313,
   "split_half_r": {
-    "v1": 0.597,
-    "v1.1": 0.742,
-    "v1.2": 0.65,
-    "v1.3": 0.567
+    "v1": 0.581,
+    "v1.1": 0.731,
+    "v1.2": 0.635,
+    "v1.3": 0.553
   },
   "mse_predict_own_2nd_half": {
-    "v1": 3.48,
-    "v1.1": 1.34,
-    "v1.2": 1.06,
-    "v1.3": 0.7
+    "v1": 3.59,
+    "v1.1": 1.39,
+    "v1.2": 1.11,
+    "v1.3": 0.72
   },
   "team_aggregation_r": {
-    "v1.2": 0.69,
+    "v1.2": 0.689,
     "v1.3": 0.67,
-    "v1.1": 0.652,
-    "v1": 0.688
+    "v1.1": 0.653,
+    "v1": 0.692
   },
   "distribution": {
     "v1.2": {
-      "median": -0.129,
-      "mean": 0.004,
-      "neg_share": 0.566,
-      "n": 518,
-      "min": -3.122,
-      "max": 7.553
+      "median": -0.124,
+      "mean": 0.005,
+      "neg_share": 0.568,
+      "n": 519,
+      "min": -3.117,
+      "max": 7.469
     },
     "v1.3": {
       "median": -0.083,
       "mean": 0.013,
-      "neg_share": 0.582,
-      "n": 435,
-      "min": -2.77,
-      "max": 5.581
+      "neg_share": 0.576,
+      "n": 436,
+      "min": -2.758,
+      "max": 5.54
     },
     "v1.1": {
-      "median": 2.14,
-      "mean": 2.37,
+      "median": 2.143,
+      "mean": 2.368,
       "neg_share": 0.015,
-      "n": 518,
-      "min": -1.016,
-      "max": 11.611
+      "n": 519,
+      "min": -1.019,
+      "max": 11.525
     },
     "v1": {
       "median": 1.997,
-      "mean": 2.255,
-      "neg_share": 0.102,
-      "n": 518,
+      "mean": 2.25,
+      "neg_share": 0.1,
+      "n": 519,
       "min": -2.32,
-      "max": 12.388
+      "max": 12.265
     }
   },
   "centers_per36": {
-    "play_per36": 0.901,
-    "defense_per36": 1.944,
-    "rebounding_per36": 1.62
+    "play_per36": 0.899,
+    "defense_per36": 1.946,
+    "rebounding_per36": 1.621
   },
-  "league_ortg": 100.31
+  "league_ortg": 100.25
 }
