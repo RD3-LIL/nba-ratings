@@ -1,26 +1,26 @@
 {
   "method": "Walk-forward: refit before each date once 100 games are in, predict that date, score vs stored ESPN pickcenter lines.",
-  "n_games": 351,
+  "n_games": 359,
   "first_date": "20261104",
-  "last_date": "20261225",
-  "straight_up_acc": 0.6210826210826211,
-  "margin_mae": 11.205282639866523,
-  "market_margin_mae": 10.97008547008547,
-  "margin_bias": -0.19585449708970334,
-  "total_mae": 14.591916415056302,
-  "market_total_mae": 13.821937321937321,
-  "total_bias": 1.7157022573670144,
+  "last_date": "20261226",
+  "straight_up_acc": 0.6239554317548747,
+  "margin_mae": 11.116849020720274,
+  "market_margin_mae": 10.884401114206128,
+  "margin_bias": -0.200147985513065,
+  "total_mae": 14.489409837971332,
+  "market_total_mae": 13.711699164345404,
+  "total_bias": 1.792138136332081,
   "ats_all": {
-    "w": 186,
-    "l": 165,
+    "w": 190,
+    "l": 169,
     "push": 0,
-    "pct": 0.5299145299145299
+    "pct": 0.5292479108635098
   },
   "ats_edge2": {
     "w": 109,
-    "l": 102,
+    "l": 103,
     "push": 0,
-    "pct": 0.5165876777251185
+    "pct": 0.5141509433962265
   },
   "ats_edge4": {
     "w": 55,
@@ -29,25 +29,25 @@
     "pct": 0.5288461538461539
   },
   "ou_all": {
-    "w": 164,
-    "l": 187,
+    "w": 169,
+    "l": 190,
     "push": 0,
-    "pct": 0.4672364672364672
+    "pct": 0.47075208913649025
   },
   "ou_gap3": {
-    "w": 102,
-    "l": 118,
+    "w": 106,
+    "l": 119,
     "push": 0,
-    "pct": 0.4636363636363636
+    "pct": 0.4711111111111111
   },
   "ou_gap6": {
-    "w": 38,
-    "l": 45,
+    "w": 41,
+    "l": 46,
     "push": 0,
-    "pct": 0.4578313253012048
+    "pct": 0.47126436781609193
   },
-  "logistic_a": -0.09111535801446716,
-  "logistic_b": 0.11774043566186378,
-  "brier": 0.22098034718395776,
+  "logistic_a": -0.08534527717961347,
+  "logistic_b": 0.11801311211177115,
+  "brier": 0.22111286951927328,
   "note": "No proven betting edge. Sample is below the RonPom bar (100-game hint, then 500 games at p below 0.01) and the market margin MAE is lower than the model margin MAE."
 }
