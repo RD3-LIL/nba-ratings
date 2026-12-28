@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "games_included": 466,
-  "player_count": 31,
+  "games_included": 478,
+  "player_count": 30,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
     {
@@ -35,21 +35,6 @@
       "dnp_appearances": 0
     },
     {
-      "athlete_id": "4684443",
-      "name": "Rafael Castro",
-      "team": "Atlanta Hawks",
-      "team_id": "1",
-      "position": "F",
-      "jersey": "30",
-      "age": 23,
-      "experience_years": 0,
-      "is_rookie": true,
-      "status": "Not in a box score yet",
-      "injury_date": null,
-      "boxscore_appearances": 0,
-      "dnp_appearances": 0
-    },
-    {
       "athlete_id": "4684269",
       "name": "Kylan Boswell",
       "team": "Charlotte Hornets",
@@ -61,8 +46,8 @@
       "is_rookie": true,
       "status": "DNP",
       "injury_date": null,
-      "boxscore_appearances": 1,
-      "dnp_appearances": 1
+      "boxscore_appearances": 2,
+      "dnp_appearances": 2
     },
     {
       "athlete_id": "5176517",
@@ -76,8 +61,8 @@
       "is_rookie": true,
       "status": "DNP",
       "injury_date": null,
-      "boxscore_appearances": 3,
-      "dnp_appearances": 3
+      "boxscore_appearances": 4,
+      "dnp_appearances": 4
     },
     {
       "athlete_id": "5106268",
@@ -271,8 +256,8 @@
       "is_rookie": false,
       "status": "DNP",
       "injury_date": null,
-      "boxscore_appearances": 4,
-      "dnp_appearances": 4
+      "boxscore_appearances": 5,
+      "dnp_appearances": 5
     },
     {
       "athlete_id": "5061603",
