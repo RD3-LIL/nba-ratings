@@ -317,29 +317,78 @@ def test_collector():
             calls.append(url)
             if "playbook" in url:
                 return 200, body
+            if "/splits" in url:
+                return 200, json.dumps({
+                    "sport": "basketball_nba",
+                    "source": "draftkings", "count": 1,
+                    "games": [{"event_id": 1,
+                               "home_team": "San Antonio Spurs",
+                               "away_team": "Los Angeles Lakers",
+                               "markets": {"spread": [{
+                                   "side": "home",
+                                   "handle_pct": 78,
+                                   "bets_pct": 58}]}}]}).encode()
             return 200, json.dumps([{
                 "home_team": "San Antonio Spurs",
                 "away_team": "Los Angeles Lakers",
                 "commence_time": "2026-12-23T01:00:00Z",
                 "bookmakers": []}]).encode()
 
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            rc1 = cb.main([], history=Path(td), environ=env,
-                          fetch_fn=fake_fetch)
-            rc2 = cb.main([], history=Path(td), environ=env,
-                          fetch_fn=fake_fetch)
+        # Pin the ration slot open: the fixture grab is the
+        # 5:30 PM Chicago slot, the only Playbook slot here.
+        orig_allowed = cb.playbook_allowed
+        cb.playbook_allowed = lambda now=None: True
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc1 = cb.main([], history=Path(td), environ=env,
+                              fetch_fn=fake_fetch)
+                rc2 = cb.main([], history=Path(td), environ=env,
+                              fetch_fn=fake_fetch)
+        finally:
+            cb.playbook_allowed = orig_allowed
         text = out.getvalue()
         check(rc1 == 0 and rc2 == 0, "collector fixture runs exit 0")
         check("unchanged" in text, "identical rerun prints unchanged")
         play_files = list((Path(td) / "playbook_splits").glob("*.json"))
         prop_files = list((Path(td) / "propline").glob("*.json"))
-        check(len(play_files) == 1 and len(prop_files) == 1,
-              "identical rerun writes no second file")
+        dk_files = list((Path(td) / "propline" / "dk_splits")
+                        .glob("*.json"))
+        check(len(play_files) == 1 and len(prop_files) == 1
+              and len(dk_files) == 1,
+              "identical rerun writes no second file, DK splits "
+              "saved raw in propline/dk_splits subdir")
+        check(any("basketball_nba/splits" in u for u in calls),
+              "collector hits PropLine DraftKings splits endpoint")
+
+        # Ration guard: outside the 5:30 PM Chicago slot, no
+        # Playbook request is spent, DK splits still run.
+        import datetime as _dt
+        from zoneinfo import ZoneInfo as _ZI
+        ct = _ZI("America/Chicago")
+        for hour, minute, want in [(6, 0, False), (12, 0, False),
+                                   (15, 0, False), (17, 30, True),
+                                   (19, 30, False)]:
+            moment = _dt.datetime(2026, 12, 28, hour, minute,
+                                  tzinfo=ct)
+            check(cb.playbook_allowed(moment) is want,
+                  f"ration slot {hour}:{minute:02d} CT is {want}")
+        calls.clear()
+        cb.playbook_allowed = lambda now=None: False
+        try:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = cb.main([], history=Path(td), environ=env,
+                             fetch_fn=fake_fetch)
+        finally:
+            cb.playbook_allowed = orig_allowed
+        check(rc == 0 and not any("playbook" in u for u in calls)
+              and any("/splits" in u for u in calls)
+              and "ration guard" in out.getvalue(),
+              "outside slot: Playbook skipped, DK splits still run")
         check("fixture-key" not in text,
               "key never printed by collector")
-        check(any("league=NBA" in u for u in calls)
-              and any("basketball_nba" in u for u in calls),
+        check(any("basketball_nba" in u for u in calls),
               "collector hits NBA endpoints")
 
         def fetch_429(url):
@@ -362,8 +411,10 @@ def test_collector():
         [sys.executable, "collect_betting.py"], cwd=here,
         env=clean_env, capture_output=True, text=True)
     check(proc.returncode == 0, "no-key collector exits 0")
-    check("no PLAYBOOK_API_KEY" in proc.stdout
+    check(("no PLAYBOOK_API_KEY" in proc.stdout
+           or "ration guard" in proc.stdout)
           and "no PROPLINE_API_KEY" in proc.stdout
+          and "dk_splits: no PROPLINE_API_KEY" in proc.stdout
           and "skipped" in proc.stdout,
           "no-key collector prints skipped per provider")
     proc = subprocess.run(

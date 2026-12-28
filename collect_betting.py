@@ -15,8 +15,17 @@ Providers (free only, no card):
     when the payload carries one, else null; the join to our games
     is still team names plus commence_time.
   - Playbook splits: GET splits for league NBA, bet percent and
-    money percent for spread/moneyline/total plus the line. The
-    raw response is small, so it is saved as received.
+    money percent for spread/moneyline/total plus the line,
+    aggregated across about 8-13 books. The raw response is
+    small, so it is saved as received. RATIONED since Dec 28,
+    2026, see Budget below: only the 5:30 PM Chicago grab may
+    call Playbook from this site.
+  - PropLine DraftKings splits: GET basketball_nba splits,
+    DraftKings customers only (one book, not the whole market),
+    handle percent and bets percent for moneyline, spread, and
+    total. Free tier, every grab, saved raw under
+    propline/dk_splits/ so propline/*.json odds consumers never
+    read it as an odds grab.
 
 Keys come only from environment variables PLAYBOOK_API_KEY and
 PROPLINE_API_KEY (GitHub secrets since Dec 21, 2026). Keys are never
@@ -24,12 +33,18 @@ hardcoded, never printed, and never appear in logs or errors:
 request URLs are not logged and error bodies are not echoed.
 
 Budget:
-  - Playbook 500 requests/month is the binding limit. Recommended
-    NBA splits cadence is 3 grabs/day, which is 90/month. RonPom
-    college already uses about 150/month, so combined use stays
-    around 300/500 at most, with headroom. Do not raise the NBA
-    cadence without rechecking the combined total.
-  - PropLine 1000 requests/day. NBA at about 5 grabs/day is fine.
+  - Playbook free tier is 500 WEIGHTED units/month and each
+    splits call counts as 5 units, so only about 100 splits
+    calls/month total across both sites, not 500. The old
+    budget math missed the 5x weighting: RonPom 5/day plus NBA
+    3/day is 240 calls or 1,200 units a month, and the quota
+    ran out Dec 23, 2026 (HTTP 429 from that day on). Rationed
+    since Dec 28, 2026: NBA Playbook 1 call/day at 5:30 PM
+    Chicago, RonPom 2/day in the evening, combined 3/day is
+    about 90 calls or 450 units a month. Do not raise either
+    cadence without rechecking the combined weighted total.
+  - PropLine 1000 requests/day. NBA odds plus DraftKings
+    splits at 5 grabs/day is 10/day, plus 10/day on RonPom.
 
 Limits, hard stop: no retry loop. A 401 or 429 is logged, that
 provider is skipped for this grab, the other provider still runs,
@@ -37,6 +52,7 @@ and nothing is upgraded. Limits reset on their own.
 
 Output, timestamped UTC, never overwritten:
   - data/betting-history/propline/YYYY-MM-DDTHHMMZ.json (slim)
+  - data/betting-history/propline/dk_splits/YYYY-MM-DDTHHMMZ.json
   - data/betting-history/playbook_splits/YYYY-MM-DDTHHMMZ.json
 If the new content is identical to the latest existing grab for
 that provider, nothing is written and "unchanged" is printed, so
@@ -54,12 +70,12 @@ counts as a success: the provider answered. One provider
 failing while the other succeeds still exits 0 under --strict:
 the grab that landed is real, and the log names the failure.
 
-Budget guard: --propline-only skips Playbook entirely (no
-request spent). The betting workflow runs 5 grabs a
-day but passes --propline-only on 2 of them, so NBA splits
-stay at 3 grabs/day, 90/month, inside the combined budget
-above. Which grabs include splits is decided by the workflow
-input, documented in prepared/CRON_SETUP.md.
+Budget guards, two layers: --propline-only skips Playbook
+entirely (no request spent), and the slot guard in main()
+only allows a Playbook call inside the 5:30 PM Chicago window
+even when the workflow passes include_splits=true, so the
+6:00 AM and noon grabs spend nothing whatever cron sends.
+PropLine odds and DraftKings splits run on every grab.
 """
 import argparse
 import datetime
@@ -69,6 +85,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
 HISTORY = HERE / "data" / "betting-history"
@@ -78,6 +95,24 @@ WANT_BOOKS = ("pinnacle", "draftkings", "fanduel", "betmgm")
 def ts_now():
     return datetime.datetime.now(
         datetime.timezone.utc).strftime("%Y-%m-%dT%H%MZ")
+
+
+# Playbook ration slot, Chicago time: only the 5:30 PM grab
+# may spend a Playbook splits call (5 weighted units) from
+# this site. RonPom spends its two in the evening. A run
+# outside this window, scheduled or manual, skips Playbook
+# and spends nothing. The window is wide enough for a late
+# trigger.
+PLAYBOOK_SLOTS = ((17, 15, 17, 45),)
+
+
+def playbook_allowed(now=None):
+    """True when Chicago time is inside the rationed slot."""
+    if now is None:
+        now = datetime.datetime.now(ZoneInfo("America/Chicago"))
+    mins = now.hour * 60 + now.minute
+    return any(h1 * 60 + m1 <= mins <= h2 * 60 + m2
+               for h1, m1, h2, m2 in PLAYBOOK_SLOTS)
 
 
 def fetch(url, timeout=30):
@@ -275,6 +310,49 @@ def collect_propline(ts, history=HISTORY, environ=None, fetch_fn=fetch):
     return True
 
 
+def collect_propline_splits(ts, history=HISTORY, environ=None,
+                            fetch_fn=fetch):
+    """DraftKings splits via PropLine, every grab, free tier.
+
+    One book's customers only, unlike Playbook's multi-book
+    aggregate. Saved raw under propline/dk_splits/.
+    """
+    env = os.environ if environ is None else environ
+    key = env.get("PROPLINE_API_KEY")
+    if not key:
+        print("dk_splits: no PROPLINE_API_KEY set, skipped")
+        return False
+    status, body = fetch_fn(
+        "https://api.prop-line.com/v1/sports/basketball_nba/splits"
+        f"?apiKey={key}")
+    if status in (401, 429):
+        print(f"dk_splits: HTTP {status}, limit/auth hit, "
+              "skipped this grab, no retry")
+        return False
+    if status != 200:
+        print(f"dk_splits: HTTP {status}, skipped this grab, "
+              "no retry")
+        return False
+    try:
+        data = json.loads(body)
+    except ValueError:
+        print("dk_splits: bad JSON, skipped this grab")
+        return False
+    if not isinstance(data, dict) or not isinstance(
+            data.get("games"), list):
+        print("dk_splits: HTTP 200 but no games list, "
+              "skipped this grab")
+        return False
+    result = write_grab(Path(history) / "propline" / "dk_splits",
+                        ts, body, data)
+    n = len(data["games"])
+    if result == "unchanged":
+        print(f"dk_splits: unchanged, {n} games, no new file")
+    else:
+        print(f"dk_splits: saved {n} games")
+    return True
+
+
 def main(argv=None, history=HISTORY, environ=None, fetch_fn=fetch):
     parser = argparse.ArgumentParser(
         description="Collect NBA betting grabs (PropLine books, "
@@ -286,7 +364,8 @@ def main(argv=None, history=HISTORY, environ=None, fetch_fn=fetch):
     parser.add_argument(
         "--propline-only", action="store_true",
         help="skip Playbook splits entirely, spend no Playbook "
-             "request (budget guard: NBA splits 3 grabs/day max)")
+             "request (budget guard; the slot guard also limits "
+             "Playbook to the 5:30 PM Chicago grab)")
     args = parser.parse_args(argv)
     ts = ts_now()
     print(f"betting collect {ts}")
@@ -294,10 +373,16 @@ def main(argv=None, history=HISTORY, environ=None, fetch_fn=fetch):
         print("playbook: skipped by --propline-only "
               "(budget guard, no request spent)")
         ok_play = False
+    elif not playbook_allowed():
+        print("playbook: skipped by ration guard "
+              "(5:30 PM Chicago slot only, no request spent)")
+        ok_play = False
     else:
         ok_play = collect_playbook(ts, history, environ, fetch_fn)
     ok_prop = collect_propline(ts, history, environ, fetch_fn)
-    if not ok_play and not ok_prop:
+    ok_dk = collect_propline_splits(ts, history, environ,
+                                    fetch_fn)
+    if not ok_play and not ok_prop and not ok_dk:
         if args.strict:
             print("ERROR: no provider succeeded (--strict)")
             return 1
