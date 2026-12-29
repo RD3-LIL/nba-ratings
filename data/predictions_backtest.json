@@ -1,53 +1,53 @@
 {
   "method": "Walk-forward: refit before each date once 100 games are in, predict that date, score vs stored ESPN pickcenter lines.",
-  "n_games": 371,
+  "n_games": 375,
   "first_date": "20261104",
-  "last_date": "20261227",
-  "straight_up_acc": 0.6253369272237197,
-  "margin_mae": 11.151963862953014,
-  "market_margin_mae": 10.917789757412399,
-  "margin_bias": -0.41462037579994276,
-  "total_mae": 14.42924567348834,
-  "market_total_mae": 13.677897574123989,
-  "total_bias": 1.7858962693401337,
+  "last_date": "20261228",
+  "straight_up_acc": 0.6293333333333333,
+  "margin_mae": 11.109581916971528,
+  "market_margin_mae": 10.897333333333334,
+  "margin_bias": -0.43158952510572945,
+  "total_mae": 14.475681768410427,
+  "market_total_mae": 13.721333333333334,
+  "total_bias": 1.8133747022880597,
   "ats_all": {
-    "w": 196,
-    "l": 175,
+    "w": 198,
+    "l": 177,
     "push": 0,
-    "pct": 0.5283018867924528
+    "pct": 0.528
   },
   "ats_edge2": {
-    "w": 114,
-    "l": 106,
+    "w": 116,
+    "l": 107,
     "push": 0,
-    "pct": 0.5181818181818182
+    "pct": 0.5201793721973094
   },
   "ats_edge4": {
-    "w": 60,
+    "w": 62,
     "l": 51,
     "push": 0,
-    "pct": 0.5405405405405406
+    "pct": 0.5486725663716814
   },
   "ou_all": {
-    "w": 175,
-    "l": 196,
+    "w": 177,
+    "l": 198,
     "push": 0,
-    "pct": 0.4716981132075472
+    "pct": 0.472
   },
   "ou_gap3": {
-    "w": 110,
-    "l": 122,
+    "w": 112,
+    "l": 124,
     "push": 0,
-    "pct": 0.47413793103448276
+    "pct": 0.4745762711864407
   },
   "ou_gap6": {
     "w": 44,
-    "l": 47,
+    "l": 48,
     "push": 0,
-    "pct": 0.4835164835164835
+    "pct": 0.4782608695652174
   },
-  "logistic_a": -0.06407593717487706,
-  "logistic_b": 0.11877715358119895,
-  "brier": 0.22133608463906518,
+  "logistic_a": -0.055634525631327744,
+  "logistic_b": 0.12034484747159899,
+  "brier": 0.220848536615112,
   "note": "No proven betting edge. Sample is below the RonPom bar (100-game hint, then 500 games at p below 0.01) and the market margin MAE is lower than the model margin MAE."
 }
