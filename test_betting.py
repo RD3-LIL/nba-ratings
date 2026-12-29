@@ -61,8 +61,11 @@ ROW = {"home": "San Antonio Spurs", "away": "Los Angeles Lakers",
 
 
 def playbook_game(date="2026-12-22", spread_home=-1.5, flipped=False):
+    import datetime as _dt
+    start = (_dt.date.fromisoformat(date)
+             + _dt.timedelta(days=1)).isoformat()
     game = {
-        "date": date, "startTime": "2026-12-23T01:00:00Z",
+        "date": date, "startTime": f"{start}T01:00:00Z",
         "homeTeamName": "San Antonio Spurs",
         "awayTeamName": "Los Angeles Lakers",
         "lines": {"spread": {"home": spread_home,
@@ -131,6 +134,62 @@ def make_history(base, date="2026-12-22", first_ts="2026-12-21T1500Z",
                {"data": [playbook_game(date, spread_home=-1.5,
                                        flipped=flipped)]})
     write_grab(base, "propline", last_ts, [propline_event(flipped)])
+
+
+
+def dk_game(commence="2026-12-30T01:00:00Z", spread_home=-1.5,
+            flipped=False, drop_total=False):
+    """Synthetic PropLine DraftKings splits game, Spurs home.
+
+    Same percents as the Playbook fixture: spread bets 58 and
+    money 78 on Spurs, total bets 74 and money 52 on Over,
+    moneyline bets 30 and money 55 on Spurs.
+    """
+    home, away = "San Antonio Spurs", "Los Angeles Lakers"
+    markets = {
+        "spread": [
+            {"selection": "Spurs", "side": "home",
+             "point": spread_home, "price": -110,
+             "handle_pct": 78, "bets_pct": 58},
+            {"selection": "Lakers", "side": "away",
+             "point": -spread_home, "price": -110,
+             "handle_pct": 22, "bets_pct": 42}],
+        "total": [
+            {"selection": "Over 224.5", "side": "over",
+             "point": 224.5, "price": -110,
+             "handle_pct": 52, "bets_pct": 74},
+            {"selection": "Under 224.5", "side": "under",
+             "point": 224.5, "price": -110,
+             "handle_pct": 48, "bets_pct": 26}],
+        "moneyline": [
+            {"selection": "Spurs", "side": "home", "point": None,
+             "price": -125, "handle_pct": 55, "bets_pct": 30},
+            {"selection": "Lakers", "side": "away", "point": None,
+             "price": 105, "handle_pct": 45, "bets_pct": 70}],
+    }
+    if drop_total:
+        del markets["total"]
+    game = {"event_id": 99, "dk_event_id": 7, "home_team": home,
+            "away_team": away, "commence_time": commence,
+            "markets": markets}
+    if flipped:
+        # Provider lists Lakers as home: swap sides and percents
+        # so normalization must flip back to Spurs 58/78.
+        game["home_team"], game["away_team"] = away, home
+        for market in ("spread", "moneyline"):
+            for sel in markets[market]:
+                sel["side"] = "away" if sel["side"] == "home" \
+                    else "home"
+                if sel["point"] is not None:
+                    sel["point"] = -sel["point"]
+    return game
+
+
+def dk_payload(games):
+    return {"sport": "basketball_nba", "source": "draftkings",
+            "source_updated_at": "2026-12-29T23:00:00Z",
+            "fetched_at": "2026-12-29T23:00:30Z",
+            "count": len(games), "games": games}
 
 
 def test_slim():
@@ -478,6 +537,154 @@ def test_track():
               "no grabs or scored games writes header-only CSV, exit 0")
 
 
+
+def test_dk_splits():
+    # Adapter: handle becomes money, bets stays bets.
+    adapted = bt.dk_game_to_playbook(dk_game())
+    check(adapted["source"] == "draftkings"
+          and adapted["lines"]["spread"]["home"] == -1.5
+          and adapted["lines"]["total"] == 224.5
+          and adapted["lines"]["moneyline"]["home"] == -125,
+          "dk adapter maps lines to playbook shape")
+    sp = adapted["splits"]["spread"]
+    check(sp["bets"]["homePercent"] == 58
+          and sp["money"]["homePercent"] == 78
+          and adapted["splits"]["total"]["bets"]["overPercent"] == 74,
+          "dk adapter maps handle to money and bets to bets")
+    # Missing market and missing percents are unknown, not zero.
+    partial = bt.dk_game_to_playbook(dk_game(drop_total=True))
+    check(partial["lines"]["total"] is None
+          and partial["splits"]["total"]["bets"]["overPercent"]
+          is None,
+          "dk adapter missing total market is None, not zero")
+    check(bt.dk_game_to_playbook({"markets": {}})["splits"]
+          ["spread"]["money"]["homePercent"] is None
+          and bt.dk_game_to_playbook("junk") is None,
+          "dk adapter tolerates empty and junk games")
+
+    row = dict(ROW, date="20261229",
+               tipoff="2026-12-30T01:00:00Z")
+    with tempfile.TemporaryDirectory() as td:
+        # Playbook grab older, DK grab fresher: display picks DK.
+        write_grab(td, "playbook_splits", "2026-12-29T1500Z",
+                   {"data": [playbook_game(
+                       date="2026-12-29", spread_home=1.5)]})
+        write_grab(td, "propline/dk_splits", "2026-12-29T1800Z",
+                   dk_payload([dk_game(spread_home=1.5)]))
+        write_grab(td, "propline/dk_splits", "2026-12-29T2300Z",
+                   dk_payload([dk_game()]))
+        bet = bt.betting_for(row, td)
+        check(bet["splits_source"] == "draftkings"
+              and bet["splits_ts"] == "2026-12-29T2300Z"
+              and bet["draftkings_first"]["lines"]["spread"]
+              ["home"] == 1.5,
+              "freshest source wins display, dk first grab kept")
+        sigs = {x["key"]: x for x in bt.signals_for(row, bet)}
+        check(set(sigs) == set(bt.SIGNAL_KEYS)
+              and sigs["sharp_spread"]["agrees"] is True,
+              "all six signals fire on dk source, green agrees")
+        check("Lakers by 1.5 to Spurs by 1.5"
+              in sigs["move_with_public"]["side_text"],
+              "dk move signal uses dk first to last grab")
+        html_out = bt.splits_html(row, bet)
+        check("DraftKings customers only" in html_out
+              and "2026-12-29T2300Z" in html_out
+              and "tracked separately" in html_out,
+              "splits bars label dk source and grab time")
+        check("DraftKings customers only"
+              in bt.signals_html(row, bet),
+              "signal chips label dk source")
+        check("DraftKings splits: 2 grabs" in bt.status_html(td),
+              "status counts dk grabs")
+
+        # Fresher Playbook grab takes display back, tie included.
+        write_grab(td, "playbook_splits", "2026-12-29T2300Z",
+                   {"data": [playbook_game(date="2026-12-29")]})
+        bet = bt.betting_for(row, td)
+        check(bet["splits_source"] == "playbook",
+              "playbook wins display on fresher or tied grab")
+        check("Playbook (multi-book aggregate)"
+              in bt.splits_html(row, bet),
+              "splits bars label playbook source")
+
+        # Flipped DK orientation normalizes to row home.
+        write_grab(td, "propline/dk_splits", "2026-12-29T2330Z",
+                   dk_payload([dk_game(flipped=True)]))
+        bet = bt.betting_for(row, td)
+        sp = bt._splits(bt.source_view(bet, "draftkings"),
+                        "spread")
+        check(bet["draftkings"]["homeTeamName"]
+              == "San Antonio Spurs"
+              and bt._pct(sp, "bets", "homePercent") == 58
+              and bt._pct(sp, "money", "homePercent") == 78,
+              "flipped dk orientation swaps to Spurs 58/78")
+
+        # Same teams, commence a day later: not this game.
+        write_grab(td, "propline/dk_splits", "2026-12-29T2345Z",
+                   dk_payload([dk_game(
+                       commence="2026-12-31T01:00:00Z")]))
+        bet = bt.betting_for(row, td)
+        check(bet["draftkings_ts"] == "2026-12-29T2330Z",
+              "dk commence far from tipoff does not match")
+
+    # Tracking separation: one row per source, DK forward only
+    # from Dec 28, Playbook row values unchanged.
+    scored = [{"event_id": 3, "date": "20261229",
+               "home": "San Antonio Spurs",
+               "away": "Los Angeles Lakers",
+               "home_short": "Spurs", "away_short": "Lakers",
+               "margin": 2.0, "total": 228.0,
+               "market_spread": -1.5, "market_total": 224.5,
+               "home_score": 118, "away_score": 110,
+               "actual_margin": 8, "actual_total": 228}]
+    with tempfile.TemporaryDirectory() as td:
+        write_grab(td, "playbook_splits", "2026-12-29T1500Z",
+                   {"data": [playbook_game(
+                       date="2026-12-29", spread_home=1.5)]})
+        write_grab(td, "playbook_splits", "2026-12-29T2300Z",
+                   {"data": [playbook_game(date="2026-12-29")]})
+        write_grab(td, "propline/dk_splits", "2026-12-29T1800Z",
+                   dk_payload([dk_game(spread_home=1.5)]))
+        write_grab(td, "propline/dk_splits", "2026-12-29T2300Z",
+                   dk_payload([dk_game()]))
+        rows = ts_mod.grade(
+            scored, {"3": "2026-12-30T01:00:00Z"}, {}, td)
+        check(len(rows) == 2
+              and [r["source"] for r in rows]
+              == ["playbook", "draftkings"],
+              "tracking writes one row per source, never blended")
+        pb_row, dk_row = rows
+        check(pb_row["phase"] == "forward"
+              and pb_row["playbook_total"] == 224.5
+              and pb_row["sharp_spread"] == 1,
+              "playbook tracking row unchanged")
+        check(dk_row["phase"] == "forward"
+              and dk_row["playbook_total"] == ""
+              and dk_row["source_total"] == 224.5
+              and dk_row["sharp_spread"] == 1
+              and dk_row["sharp_spread_agree"] == 1
+              and dk_row["move_with_public"] == 1,
+              "dk tracking row graded separately, green stated")
+        lines = ts_mod.summarize(rows)
+        check(any(x.startswith("playbook sharp_spread forward:")
+                  for x in lines)
+              and any(x.startswith(
+                  "draftkings sharp_spread forward:")
+                  for x in lines),
+              "summary reports each source on its own record")
+
+    # No DK row before first collection, even if a grab existed.
+    early = [dict(scored[0], event_id=4, date="20261227")]
+    with tempfile.TemporaryDirectory() as td:
+        write_grab(td, "propline/dk_splits", "2026-12-27T2300Z",
+                   dk_payload([dk_game(
+                       commence="2026-12-28T01:00:00Z")]))
+        rows = ts_mod.grade(
+            early, {"4": "2026-12-28T01:00:00Z"}, {}, td)
+        check(rows == [],
+              "no dk row before Dec 28 first collection")
+
+
 def main():
     test_slim()
     test_aliases_and_empty()
@@ -485,6 +692,7 @@ def main():
     test_flipped()
     test_collector()
     test_track()
+    test_dk_splits()
     print(f"PASS: {CHECKS} checks")
 
 

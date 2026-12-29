@@ -12,6 +12,16 @@ known (last grab before tip), else the latest grab on disk.
 Provider home/away orientation is normalized to the prediction
 row: spread sign flips, moneyline and splits percents swap sides.
 
+Two splits sources, never blended: Playbook (bet and money
+percents aggregated across about 8 to 13 books, rationed to the
+5:30 PM Chicago grab) and DraftKings via PropLine (handle and
+bets percents for DraftKings customers only, every grab, saved
+raw under propline/dk_splits/ since Dec 28, 2026). Display uses
+the freshest source and labels it; tracking grades each source
+on its own record. DraftKings games are adapted to the Playbook
+shape by dk_game_to_playbook so one signal code path serves both,
+with the source carried alongside, never merged.
+
 Signals: six locked rules, thresholds locked Dec 21, 2026 BEFORE
 any forward NBA results, borrowed from the RonPom college rules.
 There is no NBA discovery sample. Track forward only, judge each
@@ -39,24 +49,24 @@ BOOKS = (
 
 SIGNAL_DEFS = (
     {"key": "sharp_spread", "label": "Sharp spread",
-     "rule": "Playbook spread money percent minus bets percent "
+     "rule": "Splits spread money percent minus bets percent "
              "gap of 10+ points toward one side; that side is "
              "graded on covering the market spread.",
      "threshold": "gap >= 10"},
     {"key": "sharp_total", "label": "Sharp total",
      "rule": "Same 10+ money minus bets gap on the total; money "
-             "side graded against the Playbook total.",
+             "side graded against the splits source total.",
      "threshold": "gap >= 10"},
     {"key": "fade_public_total", "label": "Fade public total",
      "rule": "70% or more of total bets on one side; fade that "
-             "side against the Playbook total.",
+             "side against the splits source total.",
      "threshold": "bets >= 70% one side"},
     {"key": "sharp_model_agree", "label": "Sharp + model agree",
      "rule": "Sharp spread side equals the model pick side "
              "(edge sign: model margin vs market implied margin).",
      "threshold": "sharp_spread fires and agrees"},
     {"key": "move_with_public", "label": "Line moved with public",
-     "rule": "Playbook spread moved toward the public side "
+     "rule": "Splits source spread moved toward the public side "
              "(bets percent over 50) from the first grab to the "
              "last grab before tip; moved side graded on cover.",
      "threshold": "any move toward public side"},
@@ -192,7 +202,7 @@ def _row_date(row):
 
 
 def _event_date(ev, kind):
-    raw = ev.get("date") if kind == "playbook" else None
+    raw = ev.get("date") if kind in ("playbook", "draftkings") else None
     if raw:
         try:
             return datetime.strptime(str(raw)[:10], "%Y-%m-%d").date()
@@ -203,6 +213,78 @@ def _event_date(ev, kind):
         if dt:
             return dt.date()
     return None
+
+
+# ---------------- DraftKings adapter ----------------
+
+SOURCE_LABELS = {"playbook": "Playbook (multi-book aggregate)",
+                 "draftkings": "DraftKings customers only"}
+
+
+def _dk_selection(markets, market, side):
+    rows = (markets or {}).get(market) or []
+    for r in rows:
+        if isinstance(r, dict) and r.get("side") == side:
+            return r
+    return {}
+
+
+def dk_game_to_playbook(game):
+    """Adapt one PropLine DraftKings splits game to Playbook shape.
+
+    handle_pct becomes money percent, bets_pct becomes bets
+    percent. Missing markets, sides, or percents become None,
+    which every consumer already treats as unknown, never zero.
+    The returned dict carries source="draftkings" so the two
+    publics can never be silently blended downstream.
+    """
+    if not isinstance(game, dict):
+        return None
+    markets = game.get("markets") or {}
+    sp_h = _dk_selection(markets, "spread", "home")
+    sp_a = _dk_selection(markets, "spread", "away")
+    ml_h = _dk_selection(markets, "moneyline", "home")
+    ml_a = _dk_selection(markets, "moneyline", "away")
+    tot_o = _dk_selection(markets, "total", "over")
+    tot_u = _dk_selection(markets, "total", "under")
+    total_point = _f(tot_o.get("point"))
+    if total_point is None:
+        total_point = _f(tot_u.get("point"))
+    commence = game.get("commence_time")
+    start = _parse_ts(commence)
+    return {
+        "source": "draftkings",
+        "homeTeamName": game.get("home_team"),
+        "awayTeamName": game.get("away_team"),
+        "date": start.strftime("%Y-%m-%d") if start else None,
+        "startTime": commence,
+        "commence_time": commence,
+        "event_id": game.get("event_id"),
+        "lines": {
+            "spread": {"home": _f(sp_h.get("point")),
+                       "away": _f(sp_a.get("point"))},
+            "total": total_point,
+            "moneyline": {"home": _f(ml_h.get("price")),
+                          "away": _f(ml_a.get("price"))},
+        },
+        "splits": {
+            "spread": {
+                "bets": {"homePercent": _f(sp_h.get("bets_pct")),
+                         "awayPercent": _f(sp_a.get("bets_pct"))},
+                "money": {"homePercent": _f(sp_h.get("handle_pct")),
+                          "awayPercent": _f(sp_a.get("handle_pct"))}},
+            "total": {
+                "bets": {"overPercent": _f(tot_o.get("bets_pct")),
+                         "underPercent": _f(tot_u.get("bets_pct"))},
+                "money": {"overPercent": _f(tot_o.get("handle_pct")),
+                          "underPercent": _f(tot_u.get("handle_pct"))}},
+            "moneyline": {
+                "bets": {"homePercent": _f(ml_h.get("bets_pct")),
+                         "awayPercent": _f(ml_a.get("bets_pct"))},
+                "money": {"homePercent": _f(ml_h.get("handle_pct")),
+                          "awayPercent": _f(ml_a.get("handle_pct"))}},
+        },
+    }
 
 
 # ---------------- grab loading ----------------
@@ -248,11 +330,19 @@ def _events(payload, kind):
             data = payload.get("data")
             return data if isinstance(data, list) else []
         return []
+    if kind == "draftkings":
+        if isinstance(payload, dict):
+            games = payload.get("games")
+            if isinstance(games, list):
+                return [g for g in
+                        (dk_game_to_playbook(x) for x in games)
+                        if g is not None]
+        return []
     return payload if isinstance(payload, list) else []
 
 
 def _event_teams(ev, kind):
-    if kind == "playbook":
+    if kind in ("playbook", "draftkings"):
         return ev.get("homeTeamName"), ev.get("awayTeamName")
     return ev.get("home_team"), ev.get("away_team")
 
@@ -266,6 +356,7 @@ def _find_in_grab(payload, kind, row):
     """
     home, away = row.get("home"), row.get("away")
     rdate = _row_date(row)
+    tip = _parse_ts(row.get("tipoff"))
     best = None
     for ev in _events(payload, kind):
         if not isinstance(ev, dict):
@@ -281,7 +372,21 @@ def _find_in_grab(payload, kind, row):
         edate = _event_date(ev, kind)
         if rdate and edate and abs((edate - rdate).days) > 1:
             continue
-        dist = abs((edate - rdate).days) if (rdate and edate) else 0
+        # Commence time against tipoff is the real match key when
+        # both are known; the date window above only absorbs UTC
+        # versus local rollover for late tips. Same teams can play
+        # again the next day, so a commence time far from tipoff
+        # is a different game, not this one.
+        start = _parse_ts(ev.get("commence_time")
+                          or ev.get("startTime"))
+        if tip is not None and start is not None:
+            gap_h = abs((start - tip).total_seconds()) / 3600
+            if gap_h > 18:
+                continue
+            dist = gap_h
+        else:
+            dist = abs((edate - rdate).days) \
+                if (rdate and edate) else 0
         cand = (dist, _normalize_event(ev, kind, row, flipped))
         if best is None or cand[0] < best[0]:
             best = cand
@@ -290,7 +395,7 @@ def _find_in_grab(payload, kind, row):
 
 def _normalize_event(ev, kind, row, flipped):
     ev = copy.deepcopy(ev)
-    if kind == "playbook":
+    if kind in ("playbook", "draftkings"):
         if flipped:
             ev = _flip_playbook(ev)
         ev["homeTeamName"] = row.get("home")
@@ -373,29 +478,81 @@ def betting_for(row, history_dir=None):
     """Betting data for one prediction row, normalized to its home.
 
     Keys: propline, propline_ts, playbook, playbook_ts,
-    playbook_first (earliest pre-tip Playbook grab, for the move
-    signal), has_any.
+    playbook_first, draftkings, draftkings_ts, draftkings_first,
+    splits_source (freshest splits source for display, ties go to
+    the Playbook multi-book aggregate), splits, splits_ts,
+    splits_first (the chosen source event and its earliest
+    pre-tip grab), has_any. The two sources stay in separate
+    keys; only the display choice is merged, and it is labeled.
     """
     base = Path(history_dir) if history_dir else HISTORY_DIR
     prop, prop_ts, _ = _pick_grabs(
         load_grabs(base, "propline"), "propline", row)
     play, play_ts, play_first = _pick_grabs(
         load_grabs(base, "playbook_splits"), "playbook", row)
+    dk, dk_ts, dk_first = _pick_grabs(
+        load_grabs(base, "propline/dk_splits"), "draftkings", row)
+    source, event, ts, first = None, None, None, None
+    if play is not None or dk is not None:
+        play_dt = _parse_ts(play_ts) if play is not None else None
+        dk_dt = _parse_ts(dk_ts) if dk is not None else None
+        if dk is not None and (play is None or dk_dt > play_dt):
+            source, event, ts, first = \
+                "draftkings", dk, dk_ts, dk_first
+        else:
+            source, event, ts, first = \
+                "playbook", play, play_ts, play_first
     return {"propline": prop, "propline_ts": prop_ts,
             "playbook": play, "playbook_ts": play_ts,
             "playbook_first": play_first,
-            "has_any": bool(prop or play)}
+            "draftkings": dk, "draftkings_ts": dk_ts,
+            "draftkings_first": dk_first,
+            "splits_source": source, "splits": event,
+            "splits_ts": ts, "splits_first": first,
+            "has_any": bool(prop or play or dk)}
+
+
+def source_view(bet, source):
+    """A bet dict pinned to one splits source, for grading.
+
+    The chosen-source keys and the legacy playbook keys both
+    point at that source event, so signal and grading code runs
+    unchanged per source and records never blend.
+    """
+    bet = bet or {}
+    if source == "draftkings":
+        event, ts, first = (bet.get("draftkings"),
+                            bet.get("draftkings_ts"),
+                            bet.get("draftkings_first"))
+    else:
+        source = "playbook"
+        event, ts, first = (bet.get("playbook"),
+                            bet.get("playbook_ts"),
+                            bet.get("playbook_first"))
+    view = dict(bet)
+    view.update({"splits_source": source, "splits": event,
+                 "splits_ts": ts, "splits_first": first,
+                 "playbook": event, "playbook_ts": ts,
+                 "playbook_first": first})
+    return view
 
 
 # ---------------- model agreement ----------------
 
+def _splits_event(bet):
+    bet = bet or {}
+    return bet.get("splits") or bet.get("playbook") or {}
+
+
 def _playbook_spread_home(bet):
-    pb = (bet or {}).get("playbook") or {}
+    """Chosen splits source home spread line."""
+    pb = _splits_event(bet)
     return _f(((pb.get("lines") or {}).get("spread") or {}).get("home"))
 
 
 def _playbook_total(bet):
-    pb = (bet or {}).get("playbook") or {}
+    """Chosen splits source total."""
+    pb = _splits_event(bet)
     return _f((pb.get("lines") or {}).get("total"))
 
 
@@ -405,8 +562,8 @@ def _pinnacle(bet):
 
 
 def market_spread_ref(row, bet):
-    """Home line (negative home favored): ESPN, else Playbook,
-    else Pinnacle."""
+    """Home line (negative home favored): ESPN, else the chosen
+    splits source, else Pinnacle."""
     for v in (row.get("market_spread"), _playbook_spread_home(bet),
               _pinnacle(bet).get("spread_home")):
         if _f(v) is not None:
@@ -415,7 +572,8 @@ def market_spread_ref(row, bet):
 
 
 def market_total_ref(row, bet):
-    """Market total: Playbook, else ESPN, else Pinnacle."""
+    """Market total: chosen splits source, else ESPN, else
+    Pinnacle."""
     for v in (_playbook_total(bet), row.get("market_total"),
               _pinnacle(bet).get("total")):
         if _f(v) is not None:
@@ -476,7 +634,7 @@ def _short(full):
 
 
 def _splits(bet, market):
-    pb = (bet or {}).get("playbook") or {}
+    pb = _splits_event(bet)
     return ((pb.get("splits") or {}).get(market) or {})
 
 
@@ -484,12 +642,14 @@ def _pct(block, kind, side):
     return _f(((block or {}).get(kind) or {}).get(side))
 
 
-def signals_for(row, bet):
+def signals_for(row, bet, source=None):
     """Fired signals as [{key, label, side_text, agrees}].
 
     agrees is True, False, or None (no model lean) versus the
     model. Green display only when agrees is True.
     """
+    if source is not None:
+        bet = source_view(bet, source)
     home_s, away_s = short_names(row)
     out = []
     labels = {d["key"]: d["label"] for d in SIGNAL_DEFS}
@@ -542,7 +702,8 @@ def signals_for(row, bet):
             add("sharp_model_agree",
                 f"Sharp + model agree: {side}", True)
 
-    first = (bet or {}).get("playbook_first") or {}
+    first = (bet or {}).get("splits_first") \
+        or (bet or {}).get("playbook_first") or {}
     first_line = _f((((first.get("lines") or {}).get("spread")
                       or {}).get("home")))
     last_line = _playbook_spread_home(bet)
@@ -689,9 +850,26 @@ def _split_bars(title, block, home_label, away_label, home_key,
             f'</span><span>{_esc(away_label)}</span></div></div>')
 
 
+def splits_source_note(bet):
+    """Visible source and grab time label for splits display."""
+    bet = bet or {}
+    source = bet.get("splits_source")
+    if not source:
+        return ""
+    label = SOURCE_LABELS.get(source, source)
+    ts = bet.get("splits_ts") or ""
+    when = f", grab {ts} UTC" if ts else ""
+    other = ("Playbook multi-book splits are tracked separately."
+             if source == "draftkings" else
+             "DraftKings splits are tracked separately.")
+    return (f'<div class="bet-note">Splits source: '
+            f'{_esc(label)}{_esc(when)}. {_esc(other)}</div>')
+
+
 def splits_html(row, bet):
-    """Bets vs money bars for spread, total, and moneyline."""
-    if not (bet or {}).get("playbook"):
+    """Bets vs money bars for spread, total, and moneyline, from
+    the freshest splits source, labeled with source and grab."""
+    if not _splits_event(bet):
         return ('<div class="bet-muted">No betting splits yet for '
                 'this game.</div>')
     home_s, away_s = short_names(row)
@@ -707,7 +885,7 @@ def splits_html(row, bet):
     if not body:
         return ('<div class="bet-muted">No betting splits yet for '
                 'this game.</div>')
-    return body
+    return splits_source_note(bet) + body
 
 
 def signals_html(row, bet):
@@ -722,8 +900,11 @@ def signals_html(row, bet):
             else "bet-chip"
         chips.append(f'<span class="{cls}">{_esc(s["side_text"])}'
                      f'</span>')
+    source = (bet or {}).get("splits_source")
+    label = SOURCE_LABELS.get(source, "splits")
     return (f'<div class="bet-signals">{"".join(chips)}</div>'
-            '<div class="bet-note">Green means the signal agrees '
+            f'<div class="bet-note">Signals from {_esc(label)} '
+            'splits. Green means the signal agrees '
             'with the model at the last grab before tip. It is not '
             'a bet recommendation, and no signal has a proven edge.'
             '</div>')
@@ -734,7 +915,8 @@ def status_html(history_dir=None):
     base = Path(history_dir) if history_dir else HISTORY_DIR
     prop = load_grabs(base, "propline")
     play = load_grabs(base, "playbook_splits")
-    if not prop and not play:
+    dk = load_grabs(base, "propline/dk_splits")
+    if not prop and not play and not dk:
         return ('<div class="bet-panel bet-muted">No betting grabs '
                 'on disk yet. Book lines, splits, and signals appear '
                 'after the next scheduled betting grab lands. '
@@ -748,6 +930,10 @@ def status_html(history_dir=None):
                 f"{grabs[-1][1]} UTC")
     return (f'<div class="bet-panel bet-muted">Betting data. '
             f'{_esc(part("PropLine books", prop))}. '
-            f'{_esc(part("Playbook splits", play))}. Signals are '
-            f'tracked forward only from {LOCKED_DATE}, with no '
-            f'proven edge.</div>')
+            f'{_esc(part("Playbook splits", play))}. '
+            f'{_esc(part("DraftKings splits", dk))}. Split bars '
+            f'show the freshest source, labeled; each source '
+            f'grades on its own record, never blended. Signals '
+            f'are tracked forward only from {LOCKED_DATE} '
+            f'(DraftKings from Dec 28, 2026), with no proven '
+            f'edge.</div>')

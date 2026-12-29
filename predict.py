@@ -46,8 +46,11 @@ opening line, which we do not observe.
 
 Betting display (Phase 4, Dec 21, 2026): each matchup detail
 also shows the four saved PropLine books (Pinnacle, DraftKings,
-FanDuel, BetMGM), Playbook splits bars, and any locked signals
-that fired, from betting.py reading data/betting-history/ grabs.
+FanDuel, BetMGM), splits bars from the freshest source (Playbook
+multi-book aggregate or DraftKings customers only, labeled with
+source and grab time), and any locked signals that fired, from
+betting.py reading data/betting-history/ grabs. Each source
+grades on its own signal record, never blended.
 Green means the signal agrees with the model at the last grab
 before tip, nothing more. With no grabs on disk yet (keys arrive
 in Phase 5 as GitHub secrets), the market line is the ESPN
@@ -514,35 +517,54 @@ def _signal_tracking_html():
               "final. Track first, bet only if a signal proves "
               "profitable forward.</p>")
     path = DATA / "signal_scores.csv"
+    dk_record = ("<p>DraftKings splits (DraftKings customers "
+                 "only) track separately from Dec 28, 2026, "
+                 "their first collection date. No graded "
+                 "DraftKings signal games yet. The two sources "
+                 "are never blended into one record.</p>")
     if path.exists():
         with open(path, newline="") as f:
-            rows = [r for r in csv.DictReader(f)
-                    if r.get("phase") == "forward"]
-        lines = []
-        for d in betting.SIGNAL_DEFS:
-            key = d["key"]
-            vals = [int(r[key]) for r in rows
-                    if r.get(key) not in (None, "")]
-            if not vals:
-                continue
-            green = [int(r[key]) for r in rows
-                     if r.get(key) not in (None, "")
-                     and r.get(key + "_agree") == "1"]
-            plain = [int(r[key]) for r in rows
-                     if r.get(key) not in (None, "")
-                     and r.get(key + "_agree") == "0"]
-            def rec(v):
-                return (f"{sum(v)}-{len(v) - sum(v)} "
-                        f"({sum(v) / len(v) * 100:.1f}%)"
-                        if v else "no games")
-            lines.append(
-                f"<li>{html.escape(d['label'])}: {rec(vals)} "
-                f"forward; green (agrees with model) {rec(green)}; "
-                f"plain {rec(plain)}.</li>")
+            all_rows = [r for r in csv.DictReader(f)
+                        if r.get("phase") == "forward"]
+        def lines_for(source):
+            rows = [r for r in all_rows
+                    if (r.get("source") or "playbook") == source]
+            lines = []
+            for d in betting.SIGNAL_DEFS:
+                key = d["key"]
+                vals = [int(r[key]) for r in rows
+                        if r.get(key) not in (None, "")]
+                if not vals:
+                    continue
+                green = [int(r[key]) for r in rows
+                         if r.get(key) not in (None, "")
+                         and r.get(key + "_agree") == "1"]
+                plain = [int(r[key]) for r in rows
+                         if r.get(key) not in (None, "")
+                         and r.get(key + "_agree") == "0"]
+                def rec(v):
+                    return (f"{sum(v)}-{len(v) - sum(v)} "
+                            f"({sum(v) / len(v) * 100:.1f}%)"
+                            if v else "no games")
+                lines.append(
+                    f"<li>{html.escape(d['label'])}: {rec(vals)} "
+                    f"forward; green (agrees with model) "
+                    f"{rec(green)}; plain {rec(plain)}.</li>")
+            return lines
+        lines = lines_for("playbook")
         if lines:
-            record = ("<p>Forward record by signal, small sample, "
+            record = ("<p>Playbook forward record by signal "
+                      "(multi-book aggregate), small sample, "
                       "no proven edge:</p><ul>"
                       + "".join(lines) + "</ul>")
+        dk_lines = lines_for("draftkings")
+        if dk_lines:
+            dk_record = ("<p>DraftKings forward record by signal "
+                         "(DraftKings customers only, tracking "
+                         "from Dec 28, 2026, kept separate from "
+                         "Playbook), small sample, no proven "
+                         "edge:</p><ul>"
+                         + "".join(dk_lines) + "</ul>")
     return (f"<h2>Betting lines and locked signals</h2>"
             f"{betting.status_html()}"
             f"<p>Six signals, thresholds locked "
@@ -552,7 +574,7 @@ def _signal_tracking_html():
             f"green agrees with the model at the last grab "
             f"before tip; green means look here first, not bet "
             f"this. No betting grade, no confidence signal.</p>"
-            f"<ul>{items}</ul>{record}")
+            f"<ul>{items}</ul>{record}{dk_record}")
 
 
 def build_page(rows, bt, hc, hc_n, fetch_errors, through, n_games):
@@ -631,8 +653,9 @@ def build_page(rows, bt, hc, hc_n, fetch_errors, through, n_games):
                         + betting.signals_html(r, bet))
             if not bet.get("has_any"):
                 bet_html += (
-                    "<p class=\"note\">No PropLine or Playbook "
-                    "grab for this game yet, so the market line "
+                    "<p class=\"note\">No PropLine, Playbook, "
+                    "or DraftKings splits grab for this game "
+                    "yet, so the market line "
                     "above is the ESPN pickcenter fallback, "
                     "labeled as such. Book lines, splits, and "
                     "signals appear after the next scheduled "
@@ -798,6 +821,8 @@ def check():
             problems.append("predictions.html missing ESPN fallback label")
         if "locked" not in text or "signals" not in text:
             problems.append("predictions.html missing locked signals section")
+        if "DraftKings" not in text:
+            problems.append("predictions.html missing DraftKings splits source label")
     if not BACKTEST_JSON.exists():
         problems.append("predictions_backtest.json missing")
     else:

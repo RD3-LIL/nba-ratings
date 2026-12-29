@@ -2152,7 +2152,7 @@ def _how_to_read_html():
 <h3>Live</h3>
 <p>The <a href="live.html">Live page</a> shows today's games from ESPN, checked every 30 seconds while the tab is visible. During a game, the Live model spread and total are pace lines: current score plus the pregame expectation pro-rated by the fraction of the 48 minutes left (overtime pro-rated as 5 minutes). The Spread and Total pace lines are labeled separately and each colored green or red on its own pace; the card border follows the spread pace. Pace is simple clock arithmetic with no pace blending and no fouling adjustment, points only, and not a proven live betting edge. The Spread today and Over/under today boxes grade finals against the saved pregame line, with a Projected line adding live games at their current pace.</p>
 <h3>Betting lines and signals</h3>
-<p>Each Predictions matchup detail carries the four saved PropLine books (Pinnacle, DraftKings, FanDuel, BetMGM) and Playbook bet and money splits once the collector is running; until then the market line is ESPN pickcenter and is labeled as that fallback. Six signals with thresholds locked Dec 21, 2026, before any forward NBA results, are tracked forward only and judged per signal at a few hundred games, with model agreement always stated. A signal highlighted green agrees with the model at the last grab before tip; green means look here first, not bet this. There is no NBA discovery sample for these signals, and the walk-forward backtest is a separate sample. No proven betting edge.</p>
+<p>Each Predictions matchup detail carries the four saved PropLine books (Pinnacle, DraftKings, FanDuel, BetMGM) and bet and money splits from the freshest source, Playbook multi-book aggregate or DraftKings customers only, labeled with source and grab time; each source grades on its own signal record and the two are never blended. Until a grab lands the market line is ESPN pickcenter and is labeled as that fallback. Six signals with thresholds locked Dec 21, 2026, before any forward NBA results, are tracked forward only and judged per signal at a few hundred games, with model agreement always stated. A signal highlighted green agrees with the model at the last grab before tip; green means look here first, not bet this. There is no NBA discovery sample for these signals, and the walk-forward backtest is a separate sample. No proven betting edge.</p>
 <h3>History</h3>
 <p>The <a href="history.html">History page</a> is forward-only from launch, Dec 21, 2026: spread and over/under record overall, last 7 days, and yesterday, each locked signal judged on its own with green (agrees with the model) and plain (disagrees) split out, and daily ratings snapshots starting at launch. There are no prior seasons on this site and nothing is backfilled. Empty tables there mean no scored forward games yet, not missing data. No proven betting edge.</p>
 <h3>Honest limits</h3>
@@ -2205,7 +2205,8 @@ def write_history():
     Built from data/predictions_scored_2026_27.json (forward
     ATS/OU, first snapshot wins, scored rows never overwritten),
     data/signal_scores.csv (six locked signals, phase=forward
-    only, green/plain model-agreement split), and
+    only, green/plain model-agreement split, Playbook and
+    DraftKings sources in separate tables), and
     data/ratings_snapshots_2026_27.csv (daily ratings snapshot
     starting at launch, appended by snapshot_ratings.py in the
     daily update). No prior seasons exist for this site and no
@@ -2306,12 +2307,19 @@ def write_history():
     if sig_path.exists():
         with open(sig_path, newline="") as f:
             sig_rows = list(csv.DictReader(f))
-    forward = [r for r in sig_rows if r.get("phase") == "forward"]
-    prelaunch = len(sig_rows) - len(forward)
+    forward = [r for r in sig_rows
+               if r.get("phase") == "forward"
+               and (r.get("source") or "playbook") == "playbook"]
+    dk_forward = [r for r in sig_rows
+                  if r.get("phase") == "forward"
+                  and (r.get("source") or "playbook")
+                  == "draftkings"]
+    prelaunch = sum(1 for r in sig_rows
+                    if r.get("phase") != "forward")
 
-    def sig_rec(key, agree=None):
+    def sig_rec(key, agree=None, rows=None):
         vals = []
-        for r in forward:
+        for r in (forward if rows is None else rows):
             if r.get(key) in (None, ""):
                 continue
             if agree is not None and \
@@ -2321,14 +2329,37 @@ def write_history():
         w = sum(vals)
         return (w, len(vals) - w, 0)
 
-    sig_trs = "".join(
-        f"<tr><td><strong>{html.escape(d['label'])}</strong>"
-        f"<br><span class=\"note\">{html.escape(d['rule'])} "
-        f"({html.escape(d['threshold'])})</span></td>"
-        f"<td>{_hist_fmt(sig_rec(d['key']))}</td>"
-        f"<td>{_hist_fmt(sig_rec(d['key'], agree=1))}</td>"
-        f"<td>{_hist_fmt(sig_rec(d['key'], agree=0))}</td></tr>"
-        for d in _betting.SIGNAL_DEFS)
+    def sig_table(rows):
+        return "".join(
+            f"<tr><td><strong>{html.escape(d['label'])}</strong>"
+            f"<br><span class=\"note\">{html.escape(d['rule'])} "
+            f"({html.escape(d['threshold'])})</span></td>"
+            f"<td>{_hist_fmt(sig_rec(d['key'], rows=rows))}</td>"
+            f"<td>{_hist_fmt(sig_rec(d['key'], agree=1, rows=rows))}</td>"
+            f"<td>{_hist_fmt(sig_rec(d['key'], agree=0, rows=rows))}</td></tr>"
+            for d in _betting.SIGNAL_DEFS)
+
+    sig_trs = sig_table(forward)
+    if dk_forward:
+        dk_sig_html = (
+            "<h3>DraftKings signals, forward record by signal</h3>"
+            "<p class=\"note\">DraftKings customers only, "
+            "tracking from Dec 28, 2026, kept separate from the "
+            "Playbook record above. Same locked thresholds, "
+            "small sample, no proven edge.</p>"
+            "<div class=\"table-scroll\"><table class=\"preds\">"
+            "<thead><tr><th>Signal (thresholds locked "
+            "Dec 21, 2026)</th><th>Forward</th>"
+            "<th>Green (agrees with model)</th>"
+            "<th>Plain (disagrees with model)</th></tr></thead>"
+            f"<tbody>{sig_table(dk_forward)}</tbody></table></div>")
+    else:
+        dk_sig_html = (
+            "<p class=\"note\">DraftKings splits (DraftKings "
+            "customers only) track separately from Dec 28, 2026, "
+            "their first collection date. No graded DraftKings "
+            "signal games yet, and the two sources are never "
+            "blended into one record.</p>")
     if forward:
         sig_note = (
             "<p class=\"note\">Green means the signal agreed "
@@ -2342,7 +2373,7 @@ def write_history():
             "<p class=\"warn\">No signal games have graded "
             "yet. The six thresholds were locked Dec 21, 2026, "
             "before any forward NBA results, and grading needs "
-            "both a pre-tip Playbook grab and a scored final, "
+            "both a pre-tip splits grab and a scored final, "
             "so this table fills in only after the collector "
             "is running and games score. There is no NBA "
             "discovery sample for these signals. No proven "
@@ -2411,7 +2442,7 @@ def write_history():
         "<th>Over/under</th><th>Scored games</th></tr></thead>"
         f"<tbody>{win_rows}</tbody></table></div>"
         + record_note
-        + "<h3>Signals, forward record by signal</h3>"
+        + "<h3>Playbook signals, forward record by signal</h3>"
         "<div class=\"table-scroll\"><table class=\"preds\">"
         "<thead><tr><th>Signal (thresholds locked "
         "Dec 21, 2026)</th><th>Forward</th>"
@@ -2419,6 +2450,7 @@ def write_history():
         "<th>Plain (disagrees with model)</th></tr></thead>"
         f"<tbody>{sig_trs}</tbody></table></div>"
         + sig_note
+        + dk_sig_html
         + "<h3>Daily ratings snapshots</h3>"
         + snap_html)
     doc = f"""<!DOCTYPE html>
