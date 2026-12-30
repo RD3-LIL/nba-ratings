@@ -1,61 +1,61 @@
 {
  "generated_by": "generate_run_summary.py",
- "data_through": "December 28, 2026",
+ "data_through": "December 29, 2026",
  "data_from": "October 20, 2026",
- "n_games": 482,
+ "n_games": 491,
  "n_teams": 30,
  "n_players": 522,
  "n_players_with_rpr": 522,
  "failed_fetches": 0,
- "league_off_eff": 111.2,
- "league_tempo": 101.1,
+ "league_off_eff": 111.3,
+ "league_tempo": 101.0,
  "team_solver": {
   "converged": true,
-  "iterations": 149,
+  "iterations": 151,
   "margin_cap": 20.0,
-  "home_court": 0.57,
+  "home_court": 0.59,
   "prior_weight": 300.0
  },
  "top_teams_by_net": [
   {
    "team": "San Antonio Spurs",
-   "net": 6.7,
-   "adj_o": 112.4,
+   "net": 7.2,
+   "adj_o": 112.9,
    "adj_d": 105.7
   },
   {
    "team": "Boston Celtics",
    "net": 6.5,
    "adj_o": 112.6,
-   "adj_d": 106.0
+   "adj_d": 106.1
   },
   {
    "team": "Houston Rockets",
-   "net": 5.9,
+   "net": 5.4,
    "adj_o": 116.2,
-   "adj_d": 110.3
+   "adj_d": 110.8
   },
   {
    "team": "Minnesota Timberwolves",
    "net": 4.0,
-   "adj_o": 110.9,
-   "adj_d": 106.9
+   "adj_o": 110.8,
+   "adj_d": 106.8
   },
   {
-   "team": "Memphis Grizzlies",
-   "net": 3.9,
-   "adj_o": 113.2,
-   "adj_d": 109.3
+   "team": "Los Angeles Lakers",
+   "net": 3.6,
+   "adj_o": 114.8,
+   "adj_d": 111.2
   }
  ],
  "bottom_teams_by_net": [
   {
    "team": "Milwaukee Bucks",
-   "net": -7.3
+   "net": -7.4
   },
   {
    "team": "Sacramento Kings",
-   "net": -8.5
+   "net": -8.8
   }
  ],
  "top_players_by_rpr": [
@@ -63,48 +63,48 @@
    "name": "Victor Wembanyama",
    "team": "San Antonio Spurs",
    "rpr": 7.47,
-   "gp": 31,
-   "ppg": 31.87
-  },
-  {
-   "name": "Giannis Antetokounmpo",
-   "team": "Miami Heat",
-   "rpr": 4.44,
-   "gp": 30,
-   "ppg": 27.2
+   "gp": 32,
+   "ppg": 31.66
   },
   {
    "name": "Cooper Flagg",
    "team": "Dallas Mavericks",
-   "rpr": 3.83,
-   "gp": 29,
-   "ppg": 27.62
+   "rpr": 4.16,
+   "gp": 30,
+   "ppg": 28.0
+  },
+  {
+   "name": "Giannis Antetokounmpo",
+   "team": "Miami Heat",
+   "rpr": 3.99,
+   "gp": 31,
+   "ppg": 26.71
   },
   {
    "name": "Nikola Jokic",
    "team": "Denver Nuggets",
-   "rpr": 3.54,
+   "rpr": 3.53,
    "gp": 31,
    "ppg": 23.55
   },
   {
    "name": "Alperen Sengun",
    "team": "Houston Rockets",
-   "rpr": 3.4,
-   "gp": 28,
-   "ppg": 23.0
+   "rpr": 3.33,
+   "gp": 29,
+   "ppg": 23.17
   },
   {
    "name": "Jamal Murray",
    "team": "Denver Nuggets",
-   "rpr": 3.3,
+   "rpr": 3.29,
    "gp": 30,
    "ppg": 26.3
   },
   {
    "name": "Karl-Anthony Towns",
    "team": "New York Knicks",
-   "rpr": 3.15,
+   "rpr": 3.14,
    "gp": 30,
    "ppg": 21.23
   },
@@ -118,69 +118,69 @@
   {
    "name": "Walker Kessler",
    "team": "Los Angeles Lakers",
-   "rpr": 3.07,
-   "gp": 31,
-   "ppg": 12.03
+   "rpr": 3.09,
+   "gp": 32,
+   "ppg": 12.06
   },
   {
    "name": "Donovan Clingan",
    "team": "Portland Trail Blazers",
-   "rpr": 2.95,
-   "gp": 32,
-   "ppg": 11.31
+   "rpr": 3.01,
+   "gp": 33,
+   "ppg": 11.36
   }
  ],
  "top_players_by_buck": [
   {
    "name": "Cam Spencer",
    "team": "Memphis Grizzlies",
-   "buck": 0.735,
-   "rpr": 1.93
+   "buck": 0.726,
+   "rpr": 1.9
   },
   {
    "name": "Moussa Diabate",
    "team": "Charlotte Hornets",
-   "buck": 0.59,
-   "rpr": 1.45
+   "buck": 0.593,
+   "rpr": 1.46
   },
   {
    "name": "LeBron James",
    "team": "Philadelphia 76ers",
-   "buck": 0.457,
-   "rpr": 1.82
+   "buck": 0.507,
+   "rpr": 2.02
   },
   {
    "name": "Donovan Clingan",
    "team": "Portland Trail Blazers",
-   "buck": 0.345,
-   "rpr": 2.95
+   "buck": 0.353,
+   "rpr": 3.01
   },
   {
    "name": "Matisse Thybulle",
    "team": "Los Angeles Lakers",
-   "buck": 0.312,
-   "rpr": 0.76
+   "buck": 0.301,
+   "rpr": 0.74
   }
  ],
- "n_buck_qualified": 178,
+ "n_buck_qualified": 176,
  "best_rookie": {
   "name": "Aday Mara",
   "team": "Oklahoma City Thunder",
-  "rpr": 1.68,
-  "gp": 27,
-  "ppg": 11.81
+  "rpr": 1.74,
+  "gp": 28,
+  "ppg": 11.86
  },
  "n_rookies_on_rosters": 75,
  "n_rookie_profiles_played": 66,
  "gm_tier_counts": {
-  "Franchise cornerstone": 4,
+  "Franchise cornerstone": 3,
   "All-Star level": 10,
-  "Insufficient minutes": 147,
+  "Insufficient minutes": 142,
   "High-value starter": 16,
-  "Undervalued / buy-low": 2,
-  "Rotation / depth": 265,
-  "Elite role player": 37,
-  "Inefficient high usage": 41
+  "Undervalued / buy-low": 3,
+  "Elite role player": 41,
+  "Rotation / depth": 268,
+  "Inefficient high usage": 39
  },
  "team_needs": {
   "top_slots": 240,
@@ -188,19 +188,15 @@
   "most_common_top1": [
    [
     "Paul Reed",
-    19
+    16
    ],
    [
     "Isaiah Hartenstein",
     7
    ],
    [
-    "Buddy Hield",
-    2
-   ],
-   [
-    "Alex Sarr",
-    1
+    "Fred VanVleet",
+    7
    ]
   ],
   "no_clear_star_teams": [
@@ -216,72 +212,72 @@
   ],
   "n_no_clear_star": 9,
   "unfilled_needs": [],
-  "trade_score_min": 0.04,
-  "trade_score_max": 0.453,
-  "distinct_top1_players": 5,
-  "distinct_top1_distinct_list_players": 3
+  "trade_score_min": 0.048,
+  "trade_score_max": 0.475,
+  "distinct_top1_players": 3,
+  "distinct_top1_distinct_list_players": 5
  },
  "validation": {
   "version": "v1.2",
-  "n_split_half": 320,
-  "n_split_half_v13": 319,
+  "n_split_half": 323,
+  "n_split_half_v13": 322,
   "split_half_r": {
-   "v1": 0.59,
-   "v1.1": 0.744,
-   "v1.2": 0.65,
-   "v1.3": 0.557
+   "v1": 0.596,
+   "v1.1": 0.752,
+   "v1.2": 0.666,
+   "v1.3": 0.58
   },
   "mse_predict_own_2nd_half": {
-   "v1": 3.48,
-   "v1.1": 1.32,
-   "v1.2": 1.05,
-   "v1.3": 0.73
+   "v1": 3.39,
+   "v1.1": 1.28,
+   "v1.2": 0.99,
+   "v1.3": 0.68
   },
   "team_aggregation_r": {
-   "v1.2": 0.68,
-   "v1.3": 0.655,
-   "v1.1": 0.647,
-   "v1": 0.69
+   "v1.2": 0.696,
+   "v1.3": 0.673,
+   "v1.1": 0.667,
+   "v1": 0.706
   },
   "distribution": {
    "v1.2": {
-    "median": -0.124,
-    "mean": 0.007,
-    "neg_share": 0.563,
+    "median": -0.123,
+    "mean": 0.006,
+    "neg_share": 0.569,
     "n": 522,
-    "min": -2.974,
-    "max": 7.469
+    "min": -3.127,
+    "max": 7.467
    },
    "v1.3": {
-    "median": -0.087,
-    "mean": 0.017,
-    "neg_share": 0.576,
-    "n": 441,
-    "min": -2.511,
-    "max": 5.539
+    "median": -0.083,
+    "mean": 0.013,
+    "neg_share": 0.559,
+    "n": 444,
+    "min": -2.663,
+    "max": 5.509
    },
    "v1.1": {
-    "median": 2.125,
-    "mean": 2.371,
+    "median": 2.148,
+    "mean": 2.373,
     "neg_share": 0.015,
     "n": 522,
-    "min": -1.019,
-    "max": 11.525
+    "min": -1.018,
+    "max": 11.516
    },
    "v1": {
-    "median": 1.979,
-    "mean": 2.244,
+    "median": 2.014,
+    "mean": 2.254,
     "neg_share": 0.1,
     "n": 522,
-    "min": -4.875,
-    "max": 12.265
+    "min": -3.667,
+    "max": 12.217
    }
   },
   "centers_per36": {
-   "play_per36": 0.9,
-   "defense_per36": 1.946,
+   "play_per36": 0.903,
+   "defense_per36": 1.947,
    "rebounding_per36": 1.621
   },
-  "league_ortg": 100.25
+  "league_ortg": 100.27
  }
 }
