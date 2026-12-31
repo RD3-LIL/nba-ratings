@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "games_included": 491,
+  "games_included": 497,
   "player_count": 30,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [

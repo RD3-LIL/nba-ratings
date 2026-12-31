@@ -72,11 +72,12 @@
       "20261227",
       "20261228",
       "20261229",
-      "20261230"
+      "20261230",
+      "20261231"
     ],
-    "fetched": 651,
+    "fetched": 670,
     "reused": 0,
-    "skipped_unplayed": 82,
+    "skipped_unplayed": 91,
     "failed": 0
   }
 }
