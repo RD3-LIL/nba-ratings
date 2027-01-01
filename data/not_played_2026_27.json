@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "games_included": 497,
-  "player_count": 30,
+  "games_included": 506,
+  "player_count": 29,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
     {
@@ -378,21 +378,6 @@
       "injury_date": "2026-10-21",
       "boxscore_appearances": 0,
       "dnp_appearances": 0
-    },
-    {
-      "athlete_id": "4709131",
-      "name": "Sean Pedulla",
-      "team": "Sacramento Kings",
-      "team_id": "23",
-      "position": "G",
-      "jersey": "3",
-      "age": 24,
-      "experience_years": 2,
-      "is_rookie": false,
-      "status": "DNP",
-      "injury_date": null,
-      "boxscore_appearances": 2,
-      "dnp_appearances": 2
     },
     {
       "athlete_id": "5101845",
