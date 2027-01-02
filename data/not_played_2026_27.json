@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "games_included": 506,
-  "player_count": 29,
+  "games_included": 512,
+  "player_count": 28,
   "notes": "Roster players with no minutes in the games in the data. Status is the ESPN injury status when listed, else DNP when the player appeared in box scores only as didNotPlay, else not in a box score yet. Team points summed from player profiles match game scores exactly, so no played points are missing.",
   "players": [
     {
@@ -93,21 +93,6 @@
       "injury_date": "2026-12-21",
       "boxscore_appearances": 0,
       "dnp_appearances": 0
-    },
-    {
-      "athlete_id": "5148538",
-      "name": "Tarik Biberovic",
-      "team": "Dallas Mavericks",
-      "team_id": "6",
-      "position": "F",
-      "jersey": "13",
-      "age": 25,
-      "experience_years": 0,
-      "is_rookie": true,
-      "status": "Out",
-      "injury_date": "2026-12-19",
-      "boxscore_appearances": 2,
-      "dnp_appearances": 2
     },
     {
       "athlete_id": "5037878",

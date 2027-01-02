@@ -60,3 +60,14 @@ game_date,event_id,home,away,phase,source,grab_at,spread_bets_home,spread_money_
 20261231,401910232,New Orleans Pelicans,Los Angeles Lakers,forward,draftkings,2026-12-31T2330Z,33.0,63.0,67.0,78.0,,226.5,12.5,1,1,,1,,1,1,1,,1,,1
 20261231,401910233,Oklahoma City Thunder,Miami Heat,forward,draftkings,2026-12-31T2330Z,59.0,70.0,57.0,61.0,,226.5,-2.5,1,,,,,1,0,,,,,0
 20261231,401910234,Phoenix Suns,New York Knicks,forward,draftkings,2027-01-01T0130Z,48.0,88.0,73.0,47.0,,215.5,2.5,1,0,0,1,,1,1,0,0,1,,1
+20270101,401910235,Washington Wizards,San Antonio Spurs,forward,draftkings,2027-01-01T2100Z,23.0,35.0,67.0,54.0,,216.5,12.5,0,0,,0,,,1,0,,1,,
+20270101,401910236,Detroit Pistons,Orlando Magic,forward,playbook,2027-01-01T2330Z,44.0,43.0,29.0,39.0,212.5,212.5,-7.5,,1,1,,,,,1,1,,,
+20270101,401910236,Detroit Pistons,Orlando Magic,forward,draftkings,2027-01-01T2330Z,60.0,67.0,57.0,58.0,,213.5,-7.5,,,,,,0,,,,,,1
+20270101,401910237,Toronto Raptors,LA Clippers,forward,playbook,2027-01-01T2330Z,59.0,48.0,55.0,62.0,218.5,218.5,-8.5,0,,,0,,,1,,,1,,
+20270101,401910237,Toronto Raptors,LA Clippers,forward,draftkings,2027-01-01T2330Z,62.0,83.0,57.0,64.0,,218.5,-8.5,1,,,,1,,0,,,,0,
+20270101,401910238,Milwaukee Bucks,Philadelphia 76ers,forward,playbook,2027-01-01T2330Z,40.0,41.0,67.0,79.0,229.5,229.5,11.5,,0,,,,,,0,,,,
+20270101,401910238,Milwaukee Bucks,Philadelphia 76ers,forward,draftkings,2027-01-01T2330Z,33.0,36.0,46.0,62.0,,229.5,11.5,,0,,,,,,0,,,,
+20270101,401910239,Houston Rockets,Dallas Mavericks,forward,playbook,2027-01-01T2330Z,45.0,48.0,44.0,41.0,219.5,219.5,-16.5,,,,,,,,,,,,
+20270101,401910239,Houston Rockets,Dallas Mavericks,forward,draftkings,2027-01-02T0130Z,37.0,70.0,62.0,39.0,,219.5,-16.5,0,1,,,1,1,0,0,,,1,1
+20270101,401910240,Utah Jazz,Boston Celtics,forward,playbook,2027-01-01T2330Z,41.0,32.0,60.0,72.0,223.5,223.5,7.5,,1,,,,,,0,,,,
+20270101,401910240,Utah Jazz,Boston Celtics,forward,draftkings,2027-01-02T0130Z,17.0,20.0,61.0,63.0,,223.5,7.5,,,,,1,0,,,,,1,0
